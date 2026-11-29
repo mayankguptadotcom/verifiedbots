@@ -18,5 +18,34 @@ user_agents:
     - 'l9explore/1.2.2'
 behavior: { respects_robots_txt: false }
 verification:
+  # The probe list the description refers to is published in machine-readable
+  # form: scan.leakix.net is titled "LeakIX probe list" and its one row of
+  # links is "JSON / CSV / iptables", pointing at /json, /csv and /iptables on
+  # the same host. /json was fetched live this session: 200,
+  # application/json, 15,554 bytes, {"message":"success","probes":[ … ]} with
+  # 94 entries, each carrying an ipv4, an ipv6 and the scan.leakix.org hostname
+  # this entry's rdns recipe already matches - so the feed and the PTR
+  # convention describe the same fleet and corroborate each other.
+  #
+  # Read with `ip_objects` + selector "probes". The parser was completed this
+  # session to take both addresses from an entry that carries both; before
+  # that it took only the ipv4, which would have published 94 of the fleet's
+  # 188 addresses and quietly failed every probe arriving over IPv6. The two
+  # existing ip_objects feeds were checked first and neither has a single
+  # object carrying both keys (31 and 20 objects, 0 dual), so nothing they
+  # publish changes.
+  #
+  # Churn-checked per the feed rule, and the body is not byte-stable: a
+  # re-fetch a minute later differs in exactly one place, the "last-seen"
+  # timestamp of the single probe that is scanning right now. The address set
+  # is what matters and it is identical across both fetches - 94 probes, 188
+  # addresses, empty symmetric difference - and the list is structurally
+  # stable rather than rotating: 92 of the 94 "last-seen" stamps fall in
+  # January-April 2025, so the fleet has been the same hosts for over a year
+  # and a daily snapshot cannot misattribute them.
+  - type: cidr_feed
+    url: "https://scan.leakix.net/json"
+    format: ip_objects
+    selector: probes
   - type: rdns
     masks: ["*.scan.leakix.org"]

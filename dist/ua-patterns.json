@@ -876,6 +876,13 @@
     ]
   },
   {
+    "id": "echelongraph-radar",
+    "category": "security",
+    "patterns": [
+      "EchelonGraphBot/\\d"
+    ]
+  },
+  {
     "id": "edgewatch",
     "category": "security",
     "patterns": [
@@ -1756,6 +1763,7 @@
     "id": "missinglettrbot",
     "category": "feed-fetcher",
     "patterns": [
+      "Missinglettr/\\d",
       "MissinglettrBot/\\d"
     ]
   },

@@ -110,6 +110,34 @@ describe('parseFeed', () => {
   it('resolves an ip_objects selector as a dot-path', () => {
     expect(parseFeed('ip_objects', '{"a":{"b":[{"ipv4":"1.2.3.4"}]}}', 'a.b')).toEqual(['1.2.3.4']);
   });
+  // An entry may carry BOTH addresses — a dual-stacked probe fleet publishes one object per
+  // host — and both must be read, or every v6 probe is dropped from a list that looks full.
+  it('reads both addresses when an ip_objects entry carries ipv4 and ipv6', () => {
+    expect(
+      parseFeed(
+        'ip_objects',
+        '{"probes":[{"ipv4":"206.81.24.74","ipv6":"2a03:b0c0:3:d0::fae:a001","hostname":"be0f5ba2c6.scan.leakix.org","country-iso":"DE"},{"ipv4":"165.227.84.14","ipv6":"2604:a880:400:d0::24c8:8001"}]}',
+        'probes',
+      ),
+    ).toEqual([
+      '206.81.24.74',
+      '2a03:b0c0:3:d0::fae:a001',
+      '165.227.84.14',
+      '2604:a880:400:d0::24c8:8001',
+    ]);
+    // Mixed single-key and dual-key entries in one document.
+    expect(
+      parseFeed('ip_objects', '{"p":[{"ipv4":"1.2.3.4"},{"ipv4":"5.6.7.8","ipv6":"2001:db8::1"},{"ipv6":"2001:db8::2"}]}', 'p'),
+    ).toEqual(['1.2.3.4', '5.6.7.8', '2001:db8::1', '2001:db8::2']);
+  });
+  // The live LeakIX probe list, saved verbatim: 94 dual-stacked probes under "probes", so a
+  // parser that took one address per object would publish exactly half of the fleet.
+  it('parses the LeakIX probe list with both address families', () => {
+    const out = parseFeed('ip_objects', fx('leakix_ip_objects.json'), 'probes');
+    expect(out).toHaveLength(188);
+    expect(out.filter((a) => a.includes(':'))).toHaveLength(94);
+    expect(out.slice(0, 2)).toEqual(['206.81.24.74', '2a03:b0c0:3:d0::fae:a001']);
+  });
   it('rejects ip_objects bodies that do not serve the declared shape', () => {
     const body = '{"publicIPs":[{"ipv4":"1.2.3.4"}]}';
     expect(() => parseFeed('ip_objects', body)).toThrow(/requires a selector/);

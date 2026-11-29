@@ -217,13 +217,19 @@ export function parseFeed(format: FeedFormat, body: string, selector?: string): 
       return node as string[];
     }
     /**
-     * An array of single-address OBJECTS rather than strings, which `github_meta` rejects:
+     * An array of address-carrying OBJECTS rather than strings, which `github_meta` rejects:
      *   { "publicIPs": [ { "ipv4": "3.217.168.199" }, … ] }   (Integral Ad Science)
      *   { "cidrs":     [ { "ipv4": "18.139.53.199/32" }, … ] } (Smartology)
-     * `selector` is the dot-path to that array. Each entry must carry exactly one `ipv4` or
-     * `ipv6` string; anything else fails loudly, so an unexpected document becomes a 'hard'
-     * feed outcome rather than a silently short address list. Bare addresses are normalised
-     * to /32 or /128 downstream by sanitizeCidrs, as they are for any other format.
+     *   { "probes":    [ { "ipv4": "206.81.24.74",
+     *                      "ipv6": "2a03:b0c0:3:d0::fae:a001", … }, … ] } (LeakIX)
+     * `selector` is the dot-path to that array. An entry must carry an `ipv4` or an `ipv6`
+     * string and may carry BOTH, in which case both are read: a dual-stacked probe fleet
+     * publishes one object per host, and taking only the v4 address would silently drop
+     * every v6 one, which is the kind of quietly short address list this format exists to
+     * avoid. Extra keys on the entry (hostname, country, last-seen) are ignored. An entry
+     * carrying neither as a string fails loudly, so an unexpected document becomes a 'hard'
+     * feed outcome. Bare addresses are normalised to /32 or /128 downstream by sanitizeCidrs,
+     * as they are for any other format.
      */
     case 'ip_objects': {
       const doc = asJson(body);
@@ -235,9 +241,11 @@ export function parseFeed(format: FeedFormat, body: string, selector?: string): 
           fail('ip_objects entry is not an object');
         }
         const e = entry as Record<string, unknown>;
-        const addr = e.ipv4 ?? e.ipv6;
-        if (typeof addr !== 'string') fail('ip_objects entry missing ipv4/ipv6 string');
-        result.push(addr);
+        const found: string[] = [];
+        if (typeof e.ipv4 === 'string') found.push(e.ipv4);
+        if (typeof e.ipv6 === 'string') found.push(e.ipv6);
+        if (found.length === 0) fail('ip_objects entry missing ipv4/ipv6 string');
+        result.push(...found);
       }
       return result;
     }

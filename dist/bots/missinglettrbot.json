@@ -12,9 +12,11 @@
   "category": "feed-fetcher",
   "user_agents": {
     "patterns": [
+      "Missinglettr/\\d",
       "MissinglettrBot/\\d"
     ],
     "instances": [
+      "Missinglettr/2.0 (+https://missinglettr.com)",
       "Mozilla/5.0 (compatible; MissinglettrBot/2.0; +http://missinglettr.com/bot/)"
     ]
   },

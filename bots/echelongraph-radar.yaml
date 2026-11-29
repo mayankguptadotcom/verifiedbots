@@ -1,0 +1,79 @@
+id: echelongraph-radar
+name: EchelonGraphBot
+operator: { name: "EchelonGraph, Inc.", url: "https://echelongraph.io" }
+description: >-
+  The prober behind EchelonGraph Radar, an internet-wide measurement service
+  that checks the reachability, HTTP status, TLS configuration and response
+  time of public websites and publishes the results. Its scanning policy page
+  states that a probe is "a robots.txt fetch, the GET and whatever redirects
+  follow", that the job "carries a domain and a scheme, never a path or a
+  port", and that only ports 80 and 443 are dialled. The same address is used
+  by the operator's Discovery Radars and Surface Scanner. The page documents
+  per-host and per-provider rate budgets, an opt-out register, and that a
+  block, a WAF challenge or a Disallow "is recorded as what happened and is not
+  worked around" - "We do not solve challenges, rotate User-Agents, or vary our
+  fingerprint to look like a browser."
+docs:
+  - "https://echelongraph.io/bot"
+category: security
+user_agents:
+  # Quoted from the worked request on the operator's policy page, under its
+  # heading "The request": "User-Agent: EchelonGraphBot/1.0
+  # (+https://echelongraph.io/bot)". The page states the string is sent "on
+  # every request", the robots.txt fetch and each redirect hop included, and
+  # the same string appears again in the page's RDAP-lookup example.
+  patterns:
+    - 'EchelonGraphBot/\d'
+  instances:
+    - 'EchelonGraphBot/1.0 (+https://echelongraph.io/bot)'
+# "Radar's HTTP fetches are bound by robots.txt, per RFC 9309 ... we match
+# against our product token EchelonGraphBot and against *". The page documents
+# two deliberate departures that are stricter than the RFC, not looser: a 403
+# or a 429 on robots.txt is treated as a complete disallow, and a host whose
+# robots.txt has never been fetched successfully "is disallowed outright".
+behavior:
+  respects_robots_txt: true
+  robots_token: EchelonGraphBot
+verification:
+  # The page prints the signing headers verbatim:
+  # Signature-Agent: "https://echelongraph.io/.well-known/http-message-signatures-directory"
+  # with Signature-Input: sig1=("@authority" "signature-agent");...;
+  # keyid="0Vgo3ikA1jHFMn5Vr0_u9bOvkVI2RcrIAR2mI6HyP5Y";alg="ed25519";
+  # tag="web-bot-auth", and describes it as "Web Bot Auth: an Ed25519 signature
+  # (HTTP Message Signatures, RFC 9421) over the host the request is sent to,
+  # made fresh for every request and every redirect hop, the robots.txt fetch
+  # included."
+  #
+  # Fetched live this session: HTTP 200, content-type
+  # application/http-message-signatures-directory+json, one Ed25519 OKP key.
+  # The key was checked against the page rather than merely co-located with it:
+  # the RFC 7638 JWK thumbprint of the published key
+  # (x = zSFeFnDhWQSm40uevlJMY6nYVahFUcqDXVZRydGpdqk) computes to
+  # 0Vgo3ikA1jHFMn5Vr0_u9bOvkVI2RcrIAR2mI6HyP5Y, exactly the keyid the page
+  # prints. The page is explicit that the receipt headers are absent when the
+  # signing key is not mounted, so a signature check is the test it asks for
+  # and the User-Agent is not: "Anyone can put our name in a User-Agent string."
+  - type: web_bot_auth
+    signature_agent_url: "https://echelongraph.io/.well-known/http-message-signatures-directory"
+  # "Both addresses, each with what uses it, are in a machine-readable file,
+  # echelongraph.io/bot/ips.json, which we update before an address is brought
+  # into use, never after." Fetched live this session: HTTP 200,
+  # application/json, 1,593 bytes, a Google-style {"prefixes":[{"ipv4Prefix":
+  # ...}]} document holding 34.139.141.181/32 (status in_use since 2026-10-17)
+  # and 34.26.246.161/32 (status announced, first probe not before 2026-12-05).
+  # Churn-checked per the feed rule: byte-identical on a re-fetch, and the file
+  # is a two-entry register of reserved static addresses rather than a rotating
+  # pool - the page calls 34.139.141.181 "a static, reserved address on a
+  # network gateway of its own, so you can allowlist it". The announced address
+  # is published deliberately ("If you allowlist or block our scanning by
+  # address, add 34.26.246.161 now"), so publishing the feed as-is is what the
+  # operator asks for and it tracks the move without a hand edit.
+  - type: cidr_feed
+    url: "https://echelongraph.io/bot/ips.json"
+    format: prefixes
+  # No rdns recipe. The page and the feed both state that the address in use
+  # reverse-resolves to Google's generic name
+  # (181.141.139.34.bc.googleusercontent.com, "reverse_dns_ours": false), which
+  # "identifies Google, not us"; the announced address carries
+  # radar-us-east1-01.probes.echelongraph.io but sends nothing before
+  # 2026-12-05, so there is no operator-owned PTR to match on today.

@@ -12,12 +12,32 @@ description: >-
 docs:
   - "https://missinglettr.com/bot/"
 category: feed-fetcher
+# Missinglettr has rewritten the user agent its bot page publishes. Under "How
+# does the Missinglettr bot identify itself?" the page now reads: 'Website
+# access by Missinglettr is identified by the "MissinglettrBot" User-agent. The
+# full User-agent value you'll see in your access logs is:
+# Missinglettr/2.0 (+https://missinglettr.com)' - a string with no "Bot" in the
+# product token, which the entry's original pattern could not match. The robots
+# token is unchanged: the page's worked block is still
+# "User-agent: MissinglettrBot". Both forms are kept, because the page printed
+# 'Mozilla/5.0 (compatible; MissinglettrBot/2.0; +http://missinglettr.com/bot/)'
+# as its full UA when this entry was written on 2026-09-20 and logs predating
+# the rewrite will hold it.
 user_agents:
   patterns:
+    - 'Missinglettr/\d'
     - 'MissinglettrBot/\d'
   instances:
+    - 'Missinglettr/2.0 (+https://missinglettr.com)'
     - 'Mozilla/5.0 (compatible; MissinglettrBot/2.0; +http://missinglettr.com/bot/)'
 behavior: { respects_robots_txt: true, robots_token: MissinglettrBot }
 # The bot page documents the user agent and robots.txt control but publishes no
 # address list, ASN or rDNS convention, so this is Tier 3 on identity alone.
+#
+# Deliberately NOT a recipe: https://missinglettr.com/bot-ips.txt exists (302 to
+# static-cdn.missinglettr.com/bot-ips.txt, 200, text/plain, 188 bytes, 14 bare
+# IPv4 addresses across AWS and GCP egress), found this session by probing
+# conventional paths rather than by following a link. Nothing on the bot page -
+# re-read in full - refers to it, so its scope and currency are unverified and
+# attaching it would rest on the filename alone. See the candidate ledger.
 verification: []

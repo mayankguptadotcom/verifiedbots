@@ -1,0 +1,43 @@
+{
+  "id": "echelongraph-radar",
+  "name": "EchelonGraphBot",
+  "operator": {
+    "name": "EchelonGraph, Inc.",
+    "url": "https://echelongraph.io"
+  },
+  "description": "The prober behind EchelonGraph Radar, an internet-wide measurement service that checks the reachability, HTTP status, TLS configuration and response time of public websites and publishes the results. Its scanning policy page states that a probe is \"a robots.txt fetch, the GET and whatever redirects follow\", that the job \"carries a domain and a scheme, never a path or a port\", and that only ports 80 and 443 are dialled. The same address is used by the operator's Discovery Radars and Surface Scanner. The page documents per-host and per-provider rate budgets, an opt-out register, and that a block, a WAF challenge or a Disallow \"is recorded as what happened and is not worked around\" - \"We do not solve challenges, rotate User-Agents, or vary our fingerprint to look like a browser.\"",
+  "docs": [
+    "https://echelongraph.io/bot"
+  ],
+  "category": "security",
+  "user_agents": {
+    "patterns": [
+      "EchelonGraphBot/\\d"
+    ],
+    "instances": [
+      "EchelonGraphBot/1.0 (+https://echelongraph.io/bot)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "EchelonGraphBot"
+  },
+  "verification": [
+    {
+      "type": "web_bot_auth",
+      "signature_agent_url": "https://echelongraph.io/.well-known/http-message-signatures-directory"
+    },
+    {
+      "type": "cidr_feed",
+      "url": "https://echelongraph.io/bot/ips.json",
+      "format": "prefixes"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-11-29T13:24:13.814Z",
+  "resolved_cidrs": [
+    "34.139.141.181/32",
+    "34.26.246.161/32"
+  ]
+}

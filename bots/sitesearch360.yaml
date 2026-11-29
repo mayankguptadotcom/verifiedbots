@@ -24,18 +24,23 @@ user_agents:
     - 'Mozilla/5.0 (compatible; SiteSearch360/1.0; +https://sitesearch360.com/)'
 behavior: { respects_robots_txt: false }
 verification:
-  # The "Crawler IP Addresses and User Agents" section of the operator's
-  # search-index guide lists these ten addresses for allowlisting. No feed
-  # URL is published, so they are snapshotted rather than fetched.
-  - type: static_cidrs
-    cidrs:
-      - "88.99.218.202/32"
-      - "88.99.149.30/32"
-      - "88.99.162.232/32"
-      - "88.99.29.101/32"
-      - "149.56.240.229/32"
-      - "51.79.176.191/32"
-      - "51.222.153.207/32"
-      - "139.99.121.235/32"
-      - "94.130.54.189/32"
-      - "116.202.85.24/32"
+  # The "Crawler IP addresses and user agents" section of the operator's
+  # search-index guide lists ten addresses inline for allowlisting ("If your
+  # server, firewall or CDN limits access by IP address or user agent, allow
+  # these so the crawler can reach your content"), and the entry used to carry
+  # them as a hand transcription because no feed URL was known.
+  #
+  # The operator does serve the same list as a file: docs.sitesearch360.com/
+  # ips.txt, fetched live this session (200, text/plain, 140 bytes, ten bare
+  # IPv4 addresses, one per line, normalised to /32 downstream), byte-identical
+  # on a re-fetch. It is reached by path and is NOT linked from either cited
+  # docs page - both were re-read in full this session, as was the "Allow the
+  # crawler in Cloudflare" section they point at - so its provenance is proved
+  # rather than assumed: the parsed file and the retired snapshot are
+  # set-identical, all ten addresses, empty symmetric difference, so this
+  # publishes exactly the data the operator's own page states and nothing new.
+  # The swap is worth making because the inline list can only be followed by a
+  # human re-reading the page, while the file tracks the operator's own edits.
+  - type: cidr_feed
+    url: "https://docs.sitesearch360.com/ips.txt"
+    format: text_lines

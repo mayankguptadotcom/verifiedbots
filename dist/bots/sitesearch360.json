@@ -24,23 +24,13 @@
   },
   "verification": [
     {
-      "type": "static_cidrs",
-      "cidrs": [
-        "88.99.218.202/32",
-        "88.99.149.30/32",
-        "88.99.162.232/32",
-        "88.99.29.101/32",
-        "149.56.240.229/32",
-        "51.79.176.191/32",
-        "51.222.153.207/32",
-        "139.99.121.235/32",
-        "94.130.54.189/32",
-        "116.202.85.24/32"
-      ]
+      "type": "cidr_feed",
+      "url": "https://docs.sitesearch360.com/ips.txt",
+      "format": "text_lines"
     }
   ],
-  "tier": 2,
-  "tier_label": "Verifiable",
+  "tier": 1,
+  "tier_label": "Fully verifiable",
   "first_seen": "2026-09-15T13:22:09.518Z",
   "resolved_cidrs": [
     "116.202.85.24/32",

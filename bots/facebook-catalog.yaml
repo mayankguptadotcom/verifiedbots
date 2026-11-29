@@ -8,6 +8,18 @@ description: >-
 docs:
   - "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
 category: feed-fetcher
+# Provenance note. Meta's crawler page, the only docs URL here, no longer names
+# this crawler: fetched live this session (it 301s to
+# developers.facebook.com/documentation/sharing/webmasters/web-crawlers and
+# serves text/markdown) it documents exactly five - FacebookExternalHit,
+# Meta-WebIndexer, Meta-ExternalAds, Meta-ExternalAgent, Meta-ExternalFetcher -
+# and the string "facebookcatalog" appears nowhere on it, nor on the legacy
+# /crawler path, which redirects to the same place. The user agent below is
+# carried on arcjet/well-known-bots instead, which lists it under the id
+# facebook-catalog with the pattern facebookcatalog\/ and the instance
+# facebookcatalog/1.0 - an acceptable source in its own right. The page is kept
+# as the docs URL because it is Meta's crawler reference and still the right
+# place for a site owner to start; it is just not the source for this token.
 user_agents:
   patterns:
     - 'facebookcatalog/[\d.]+'
