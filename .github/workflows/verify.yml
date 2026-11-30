@@ -14,8 +14,8 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run validate
-      - name: Web Bot Auth key directories
-        run: npm run verify-wba
+      - name: Web Bot Auth key directories (exit 2 = transient, not a broken recipe)
+        run: npm run verify-wba || [ $? -eq 2 ]
       - name: Live feed verification (exit 2 = held/transient, covered by last-known-good)
         run: npm run fetch-feeds || [ $? -eq 2 ]
 
