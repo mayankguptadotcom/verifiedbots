@@ -17,9 +17,11 @@ recipes) at verifiedbots.dev. Data lives in `bots/*.yaml` (one file per bot);
     feed never writes LKG, so the identical diff recurs forever. **Review the
     diff first** — confirm the additions are really the operator's (e.g. inside
     their own netblock) and that nothing legitimate was dropped.
-- `npm run verify-wba` — fetches every `web_bot_auth` key directory. Exit 1 on any
-  non-200 or wrong content type, and **CI runs it**, so a withdrawn directory
-  turns the build red even when validate, fetch-feeds and test are all green.
+- `npm run verify-wba` — fetches every `web_bot_auth` key directory. **Exit 1 =
+  broken** (404/410, DNS gone, not https, bad JSON, no Ed25519 key), and **CI
+  runs it**, so a withdrawn directory turns the build red even when validate,
+  fetch-feeds and test are all green. A timeout, 403, 429 or 5xx is retried once
+  and, if it persists, **exits 2** (transient), which CI tolerates like fetch-feeds.
   Unlike feeds there is no last-known-good fallback: a 404 here means the
   recipe verifies nothing and must go (see `context7-crawler`, 2026-10-23).
 - `npm run build:artifacts` — rebuilds `dist/` (also refreshes `data/first-seen.json`).

@@ -45,6 +45,29 @@ describe('checkWba', () => {
     const rows2 = await checkWba([wbaBot('http://insecure.example/x')], fetcher);
     expect(rows2[0].issues.join(' ')).toMatch(/https/);
   });
+  it('treats 404 and DNS failure as hard, without retrying', async () => {
+    let calls = 0;
+    const rows = await checkWba([wbaBot('https://gone.example/x')], async () => { calls++; return { status: 404, body: '' }; }, 0);
+    expect(rows[0].severity).toBe('hard');
+    expect(calls).toBe(1);
+    const dns = Object.assign(new Error('getaddrinfo ENOTFOUND gone.example'), { code: 'ENOTFOUND' });
+    const rows2 = await checkWba([wbaBot('https://gone.example/x')], async () => { throw new TypeError('fetch failed', { cause: dns }); }, 0);
+    expect(rows2[0].severity).toBe('hard');
+  });
+  it('retries a transient failure once and passes if the retry succeeds', async () => {
+    let calls = 0;
+    const fetcher = async () => (++calls === 1 ? { status: 503, body: '' } : { status: 200, body: fx('wba_valid.json') });
+    const rows = await checkWba([wbaBot('https://flaky.example/x')], fetcher, 0);
+    expect(calls).toBe(2);
+    expect(rows[0].issues).toEqual([]);
+  });
+  it('reports a timeout or 5xx that survives the retry as soft', async () => {
+    const rows = await checkWba([wbaBot('https://slow.example/x')], async () => { throw new Error('The operation was aborted due to timeout'); }, 0);
+    expect(rows[0].severity).toBe('soft');
+    const rows2 = await checkWba([wbaBot('https://down.example/x')], async () => ({ status: 502, body: '' }), 0);
+    expect(rows2[0].severity).toBe('soft');
+    expect(rows2[0].issues.join(' ')).toMatch(/HTTP 502/);
+  });
   it('returns no rows when no bot claims web_bot_auth', async () => {
     const b = wbaBot('https://x.example'); b.verification = [];
     expect(await checkWba([b], async () => ({ status: 200, body: '' }))).toEqual([]);

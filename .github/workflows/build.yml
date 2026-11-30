@@ -8,6 +8,12 @@ on:
 permissions:
   contents: write
   issues: write
+# One build at a time, and never cancel one mid-push: the daily data commits and the
+# scheduled run land on main within the same minute, and overlapping builds raced each
+# other's `git push` (Nov 19 and Nov 29 failures).
+concurrency:
+  group: build-main
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,7 +37,14 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add -f dist/ data/last-known-good/
           git diff --cached --quiet || git commit -m 'chore: refresh feeds and dist artifacts'
-          git push
+          # main may have moved while this build ran (a data commit pushed mid-build).
+          # Rebase onto it and retry instead of failing the run on a rejected push.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            git pull --rebase origin main || { git rebase --abort || true; break; }
+          done
+          echo "::warning::could not push refreshed artifacts; the next build will publish them"
       - name: Open alert issue for held/errored feeds
         if: steps.build.outputs.alert == 'true'
         env:

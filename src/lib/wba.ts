@@ -26,23 +26,63 @@ const defaultFetcher: Fetcher = async (url) => {
   return { status: res.status, body: await res.text() };
 };
 
-export async function checkWba(bots: Bot[], fetcher: Fetcher = defaultFetcher): Promise<Array<{ botId: string; url: string; issues: string[] }>> {
-  const rows: Array<{ botId: string; url: string; issues: string[] }> = [];
+/**
+ * Same rule as feeds (fetchFeeds.ts): only a status that says the URL itself is wrong is a
+ * broken recipe. A timeout, a reset connection, 403, 429 or 5xx is the operator's origin
+ * having a bad minute, so it is retried once and then reported as soft.
+ */
+const HARD_HTTP_STATUSES = new Set([400, 404, 405, 410, 414, 451]);
+
+function isDnsFailure(e: unknown): boolean {
+  for (let cur: unknown = e, depth = 0; cur instanceof Error && depth < 5; cur = cur.cause, depth++) {
+    if ((cur as NodeJS.ErrnoException).code === 'ENOTFOUND') return true;
+  }
+  return false;
+}
+
+export type WbaRow = { botId: string; url: string; issues: string[]; severity?: 'hard' | 'soft' };
+
+export async function checkWba(
+  bots: Bot[],
+  fetcher: Fetcher = defaultFetcher,
+  retryDelayMs = 2_000,
+): Promise<WbaRow[]> {
+  const rows: WbaRow[] = [];
   for (const bot of bots) {
     for (const v of bot.verification) {
       if (v.type !== 'web_bot_auth') continue;
       const url = v.signature_agent_url;
       if (!url.startsWith('https://')) {
-        rows.push({ botId: bot.id, url, issues: ['signature_agent_url must be https'] });
+        rows.push({ botId: bot.id, url, issues: ['signature_agent_url must be https'], severity: 'hard' });
         continue;
       }
-      try {
-        const res = await fetcher(url);
-        rows.push({ botId: bot.id, url, issues: res.status === 200 ? validateKeyDirectoryBody(res.body) : [`HTTP ${res.status}`] });
-      } catch (e) {
-        rows.push({ botId: bot.id, url, issues: [`fetch failed: ${e instanceof Error ? e.message : String(e)}`] });
-      }
+      rows.push({ botId: bot.id, url, ...(await checkOne(url, fetcher, retryDelayMs)) });
     }
   }
   return rows;
+}
+
+async function checkOne(
+  url: string,
+  fetcher: Fetcher,
+  retryDelayMs: number,
+): Promise<{ issues: string[]; severity?: 'hard' | 'soft' }> {
+  let last: { issues: string[]; severity?: 'hard' | 'soft' } = { issues: [] };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0 && retryDelayMs > 0) await new Promise((r) => setTimeout(r, retryDelayMs));
+    try {
+      const res = await fetcher(url);
+      if (res.status === 200) {
+        const issues = validateKeyDirectoryBody(res.body);
+        return issues.length ? { issues, severity: 'hard' } : { issues };
+      }
+      if (HARD_HTTP_STATUSES.has(res.status)) return { issues: [`HTTP ${res.status}`], severity: 'hard' };
+      last = { issues: [`HTTP ${res.status}`], severity: 'soft' };
+    } catch (e) {
+      const issue = `fetch failed: ${e instanceof Error ? e.message : String(e)}`;
+      if (isDnsFailure(e)) return { issues: [issue], severity: 'hard' };
+      last = { issues: [issue], severity: 'soft' };
+    }
+  }
+  return last;
 }
