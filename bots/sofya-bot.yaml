@@ -1,0 +1,38 @@
+id: sofya-bot
+name: SofyaBot
+operator: { name: "Sofya, Inc.", url: "https://sofya.co" }
+description: >-
+  The web crawler for Sofya, which builds Sofya's own search index served at
+  search.sofya.co. The operator states it is building an independent index
+  rather than reselling another engine's results, which is why it crawls the
+  web itself. Its bot page documents that the crawler reads and obeys
+  robots.txt, that rules naming SofyaBot take precedence over rules for `*`,
+  and that it honours a `Crawl-delay` set for its token.
+docs:
+  - "https://sofya.co/bot"
+category: search-engine
+user_agents:
+  patterns:
+    - 'SofyaBot/\d'
+  instances:
+    - 'SofyaBot/1.0 (+https://sofya.co/bot)'
+behavior: { respects_robots_txt: true, robots_token: SofyaBot }
+verification:
+  # The bot page prints the four crawler addresses inline and then says "The
+  # same list is published as JSON at /bot/ips.json, for firewalls and
+  # bot-verification services that read it automatically". Fetched live this
+  # session: 200, application/json, "prefixes" shape, and its 4 /32s are
+  # set-identical to the four addresses printed on the page — so provenance is
+  # proved rather than inferred. creationTime 2026-09-11, i.e. stable for
+  # ~11 weeks, so a daily snapshot does not misattribute it.
+  - type: cidr_feed
+    url: "https://sofya.co/bot/ips.json"
+    format: prefixes
+  # No rdns recipe, though the operator documents one: "Each address listed
+  # with a name has forward-confirmed reverse DNS". The forward half checks out
+  # this session — crawl-1..4.sofya.co resolve to exactly the four published
+  # addresses — but PTR lookups are unavailable in this sandbox (a reverse
+  # lookup of 8.8.8.8 also fails), so the reverse half could not be confirmed.
+  # Left off rather than taken on trust; the cidr_feed already makes this
+  # Tier 1, so nothing is riding on it. A run with working PTR resolution
+  # should confirm and attach masks ["*.sofya.co"].

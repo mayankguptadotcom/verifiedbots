@@ -29,6 +29,12 @@ verification:
   # the HTML body, so `static_cidrs` remains the only honest encoding. Note this
   # page keys its entries `ip_prefix`.
   # Re-verified 2026-11-01: exact 816/816 set match, creationTime unchanged.
+  # Re-verified again 2026-12-01 against /amazonbot/searchbot-ip-addresses/: exact 816/816
+  # set match, nothing added and nothing dropped. Note for future sweeps:
+  # this page echoes the FETCHER's own egress address back in an analytics
+  # block (`user:{ ipAddress: ..., userAgent: ... }`), so a naive address
+  # scrape reads one extra IP that belongs to the machine doing the
+  # scraping, not to Amazon. Match the list region, not the whole document.
   # Snapshot creationTime: 2026-09-08.
   - type: static_cidrs
     cidrs:

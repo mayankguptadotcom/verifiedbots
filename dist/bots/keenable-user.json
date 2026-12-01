@@ -1,0 +1,44 @@
+{
+  "id": "keenable-user",
+  "name": "Keenable-User",
+  "operator": {
+    "name": "Keenable.ai, Inc.",
+    "url": "https://keenable.ai"
+  },
+  "description": "Keenable's user-triggered fetcher, which retrieves a page on behalf of a person or an agent acting for one, such as when someone asks for a specific page. The operator documents it as distinct from KeenableBot: it does not crawl the web automatically, and it is published so that site owners can see user-initiated requests in their logs. Unusually for a user-triggered fetcher, the operator documents it as controllable in robots.txt under its own token.",
+  "docs": [
+    "https://keenable.ai/bot"
+  ],
+  "category": "ai-assistant",
+  "user_agents": {
+    "patterns": [
+      "Keenable-User/\\d"
+    ],
+    "instances": [
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Keenable-User/1.0; +https://keenable.ai/bot)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "Keenable-User"
+  },
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://app.keenable.ai/bot/keenable-user.json",
+      "format": "prefixes"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-01T13:16:31.572Z",
+  "resolved_cidrs": [
+    "104.154.81.154/32",
+    "136.115.37.205/32",
+    "136.64.90.125/32",
+    "34.31.116.125/32",
+    "34.31.229.240/32",
+    "35.193.143.101/32",
+    "35.202.5.108/32"
+  ]
+}

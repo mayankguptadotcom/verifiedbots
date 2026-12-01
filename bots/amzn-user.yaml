@@ -30,6 +30,12 @@ verification:
   # the HTML body, so `static_cidrs` remains the only honest encoding. Note this
   # page keys its entries `ipv4Prefix`.
   # Re-verified 2026-11-01: exact 1023/1023 set match, creationTime unchanged.
+  # Re-verified again 2026-12-01 against /amazonbot/live-ip-addresses/: exact 1023/1023
+  # set match, nothing added and nothing dropped. Note for future sweeps:
+  # this page echoes the FETCHER's own egress address back in an analytics
+  # block (`user:{ ipAddress: ..., userAgent: ... }`), so a naive address
+  # scrape reads one extra IP that belongs to the machine doing the
+  # scraping, not to Amazon. Match the list region, not the whole document.
   # Snapshot creationTime: 2025-11-04.
   - type: static_cidrs
     cidrs:

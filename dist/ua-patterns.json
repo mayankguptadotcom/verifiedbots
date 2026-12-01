@@ -1505,6 +1505,20 @@
     ]
   },
   {
+    "id": "keenable-bot",
+    "category": "search-engine",
+    "patterns": [
+      "KeenableBot/\\d"
+    ]
+  },
+  {
+    "id": "keenable-user",
+    "category": "ai-assistant",
+    "patterns": [
+      "Keenable-User/\\d"
+    ]
+  },
+  {
     "id": "kernel-search",
     "category": "search-engine",
     "patterns": [
@@ -2464,6 +2478,20 @@
     "category": "social-preview",
     "patterns": [
       "Snap URL Preview Service"
+    ]
+  },
+  {
+    "id": "sofya-bot",
+    "category": "search-engine",
+    "patterns": [
+      "SofyaBot/\\d"
+    ]
+  },
+  {
+    "id": "sofya-user",
+    "category": "ai-assistant",
+    "patterns": [
+      "Sofya-User/\\d"
     ]
   },
   {

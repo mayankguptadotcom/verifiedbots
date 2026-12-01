@@ -1,0 +1,37 @@
+id: keenable-bot
+name: KeenableBot
+operator: { name: "Keenable.ai, Inc.", url: "https://keenable.ai" }
+description: >-
+  The crawler behind Keenable, a search index built to answer queries from AI
+  agents and applications, with answers citing the source page by link. The
+  operator documents each of its two tokens as separately controllable, states
+  that it follows the Robots Exclusion Protocol (RFC 9309) and that a group
+  naming one of its tokens takes precedence over a `User-agent: *` group, and
+  reads `noindex`, `nofollow` and `none` from both the robots meta tag and the
+  `X-Robots-Tag` response header.
+docs:
+  - "https://keenable.ai/bot"
+category: search-engine
+user_agents:
+  patterns:
+    - 'KeenableBot/\d'
+  instances:
+    - 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)'
+behavior: { respects_robots_txt: true, robots_token: KeenableBot }
+verification:
+  # Linked from the operator's own bot page under "Verifying our requests",
+  # which states each agent "sends requests only from a fixed set of IP
+  # addresses, and we publish each set as JSON, in the same format Googlebot
+  # uses" — so provenance is proved by the page, not inferred from the filename.
+  # Fetched live this session: 200, application/json, Google-style "prefixes"
+  # shape, 30 /32s, creationTime 2026-10-09 (stable for ~7 weeks, so a daily
+  # snapshot does not misattribute it).
+  - type: cidr_feed
+    url: "https://app.keenable.ai/bot/keenablebot.json"
+    format: prefixes
+  # No web_bot_auth recipe on purpose. The bot page names a key directory for
+  # this agent at keenablebot.keenable.ai, and it is live this session (200,
+  # application/http-message-signatures-directory+json) — but the same page
+  # says plainly "Our requests do not carry signatures yet, so check the
+  # address, not the signature." A signature recipe would verify nothing today.
+  # Re-check and attach once the operator states requests are signed.

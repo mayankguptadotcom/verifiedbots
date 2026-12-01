@@ -1,0 +1,35 @@
+id: keenable-user
+name: Keenable-User
+operator: { name: "Keenable.ai, Inc.", url: "https://keenable.ai" }
+description: >-
+  Keenable's user-triggered fetcher, which retrieves a page on behalf of a
+  person or an agent acting for one, such as when someone asks for a specific
+  page. The operator documents it as distinct from KeenableBot: it does not
+  crawl the web automatically, and it is published so that site owners can see
+  user-initiated requests in their logs. Unusually for a user-triggered
+  fetcher, the operator documents it as controllable in robots.txt under its
+  own token.
+docs:
+  - "https://keenable.ai/bot"
+category: ai-assistant
+user_agents:
+  patterns:
+    - 'Keenable-User/\d'
+  instances:
+    - 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Keenable-User/1.0; +https://keenable.ai/bot)'
+# The bot page states "Each token below is controlled on its own", and its
+# "To block everything" example names User-agent: Keenable-User alongside
+# KeenableBot — so robots.txt applies to this agent by the operator's own
+# account, rather than being waived as user-initiated.
+behavior: { respects_robots_txt: true, robots_token: Keenable-User }
+verification:
+  # Second of the two per-agent feeds linked under "Verifying our requests";
+  # the operator notes the lists are separate so one token can be allowed
+  # without the other. Fetched live this session: 200, application/json,
+  # "prefixes" shape, 7 /32s, creationTime 2026-10-09.
+  - type: cidr_feed
+    url: "https://app.keenable.ai/bot/keenable-user.json"
+    format: prefixes
+  # No web_bot_auth recipe — see keenable-bot.yaml. The directory at
+  # keenable-user.keenable.ai is live (200, correct media type), but the
+  # operator states requests are not signed yet.

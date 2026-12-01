@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-11-30T15:41:55.114Z",
-  "count": 439,
+  "generated_at": "2026-12-01T13:16:31.572Z",
+  "count": 443,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -23873,6 +23873,117 @@
       ]
     },
     {
+      "id": "keenable-bot",
+      "name": "KeenableBot",
+      "operator": {
+        "name": "Keenable.ai, Inc.",
+        "url": "https://keenable.ai"
+      },
+      "description": "The crawler behind Keenable, a search index built to answer queries from AI agents and applications, with answers citing the source page by link. The operator documents each of its two tokens as separately controllable, states that it follows the Robots Exclusion Protocol (RFC 9309) and that a group naming one of its tokens takes precedence over a `User-agent: *` group, and reads `noindex`, `nofollow` and `none` from both the robots meta tag and the `X-Robots-Tag` response header.",
+      "docs": [
+        "https://keenable.ai/bot"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "KeenableBot/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; KeenableBot/1.0; +https://keenable.ai/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "KeenableBot"
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://app.keenable.ai/bot/keenablebot.json",
+          "format": "prefixes"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-01T13:16:31.572Z",
+      "resolved_cidrs": [
+        "104.154.246.94/32",
+        "104.197.111.254/32",
+        "104.198.209.18/32",
+        "130.211.118.157/32",
+        "136.113.235.86/32",
+        "136.116.172.161/32",
+        "136.65.199.196/32",
+        "136.71.136.76/32",
+        "136.71.4.21/32",
+        "34.123.210.130/32",
+        "34.123.250.241/32",
+        "34.132.128.17/32",
+        "34.134.69.125/32",
+        "34.16.102.59/32",
+        "34.42.223.8/32",
+        "34.56.228.200/32",
+        "34.56.241.78/32",
+        "34.56.36.185/32",
+        "34.67.139.73/32",
+        "35.188.220.150/32",
+        "35.188.69.123/32",
+        "35.188.92.138/32",
+        "35.194.39.138/32",
+        "35.202.16.77/32",
+        "35.202.30.16/32",
+        "35.202.6.174/32",
+        "35.222.239.11/32",
+        "35.232.42.235/32",
+        "35.255.138.62/32",
+        "35.255.22.29/32"
+      ]
+    },
+    {
+      "id": "keenable-user",
+      "name": "Keenable-User",
+      "operator": {
+        "name": "Keenable.ai, Inc.",
+        "url": "https://keenable.ai"
+      },
+      "description": "Keenable's user-triggered fetcher, which retrieves a page on behalf of a person or an agent acting for one, such as when someone asks for a specific page. The operator documents it as distinct from KeenableBot: it does not crawl the web automatically, and it is published so that site owners can see user-initiated requests in their logs. Unusually for a user-triggered fetcher, the operator documents it as controllable in robots.txt under its own token.",
+      "docs": [
+        "https://keenable.ai/bot"
+      ],
+      "category": "ai-assistant",
+      "user_agents": {
+        "patterns": [
+          "Keenable-User/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Keenable-User/1.0; +https://keenable.ai/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Keenable-User"
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://app.keenable.ai/bot/keenable-user.json",
+          "format": "prefixes"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-01T13:16:31.572Z",
+      "resolved_cidrs": [
+        "104.154.81.154/32",
+        "136.115.37.205/32",
+        "136.64.90.125/32",
+        "34.31.116.125/32",
+        "34.31.229.240/32",
+        "35.193.143.101/32",
+        "35.202.5.108/32"
+      ]
+    },
+    {
       "id": "kernel-search",
       "name": "KernelSearchBot",
       "operator": {
@@ -32018,6 +32129,86 @@
       "tier_label": "Listed only",
       "first_seen": "2026-07-09T03:01:47.690Z",
       "resolved_cidrs": []
+    },
+    {
+      "id": "sofya-bot",
+      "name": "SofyaBot",
+      "operator": {
+        "name": "Sofya, Inc.",
+        "url": "https://sofya.co"
+      },
+      "description": "The web crawler for Sofya, which builds Sofya's own search index served at search.sofya.co. The operator states it is building an independent index rather than reselling another engine's results, which is why it crawls the web itself. Its bot page documents that the crawler reads and obeys robots.txt, that rules naming SofyaBot take precedence over rules for `*`, and that it honours a `Crawl-delay` set for its token.",
+      "docs": [
+        "https://sofya.co/bot"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "SofyaBot/\\d"
+        ],
+        "instances": [
+          "SofyaBot/1.0 (+https://sofya.co/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "SofyaBot"
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://sofya.co/bot/ips.json",
+          "format": "prefixes"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-01T13:16:31.572Z",
+      "resolved_cidrs": [
+        "159.195.250.248/32",
+        "159.195.254.79/32",
+        "159.195.72.86/32",
+        "206.42.109.58/32"
+      ]
+    },
+    {
+      "id": "sofya-user",
+      "name": "Sofya-User",
+      "operator": {
+        "name": "Sofya, Inc.",
+        "url": "https://sofya.co"
+      },
+      "description": "Sofya's user-triggered fetcher, which retrieves the single page a person using Sofya asks for — for example an AI agent reading a link its user gave it. The operator documents it as separate from SofyaBot, with its own address list so one can be allowed without the other, and states that it never retries under another name and is never disguised as a browser. If a site refuses Sofya-User itself, the operator states it stays away from that site for a while.",
+      "docs": [
+        "https://sofya.co/bot"
+      ],
+      "category": "ai-assistant",
+      "user_agents": {
+        "patterns": [
+          "Sofya-User/\\d"
+        ],
+        "instances": [
+          "Sofya-User/1.0 (+https://sofya.co/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Sofya-User"
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://sofya.co/bot/user-ips.json",
+          "format": "prefixes"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-01T13:16:31.572Z",
+      "resolved_cidrs": [
+        "159.195.239.163/32",
+        "206.42.109.58/32"
+      ]
     },
     {
       "id": "sogou-crawler",

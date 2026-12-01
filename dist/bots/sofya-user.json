@@ -1,0 +1,39 @@
+{
+  "id": "sofya-user",
+  "name": "Sofya-User",
+  "operator": {
+    "name": "Sofya, Inc.",
+    "url": "https://sofya.co"
+  },
+  "description": "Sofya's user-triggered fetcher, which retrieves the single page a person using Sofya asks for — for example an AI agent reading a link its user gave it. The operator documents it as separate from SofyaBot, with its own address list so one can be allowed without the other, and states that it never retries under another name and is never disguised as a browser. If a site refuses Sofya-User itself, the operator states it stays away from that site for a while.",
+  "docs": [
+    "https://sofya.co/bot"
+  ],
+  "category": "ai-assistant",
+  "user_agents": {
+    "patterns": [
+      "Sofya-User/\\d"
+    ],
+    "instances": [
+      "Sofya-User/1.0 (+https://sofya.co/bot)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "Sofya-User"
+  },
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://sofya.co/bot/user-ips.json",
+      "format": "prefixes"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-01T13:16:31.572Z",
+  "resolved_cidrs": [
+    "159.195.239.163/32",
+    "206.42.109.58/32"
+  ]
+}
