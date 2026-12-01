@@ -1,6 +1,6 @@
 {
   "url": "https://docs.svix.com/webhook-ips.json",
-  "fetched_at": "2026-12-01T13:20:41.744Z",
+  "fetched_at": "2026-12-01T22:48:19.189Z",
   "ranges": [
     "2600:1f21:1c:4000::/56",
     "3.96.105.27/32",

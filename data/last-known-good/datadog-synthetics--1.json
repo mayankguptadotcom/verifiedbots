@@ -1,6 +1,6 @@
 {
   "url": "https://ip-ranges.datadoghq.com/synthetics.json",
-  "fetched_at": "2026-12-01T13:20:04.772Z",
+  "fetched_at": "2026-12-01T22:47:49.428Z",
   "ranges": [
     "2607:4240:4000::/34"
   ]
