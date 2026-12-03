@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-03T03:57:56.018Z",
-  "count": 443,
+  "generated_at": "2026-12-03T13:23:12.173Z",
+  "count": 446,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -11054,6 +11054,76 @@
       "resolved_cidrs": []
     },
     {
+      "id": "conare-bot",
+      "name": "ConareBot",
+      "operator": {
+        "name": "Conare, Inc.",
+        "url": "https://conare.ai"
+      },
+      "description": "Conare's crawler, documented on the operator's \"Websites\" source page. It does two jobs under one name: it reads the public websites a Conare customer connects as a retrieval source, and it builds Conare's own search indexes, which developers and AI agents query. The operator documents that it reads public pages only and never signs in, that it \"never changes its User-Agent and uses no proxies\", that a page marked noindex is not indexed, that text under a TDM reservation (tdm-reservation header or meta tag, or /.well-known/tdmrep.json) is not kept, and that nothing read for Conare's own indexes is used to train a model.",
+      "docs": [
+        "https://docs.conare.ai/web"
+      ],
+      "category": "ai-crawler",
+      "user_agents": {
+        "patterns": [
+          "ConareBot/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; ConareBot/1.0; +https://docs.conare.ai/web)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "ConareBot"
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://conare.ai/conarebot.json",
+          "format": "prefixes"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-03T13:23:12.173Z",
+      "resolved_cidrs": [
+        "20.110.59.66/32",
+        "20.121.29.135/32",
+        "20.127.28.163/32",
+        "34.28.160.206/32"
+      ]
+    },
+    {
+      "id": "conare-parse",
+      "name": "conare-parse",
+      "operator": {
+        "name": "Conare, Inc.",
+        "url": "https://conare.ai"
+      },
+      "description": "Conare's single-page fetcher, used by its POST /parse API: it reads the one page a caller names and returns its parsed text. The operator documents it as explicitly not a crawl — \"POST /parse is not a crawl: it reads the one page you name, as conare-parse/1 (+https://conare.ai), and does not consult robots.txt\" — so it is listed separately from ConareBot, which does obey robots.txt. Traffic from it is user-initiated: one request per page a Conare API caller asks for.",
+      "docs": [
+        "https://docs.conare.ai/web"
+      ],
+      "category": "ai-assistant",
+      "user_agents": {
+        "patterns": [
+          "conare-parse/"
+        ],
+        "instances": [
+          "conare-parse/1 (+https://conare.ai)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-03T13:23:12.173Z",
+      "resolved_cidrs": []
+    },
+    {
       "id": "conductor-monitoring",
       "name": "Conductor Monitoring",
       "operator": {
@@ -11225,6 +11295,41 @@
         "54.73.82.123/32",
         "99.80.75.183/32"
       ]
+    },
+    {
+      "id": "cookierocks-crawler",
+      "name": "CookieRocksBot",
+      "operator": {
+        "name": "Djase Amcou LC (Cookie Rocks)",
+        "url": "https://cookierocks.com"
+      },
+      "description": "The census crawler behind Cookie Rocks, a WordPress cookie-consent plugin. Its bot page states it fetches one page per site — the home page — \"at most once every 30 days for the same site\", never follows links, never submits a form, runs no script, keeps no cookie and does not log in. It reads the HTML to record which consent plugin or consent service a site uses and its version, the domains of third-party scripts and iframes, and the folders of WordPress plugins, which feeds the aggregate figures published on the operator's own site; the operator states results are \"always published as totals: no site is ever named\".",
+      "docs": [
+        "https://cookierocks.com/bot/"
+      ],
+      "category": "security",
+      "user_agents": {
+        "patterns": [
+          "CookieRocksBot/\\d"
+        ],
+        "instances": [
+          "CookieRocksBot/1.0 (+https://cookierocks.com/bot/)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "CookieRocksBot"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://cookierocks.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-03T13:23:12.173Z",
+      "resolved_cidrs": []
     },
     {
       "id": "cortex-xpanse",

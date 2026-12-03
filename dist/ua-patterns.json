@@ -650,6 +650,20 @@
     ]
   },
   {
+    "id": "conare-bot",
+    "category": "ai-crawler",
+    "patterns": [
+      "ConareBot/\\d"
+    ]
+  },
+  {
+    "id": "conare-parse",
+    "category": "ai-assistant",
+    "patterns": [
+      "conare-parse/"
+    ]
+  },
+  {
     "id": "conductor-monitoring",
     "category": "seo",
     "patterns": [
@@ -675,6 +689,13 @@
     "category": "monitoring",
     "patterns": [
       "CookieHubScan/[\\d.]+"
+    ]
+  },
+  {
+    "id": "cookierocks-crawler",
+    "category": "security",
+    "patterns": [
+      "CookieRocksBot/\\d"
     ]
   },
   {

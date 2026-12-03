@@ -1,0 +1,44 @@
+id: cookierocks-crawler
+name: CookieRocksBot
+operator: { name: "Djase Amcou LC (Cookie Rocks)", url: "https://cookierocks.com" }
+description: >-
+  The census crawler behind Cookie Rocks, a WordPress cookie-consent plugin.
+  Its bot page states it fetches one page per site — the home page — "at most
+  once every 30 days for the same site", never follows links, never submits a
+  form, runs no script, keeps no cookie and does not log in. It reads the HTML
+  to record which consent plugin or consent service a site uses and its
+  version, the domains of third-party scripts and iframes, and the folders of
+  WordPress plugins, which feeds the aggregate figures published on the
+  operator's own site; the operator states results are "always published as
+  totals: no site is ever named".
+docs:
+  - "https://cookierocks.com/bot/"
+# Closest fit in the category enum: this is a compliance/configuration scanner
+# of public pages, in the same family as the other scanning probes listed here
+# (see echelongraph-radar), not a search, AI or SEO crawler.
+category: security
+user_agents:
+  # Quoted from the operator's bot page under "How it shows itself": "Its user
+  # agent is CookieRocksBot/1.0 (+https://cookierocks.com/bot/)".
+  patterns:
+    - 'CookieRocksBot/\d'
+  instances:
+    - 'CookieRocksBot/1.0 (+https://cookierocks.com/bot/)'
+# "It reads your robots.txt first and follows it." The page prints the opt-out
+# verbatim as `User-agent: CookieRocksBot` / `Disallow: /`, which is the
+# product token.
+behavior:
+  respects_robots_txt: true
+  robots_token: CookieRocksBot
+verification:
+  # The page's "Signed requests" section: "Its requests are signed (HTTP
+  # Message Signatures, Web Bot Auth). The public key is published at
+  # /.well-known/http-message-signatures-directory, so nobody can pass for
+  # it." Fetched live this session on the host that serves the bot page: HTTP
+  # 200, content-type application/http-message-signatures-directory+json, 90
+  # bytes, one Ed25519 OKP key (x = QkaGz72XaoGPhryPTdnNn9c1f4lEJlTzpdAmz6zwgz0),
+  # byte-identical on www.cookierocks.com. The operator publishes no IP list,
+  # so the signature is the only attribution mechanism offered — and the page
+  # is explicit that it is the one that cannot be forged.
+  - type: web_bot_auth
+    signature_agent_url: "https://cookierocks.com/.well-known/http-message-signatures-directory"

@@ -1,0 +1,53 @@
+id: conare-bot
+name: ConareBot
+operator: { name: "Conare, Inc.", url: "https://conare.ai" }
+description: >-
+  Conare's crawler, documented on the operator's "Websites" source page. It
+  does two jobs under one name: it reads the public websites a Conare customer
+  connects as a retrieval source, and it builds Conare's own search indexes,
+  which developers and AI agents query. The operator documents that it reads
+  public pages only and never signs in, that it "never changes its User-Agent
+  and uses no proxies", that a page marked noindex is not indexed, that text
+  under a TDM reservation (tdm-reservation header or meta tag, or
+  /.well-known/tdmrep.json) is not kept, and that nothing read for Conare's own
+  indexes is used to train a model.
+docs:
+  - "https://docs.conare.ai/web"
+category: ai-crawler
+user_agents:
+  # Quoted from the "The crawler" section of the operator's page, which prints
+  # the string under the label "User-Agent".
+  patterns:
+    - 'ConareBot/\d'
+  instances:
+    - 'Mozilla/5.0 (compatible; ConareBot/1.0; +https://docs.conare.ai/web)'
+# "Its robots.txt token is ConareBot. It obeys robots.txt, by the ConareBot
+# group or else *, and a site's Crawl-delay." The page notes a robots.txt
+# change takes effect within 24 hours.
+behavior:
+  respects_robots_txt: true
+  robots_token: ConareBot
+verification:
+  # "To check that a visitor is ConareBot: its address is in conarebot.json",
+  # linked on the page as https://conare.ai/conarebot.json. Fetched live this
+  # session: HTTP 200, application/json, a Google-style
+  # {"prefixes":[{"ipv4Prefix": ...}]} document, creationTime 2026-12-01.
+  # It holds four /32s: the three the page attributes by role
+  # (20.127.28.163 reads customer-connected websites, 20.110.59.66 is the test
+  # environment, 34.28.160.206 builds Conare's own indexes) plus
+  # 20.121.29.135/32, which the prose does not name — the file is the
+  # operator's machine-readable list and is treated as authoritative over the
+  # worked examples in the text. Churn is not a concern here: four reserved
+  # /32s, not a rotating pool.
+  - type: cidr_feed
+    url: "https://conare.ai/conarebot.json"
+    format: prefixes
+  # No rdns recipe, though the operator documents forward-confirmed reverse
+  # DNS for one address: "34.28.160.206 resolves to
+  # crawl-34-28-160-206.bot.conare.ai, and that name resolves back to the
+  # address." The forward half checks out this session (that name resolves to
+  # exactly 34.28.160.206), but PTR lookups are unavailable in this sandbox — a
+  # reverse lookup of 8.8.8.8 fails too — so the reverse half could not be
+  # confirmed and is not taken on trust. The cidr_feed already makes this
+  # Tier 1; a run with working PTR resolution could attach
+  # ["crawl-***-***-***-***.bot.conare.ai"].

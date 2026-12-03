@@ -24,6 +24,11 @@ category: search-engine
 user_agents:
   patterns:
     - 'AdsBot-Google'
+    # Re-read live 2026-12-03: Google now lists "AdsBot Mobile Web" under the
+    # page's "Retired special-case crawlers" heading. The pattern is kept
+    # because retired tokens still turn up in logs and because the broader
+    # 'AdsBot-Google' pattern above matches this string anyway, so dropping it
+    # would not change what this entry matches.
     - 'AdsBot-Google-Mobile'
     - 'Mediapartners-Google'
     - 'Google-Safety'

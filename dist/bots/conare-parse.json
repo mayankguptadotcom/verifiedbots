@@ -1,0 +1,29 @@
+{
+  "id": "conare-parse",
+  "name": "conare-parse",
+  "operator": {
+    "name": "Conare, Inc.",
+    "url": "https://conare.ai"
+  },
+  "description": "Conare's single-page fetcher, used by its POST /parse API: it reads the one page a caller names and returns its parsed text. The operator documents it as explicitly not a crawl — \"POST /parse is not a crawl: it reads the one page you name, as conare-parse/1 (+https://conare.ai), and does not consult robots.txt\" — so it is listed separately from ConareBot, which does obey robots.txt. Traffic from it is user-initiated: one request per page a Conare API caller asks for.",
+  "docs": [
+    "https://docs.conare.ai/web"
+  ],
+  "category": "ai-assistant",
+  "user_agents": {
+    "patterns": [
+      "conare-parse/"
+    ],
+    "instances": [
+      "conare-parse/1 (+https://conare.ai)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-03T13:23:12.173Z",
+  "resolved_cidrs": []
+}

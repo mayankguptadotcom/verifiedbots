@@ -1,0 +1,33 @@
+id: conare-parse
+name: conare-parse
+operator: { name: "Conare, Inc.", url: "https://conare.ai" }
+description: >-
+  Conare's single-page fetcher, used by its POST /parse API: it reads the one
+  page a caller names and returns its parsed text. The operator documents it as
+  explicitly not a crawl — "POST /parse is not a crawl: it reads the one page
+  you name, as conare-parse/1 (+https://conare.ai), and does not consult
+  robots.txt" — so it is listed separately from ConareBot, which does obey
+  robots.txt. Traffic from it is user-initiated: one request per page a Conare
+  API caller asks for.
+docs:
+  - "https://docs.conare.ai/web"
+category: ai-assistant
+user_agents:
+  # The operator's page prints the string inline in the sentence quoted above.
+  # It is the only form published, so the pattern is anchored on the token
+  # rather than a version digit.
+  patterns:
+    - 'conare-parse/'
+  instances:
+    - 'conare-parse/1 (+https://conare.ai)'
+# The operator states plainly that this agent "does not consult robots.txt",
+# and publishes no product token for it — consistent with user-triggered,
+# non-crawler fetches. ConareBot's robots rules do not govern it.
+behavior:
+  respects_robots_txt: false
+verification: []
+# Empty, deliberately: conarebot.json is documented as the
+# address list for ConareBot, and the page does not say /parse fetches leave
+# from those addresses. Attaching that feed here would be an inference, so this
+# entry stays Tier 3 (identity only) until the operator documents an
+# attribution mechanism for it.

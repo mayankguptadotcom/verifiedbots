@@ -1,0 +1,41 @@
+{
+  "id": "conare-bot",
+  "name": "ConareBot",
+  "operator": {
+    "name": "Conare, Inc.",
+    "url": "https://conare.ai"
+  },
+  "description": "Conare's crawler, documented on the operator's \"Websites\" source page. It does two jobs under one name: it reads the public websites a Conare customer connects as a retrieval source, and it builds Conare's own search indexes, which developers and AI agents query. The operator documents that it reads public pages only and never signs in, that it \"never changes its User-Agent and uses no proxies\", that a page marked noindex is not indexed, that text under a TDM reservation (tdm-reservation header or meta tag, or /.well-known/tdmrep.json) is not kept, and that nothing read for Conare's own indexes is used to train a model.",
+  "docs": [
+    "https://docs.conare.ai/web"
+  ],
+  "category": "ai-crawler",
+  "user_agents": {
+    "patterns": [
+      "ConareBot/\\d"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; ConareBot/1.0; +https://docs.conare.ai/web)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "ConareBot"
+  },
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://conare.ai/conarebot.json",
+      "format": "prefixes"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-03T13:23:12.173Z",
+  "resolved_cidrs": [
+    "20.110.59.66/32",
+    "20.121.29.135/32",
+    "20.127.28.163/32",
+    "34.28.160.206/32"
+  ]
+}

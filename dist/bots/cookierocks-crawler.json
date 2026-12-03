@@ -1,0 +1,35 @@
+{
+  "id": "cookierocks-crawler",
+  "name": "CookieRocksBot",
+  "operator": {
+    "name": "Djase Amcou LC (Cookie Rocks)",
+    "url": "https://cookierocks.com"
+  },
+  "description": "The census crawler behind Cookie Rocks, a WordPress cookie-consent plugin. Its bot page states it fetches one page per site — the home page — \"at most once every 30 days for the same site\", never follows links, never submits a form, runs no script, keeps no cookie and does not log in. It reads the HTML to record which consent plugin or consent service a site uses and its version, the domains of third-party scripts and iframes, and the folders of WordPress plugins, which feeds the aggregate figures published on the operator's own site; the operator states results are \"always published as totals: no site is ever named\".",
+  "docs": [
+    "https://cookierocks.com/bot/"
+  ],
+  "category": "security",
+  "user_agents": {
+    "patterns": [
+      "CookieRocksBot/\\d"
+    ],
+    "instances": [
+      "CookieRocksBot/1.0 (+https://cookierocks.com/bot/)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "CookieRocksBot"
+  },
+  "verification": [
+    {
+      "type": "web_bot_auth",
+      "signature_agent_url": "https://cookierocks.com/.well-known/http-message-signatures-directory"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-03T13:23:12.173Z",
+  "resolved_cidrs": []
+}
