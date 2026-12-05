@@ -1,0 +1,35 @@
+id: middlenetwork-user
+name: MiddleNetwork-User
+operator: { name: "middle.network", url: "https://middle.network" }
+description: >-
+  The on-demand diagnostic fetcher for middle.network, operated by Middle
+  Enterprises Pty Ltd (Australia). It only contacts a website when a human
+  visitor, API caller, or MCP client explicitly asks middle.network to run a
+  diagnostic test on that domain or URL. It inspects public HTTP headers,
+  status codes, TLS details, and page metadata in memory for immediate
+  diagnostic reporting only - raw page bodies are never stored, indexed,
+  republished, or used for AI training. Every outbound HTTP request is signed
+  with Ed25519 Web Bot Auth (RFC 9421) and carries a 30-day verifiable visit
+  reference at middle.network/bot/.
+docs:
+  - "https://middle.network/bot/user/"
+  - "https://middle.network/bot/"
+category: monitoring
+user_agents:
+  # Verbatim User-Agent from https://middle.network/bot/user/. Requests also
+  # append a 32-character visit reference comment `(ref=...)` by default; the
+  # pattern keys on the versioned product token.
+  patterns:
+    - 'MiddleNetwork-User/\d'
+  instances:
+    - 'MiddleNetwork-User/1.0 (+https://middle.network/bot/)'
+# Documented on https://middle.network/bot/user/ with explicit robots.txt
+# opt-out (`User-agent: MiddleNetwork-User` / `Disallow: /`).
+behavior:
+  respects_robots_txt: true
+  robots_token: MiddleNetwork-User
+verification:
+  # Ed25519 Web Bot Auth (RFC 9421) public key directory. Fetched live: HTTP
+  # 200, application/http-message-signatures-directory+json, self-signed JWKS.
+  - type: web_bot_auth
+    signature_agent_url: "https://user-bot.middle.network/.well-known/http-message-signatures-directory"

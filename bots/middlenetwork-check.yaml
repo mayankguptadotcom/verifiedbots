@@ -1,0 +1,37 @@
+id: middlenetwork-check
+name: MiddleNetwork-Check
+operator: { name: "middle.network", url: "https://middle.network" }
+description: >-
+  The operator-initiated scheduled website checker for middle.network,
+  operated by Middle Enterprises Pty Ltd (Australia). Runs rate-limited,
+  two-step light-touch checks directly under middle.network's control: it
+  fetches GET /robots.txt first (honouring MiddleNetwork-Check, legacy
+  MiddleNetworkBot, *, and Crawl-delay), then sends at most one HEAD request
+  to inspect public HTTPS response headers. It never reads page bodies,
+  follows linked pages, submits forms, logs in, or uses content for AI
+  training. Every outbound HTTP request is signed with Ed25519 Web Bot Auth
+  (RFC 9421) and carries a 30-day verifiable visit reference at
+  middle.network/bot/.
+docs:
+  - "https://middle.network/bot/check/"
+  - "https://middle.network/bot/"
+category: monitoring
+user_agents:
+  # Verbatim User-Agent from https://middle.network/bot/check/. Requests also
+  # append a 32-character visit reference comment `(ref=...)` by default; the
+  # pattern keys on the versioned product token.
+  patterns:
+    - 'MiddleNetwork-Check/\d'
+  instances:
+    - 'MiddleNetwork-Check/1.0 (+https://middle.network/bot/)'
+# Documented on https://middle.network/bot/check/ with explicit robots.txt
+# opt-out (`User-agent: MiddleNetwork-Check` / `Disallow: /`) and Crawl-delay
+# support.
+behavior:
+  respects_robots_txt: true
+  robots_token: MiddleNetwork-Check
+verification:
+  # Ed25519 Web Bot Auth (RFC 9421) public key directory. Fetched live: HTTP
+  # 200, application/http-message-signatures-directory+json, self-signed JWKS.
+  - type: web_bot_auth
+    signature_agent_url: "https://check-bot.middle.network/.well-known/http-message-signatures-directory"
