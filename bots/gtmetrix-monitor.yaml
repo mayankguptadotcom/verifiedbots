@@ -1,38 +1,76 @@
 id: gtmetrix-monitor
 name: GTmetrix
-operator: { name: GTmetrix, url: "https://gtmetrix.com" }
+# Operator entity sourced this session, replacing the bare brand name: the
+# about page states "GTmetrix is operated by WP Media SAS (part of group.one)",
+# and https://gtmetrix.com/legal.html gives the publisher as WP MEDIA, a French
+# société par actions simplifiée at 4 rue de la République, 69001 Lyon, with
+# Lyon Trade and Companies Register SIRET No. 800 260 648 00046. (An older
+# billing note in the FAQ still says "GTmetrix is located in Canada"; the legal
+# notice is the authoritative page and is what is recorded here.)
+operator: { name: "WP Media SAS (GTmetrix)", url: "https://gtmetrix.com" }
 description: >-
-  GTmetrix's page-performance testing agent. It loads a page in a real browser
-  from a test server the customer selects, and records timings and audit
-  results. GTmetrix publishes the addresses its test servers request from so
-  that site owners can allow or disallow them in a firewall, or keep the traffic
-  out of their analytics.
+  GTmetrix's page-performance testing agent. It loads a page in a real Chrome
+  browser from a test server the customer selects, and records timings and
+  audit results; the same agent serves scheduled monitoring and alerts for a
+  customer's own pages. GTmetrix publishes the addresses its test servers
+  request from so that site owners can allow or disallow them in a firewall, or
+  keep the traffic out of their analytics.
 docs:
   - "https://gtmetrix.com/locations.html"
+  - "https://gtmetrix.com/blog/anonymizing-your-user-agent/"
 category: monitoring
 user_agents:
-  # Pattern and instance from arcjet/well-known-bots (`gtmetrix-monitor`,
-  # fetched this session): the default string is a Chrome user agent with a
-  # trailing GTmetrix tag. Note that GTmetrix lets the person running a test
-  # anonymize the user agent, which removes that tag, so the string identifies
-  # the default configuration only — which is why the address feed matters more
-  # here than the user agent.
+  # Provenance upgraded this session from arcjet-only to the operator's own
+  # page, which prints the string verbatim and dates it: "GTmetrix's current
+  # default User-Agent (as of November 17, 2025) is: Mozilla/5.0 (X11; Linux
+  # x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0
+  # Safari/537.36 GTmetrix". Both instances below are recorded deliberately —
+  # arcjet's Chrome/117 string and the operator's current Chrome/142 one — to
+  # show that only the Chrome version moves and the trailing tag is the stable
+  # part, which is why the pattern matches the tag alone.
+  #
+  # The tag is appended to a genuine Chrome user agent because the test really
+  # is Chrome, the same shape this directory already lists for dotcom-monitor
+  # (DMBrowser) and ghost-inspector. Gate #2 was re-weighed this session now
+  # that the page is readable, because GTmetrix does offer a setting that
+  # removes the tag. It stays listable: the option is opt-in, documented rather
+  # than hidden, and the operator recommends against it — "The 'GTmetrix' tag
+  # in our browser's User-Agent string is detected by some services to
+  # whitelist our tests... Even though we do provide the option to anonymize
+  # our User-Agent, we don't recommend doing it unless you specifically need
+  # to." The identity GTmetrix ships by default is honest and documented; a
+  # customer who strips the tag will simply not match this pattern, which is
+  # the correct outcome rather than a misattribution.
   patterns:
     - 'GTmetrix'
   instances:
+    - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 GTmetrix'
     - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36 GTmetrix'
 # Tests are started by the site owner (or whoever runs the test), not by a
-# crawler walking links, and GTmetrix documents no robots.txt handling on the
-# pages reachable this session.
+# crawler walking links. Confirmed this session rather than left as an
+# assumption from an unreachable page: the FAQ, the locations page and the
+# user-agent page were all read in full and none of them claims robots.txt
+# handling or names a robots token.
 behavior: { respects_robots_txt: false }
 verification:
-  # "If you are concerned about GTmetrix requests affecting your analytics or
-  # being stopped by your firewall, you can use the IP addresses supplied to
-  # allow or disallow our servers" — https://gtmetrix.com/locations.html, which
-  # links this file as "Download Test Server Locations in TXT". Fetched live
-  # this session: HTTP 200, text/plain, 63 lines, every line a bare IPv4
-  # address. The test fleet is fixed infrastructure (the page states 114 test
-  # servers in 28 locations, each row marked Active), not a rotating pool.
+  # "Need to allowlist GTmetrix? Use the IP addresses below to allow our
+  # servers through your firewall, or to filter test traffic out of your
+  # analytics" — https://gtmetrix.com/locations/, which links this file as
+  # "Download Location Data in TXT". Fetched live this session: HTTP 200,
+  # content-type text/plain; charset=utf-8, 1033 bytes, every line a bare IPv4
+  # address (normalised to /32 by the pipeline).
+  #
+  # Provenance proved rather than assumed: the 74 addresses in the TXT file are
+  # set-identical to the 74 printed in the HTML table on the locations page,
+  # which is the page that tells site owners to allowlist them.
+  #
+  # The fleet is fixed infrastructure, not a rotating pool — the page now
+  # states 126 test servers across 33 locations, each row marked Active, and
+  # the operator treats address changes as location changes (Vancouver and
+  # Mumbai retired in favour of Seattle and Pune). It does grow: this file held
+  # 63 lines when the entry was written and holds 74 addresses now, which is
+  # the argument for keeping it a live feed rather than freezing it into
+  # static_cidrs.
   - type: cidr_feed
     url: "https://gtmetrix.com/locations.txt"
     format: text_lines

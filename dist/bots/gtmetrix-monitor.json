@@ -2,12 +2,13 @@
   "id": "gtmetrix-monitor",
   "name": "GTmetrix",
   "operator": {
-    "name": "GTmetrix",
+    "name": "WP Media SAS (GTmetrix)",
     "url": "https://gtmetrix.com"
   },
-  "description": "GTmetrix's page-performance testing agent. It loads a page in a real browser from a test server the customer selects, and records timings and audit results. GTmetrix publishes the addresses its test servers request from so that site owners can allow or disallow them in a firewall, or keep the traffic out of their analytics.",
+  "description": "GTmetrix's page-performance testing agent. It loads a page in a real Chrome browser from a test server the customer selects, and records timings and audit results; the same agent serves scheduled monitoring and alerts for a customer's own pages. GTmetrix publishes the addresses its test servers request from so that site owners can allow or disallow them in a firewall, or keep the traffic out of their analytics.",
   "docs": [
-    "https://gtmetrix.com/locations.html"
+    "https://gtmetrix.com/locations.html",
+    "https://gtmetrix.com/blog/anonymizing-your-user-agent/"
   ],
   "category": "monitoring",
   "user_agents": {
@@ -15,6 +16,7 @@
       "GTmetrix"
     ],
     "instances": [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 GTmetrix",
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36 GTmetrix"
     ]
   },

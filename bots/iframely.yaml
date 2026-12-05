@@ -29,6 +29,22 @@ verification:
   # application/http-message-signatures-directory+json, one Ed25519 key.
   - type: web_bot_auth
     signature_agent_url: "https://iframely.com/.well-known/http-message-signatures-directory"
+  # 2026-12-05: this URL returned a genuine nginx "404 Not Found" (146-byte
+  # body) on three consecutive attempts, on the www. host and on three path
+  # variants, making `fetch-feeds` exit 1. Deliberately NOT removed, and the
+  # reasons are worth recording. (a) It was fetched successfully 32 hours
+  # earlier — data/last-known-good/iframely*--0.json is stamped
+  # 2026-12-04T05:19Z — so this is a fresh failure, not a URL that is gone.
+  # (b) The operator's allowlisting page still links exactly this URL as its
+  # IPv4 list, and names no replacement. (c) https://iframely.com/ips-v6 keeps
+  # serving 200 text/plain from the same origin, and the page says both lists
+  # are "populated automatically from our internet gateways", which points at a
+  # generator failure on one list. Published data falls back to last-known-good
+  # meanwhile. Per CLAUDE.md an exit-1 feed needs a human: if this is still
+  # 404ing on a later run, drop the recipe then (the agents stay Tier 1 on
+  # web_bot_auth either way). Note for whoever does: removing this recipe
+  # renumbers the remaining one, so the ips-v6 LKG index shifts and the diff
+  # guard will hold it until --accept-held is run.
   - type: cidr_feed
     url: "https://iframely.com/ips-v4"
     format: text_lines

@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-04T05:20:10.624Z",
+  "generated_at": "2026-12-05T13:22:58.753Z",
   "count": 29,
   "bots": [
     {
@@ -5673,8 +5673,7 @@
       "tier_label": "Fully verifiable",
       "first_seen": "2026-12-01T13:16:31.572Z",
       "resolved_cidrs": [
-        "159.195.239.163/32",
-        "206.42.109.58/32"
+        "159.195.239.163/32"
       ]
     },
     {

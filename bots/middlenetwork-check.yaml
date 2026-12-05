@@ -1,0 +1,65 @@
+id: middlenetwork-check
+name: MiddleNetwork-Check
+operator: { name: "Middle Enterprises Pty Ltd (middle.network)", url: "https://middle.network" }
+description: >-
+  The scheduled, operator-initiated checker of middle.network, a network and
+  domain diagnostics service. Its own page describes each check as "strictly
+  two-step and light-touch": it fetches GET /robots.txt first, then sends "at
+  most one HEAD request to check public HTTPS response headers". The operator
+  states it "never reads page bodies, never follows linked pages, never submits
+  forms, and never logs in", never attempts to bypass paywalls, WAF rules or
+  bot challenges, and defers a destination automatically without retrying on
+  any 401, 403, 429, 503 or 5xx. Pacing is documented as a durable global
+  interval between requests, a daily request budget across all destinations and
+  a multi-day cooldown per site. Results are for "immediate diagnostic use
+  only" with no page-body storage, indexing, republication or AI training.
+docs:
+  - "https://middle.network/bot/check/"
+  - "https://middle.network/bot/"
+category: monitoring
+user_agents:
+  # Printed verbatim on the operator's page under the label "User-Agent", on
+  # both the per-bot page and the parent /bot/ overview.
+  patterns:
+    - 'MiddleNetwork-Check/\d'
+  instances:
+    - 'MiddleNetwork-Check/1.0 (+https://middle.network/bot/)'
+# The page is unusually explicit, and documents obedience for this agent even
+# though it is operator-scheduled rather than a crawler: "Reads /robots.txt
+# first, honours Disallow and Crawl-delay". Its FAQ states the precedence
+# rules: "Each bot checks its own robots.txt group first (MiddleNetwork-User or
+# MiddleNetwork-Check). If no group names that bot, we still honour any legacy
+# MiddleNetworkBot group, and otherwise fall back to *. The longest matching
+# Allow or Disallow rule wins (RFC 9309)." The printed opt-out example is
+# `User-agent: MiddleNetwork-Check` / `Disallow: /`, which is the token
+# recorded here; the operator notes a robots.txt change takes effect within the
+# hour.
+behavior:
+  respects_robots_txt: true
+  robots_token: MiddleNetwork-Check
+verification:
+  # The page's identity row gives `Signature-Agent "https://check-bot.middle.network"`
+  # and `Signature tag web-bot-auth (Ed25519)`, and the parent page states
+  # "Each bot signs requests with its own Ed25519 key and dedicated
+  # Signature-Agent key directory (Web Bot Auth)" — the two bots use separate
+  # keys so a site can tell scheduled from user-triggered traffic.
+  #
+  # Fetched live this session: HTTP 200, content-type
+  # application/http-message-signatures-directory+json, 234 bytes, one Ed25519
+  # OKP key (x = Lft6FjseTvrHa7jeMcRKVPqbSrBTAyfrCbao1yxJGFE). The directory is
+  # internally consistent: the RFC 7638 thumbprint of the published key
+  # computes to 5w4kXCOkTcJ6cNBj6PZX6BKerBj2E7HiAeHc7z8fYH0, exactly the `kid`
+  # it carries. The operator also documents that each signature binds the
+  # destination authority and Signature-Agent and expires after 60 seconds.
+  - type: web_bot_auth
+    signature_agent_url: "https://check-bot.middle.network/.well-known/http-message-signatures-directory"
+  # No IP recipe, deliberately. The operator publishes no address list: the
+  # abuse page says only "Our probe locations, listed on our status page", and
+  # that status page prints no addresses and states "Locations start on
+  # demand" — an on-demand fleet is exactly the churn case CLAUDE.md rule 4
+  # warns against, so a snapshot would misattribute it. The opt-out route for
+  # non-web probes is an e-mailed do-not-test list, not a published feed. The
+  # signature is the attribution mechanism the operator offers, and its own
+  # framing is that it is the one that cannot be forged: "Anyone can type our
+  # name into a User-Agent. Only our servers hold the private Ed25519 keys for
+  # each bot."

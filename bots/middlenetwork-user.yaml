@@ -1,0 +1,68 @@
+id: middlenetwork-user
+name: MiddleNetwork-User
+operator: { name: "Middle Enterprises Pty Ltd (middle.network)", url: "https://middle.network" }
+description: >-
+  The on-demand diagnostic fetcher of middle.network, a network and domain
+  diagnostics service. The operator documents that it "only contacts a website
+  when a human visitor, API caller, or MCP client explicitly asks
+  middle.network to run a test on that domain or URL", and that it "never runs
+  autonomous background crawls". It fetches only the submitted target — plus
+  explicit redirects, or robots.txt, sitemap.xml and llms.txt when that
+  specific tool is run — and "never logs into accounts, never forwards end-user
+  cookies or credentials, never submits forms, and never spiders arbitrary
+  linked pages". Headers, status codes, TLS details and page metadata are
+  inspected in memory and discarded; raw page bodies are "never stored,
+  indexed, republished, or used for AI training". Every target host is
+  rate-capped across all callers combined, with immediate backoff on 429 or 503.
+docs:
+  - "https://middle.network/bot/user/"
+  - "https://middle.network/bot/"
+category: monitoring
+user_agents:
+  # Printed verbatim on the operator's page under the label "User-Agent".
+  #
+  # Gate #2 note: some of this service's tools deliberately imitate another
+  # client ("what does an iPhone or Googlebot see?"). That is documented rather
+  # than hidden, and the operator binds it: such requests "include a
+  # browser/crawler prefix for accurate comparison, always end with
+  # MiddleNetwork-User/1.0 (+https://middle.network/bot/), and remain
+  # cryptographically signed by https://user-bot.middle.network", so "they
+  # never pass as anyone else". The pattern below is unanchored precisely so it
+  # still matches those prefixed forms — the honest token is always present at
+  # the end of the string.
+  patterns:
+    - 'MiddleNetwork-User/\d'
+  instances:
+    - 'MiddleNetwork-User/1.0 (+https://middle.network/bot/)'
+# respects_robots_txt is true here despite this being user-triggered service
+# traffic, on the operator's own account rather than by inference — the same
+# exception this directory records for keenable-user and sofya-user. The abuse
+# page states "We follow robots.txt: if yours asks MiddleNetwork-User,
+# MiddleNetwork-Check (or every bot) to keep out of a page, we don't fetch it",
+# the /bot/ page prints `User-agent: MiddleNetwork-User` / `Disallow: /` as the
+# opt-out, and the FAQ gives RFC 9309 precedence (own group, then legacy
+# MiddleNetworkBot, then *). The operator also draws the boundary itself:
+# robots.txt governs the checks that open a page, while checks that "look from
+# the street" (DNS, TLS handshakes, ping, traceroute, port checks, WHOIS) are
+# not page reads and are opted out of by e-mail instead.
+behavior:
+  respects_robots_txt: true
+  robots_token: MiddleNetwork-User
+verification:
+  # The page's identity row gives `Signature-Agent "https://user-bot.middle.network"`
+  # and `Signature tag web-bot-auth (Ed25519)`. The two middle.network bots
+  # sign with separate keys and separate directories, which the operator says
+  # is the point: "so firewalls and site owners can allow or block them
+  # independently".
+  #
+  # Fetched live this session: HTTP 200, content-type
+  # application/http-message-signatures-directory+json, 234 bytes, one Ed25519
+  # OKP key (x = 8015J2M7ybUtSu9zkfTouu1XDdD0FJNOGk6Vx3MCdnI), distinct from
+  # the check-bot key. Internally consistent: the RFC 7638 thumbprint of the
+  # published key computes to 82B8yE4ec25CiqdDPUYxDkWpKm7KKMcrMpp-Ds3WCnM,
+  # exactly the `kid` it carries.
+  - type: web_bot_auth
+    signature_agent_url: "https://user-bot.middle.network/.well-known/http-message-signatures-directory"
+  # No IP recipe, for the same documented reason as middlenetwork-check: the
+  # operator publishes no address list, and its status page states probe
+  # locations "start on demand", so there is no stable set to snapshot.

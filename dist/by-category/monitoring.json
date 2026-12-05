@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-04T05:20:10.624Z",
-  "count": 64,
+  "generated_at": "2026-12-05T13:22:58.753Z",
+  "count": 66,
   "bots": [
     {
       "id": "accessiblewebbot",
@@ -2211,12 +2211,13 @@
       "id": "gtmetrix-monitor",
       "name": "GTmetrix",
       "operator": {
-        "name": "GTmetrix",
+        "name": "WP Media SAS (GTmetrix)",
         "url": "https://gtmetrix.com"
       },
-      "description": "GTmetrix's page-performance testing agent. It loads a page in a real browser from a test server the customer selects, and records timings and audit results. GTmetrix publishes the addresses its test servers request from so that site owners can allow or disallow them in a firewall, or keep the traffic out of their analytics.",
+      "description": "GTmetrix's page-performance testing agent. It loads a page in a real Chrome browser from a test server the customer selects, and records timings and audit results; the same agent serves scheduled monitoring and alerts for a customer's own pages. GTmetrix publishes the addresses its test servers request from so that site owners can allow or disallow them in a firewall, or keep the traffic out of their analytics.",
       "docs": [
-        "https://gtmetrix.com/locations.html"
+        "https://gtmetrix.com/locations.html",
+        "https://gtmetrix.com/blog/anonymizing-your-user-agent/"
       ],
       "category": "monitoring",
       "user_agents": {
@@ -2224,6 +2225,7 @@
           "GTmetrix"
         ],
         "instances": [
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 GTmetrix",
           "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36 GTmetrix"
         ]
       },
@@ -2744,6 +2746,78 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-07-16T01:14:20.999Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "middlenetwork-check",
+      "name": "MiddleNetwork-Check",
+      "operator": {
+        "name": "Middle Enterprises Pty Ltd (middle.network)",
+        "url": "https://middle.network"
+      },
+      "description": "The scheduled, operator-initiated checker of middle.network, a network and domain diagnostics service. Its own page describes each check as \"strictly two-step and light-touch\": it fetches GET /robots.txt first, then sends \"at most one HEAD request to check public HTTPS response headers\". The operator states it \"never reads page bodies, never follows linked pages, never submits forms, and never logs in\", never attempts to bypass paywalls, WAF rules or bot challenges, and defers a destination automatically without retrying on any 401, 403, 429, 503 or 5xx. Pacing is documented as a durable global interval between requests, a daily request budget across all destinations and a multi-day cooldown per site. Results are for \"immediate diagnostic use only\" with no page-body storage, indexing, republication or AI training.",
+      "docs": [
+        "https://middle.network/bot/check/",
+        "https://middle.network/bot/"
+      ],
+      "category": "monitoring",
+      "user_agents": {
+        "patterns": [
+          "MiddleNetwork-Check/\\d"
+        ],
+        "instances": [
+          "MiddleNetwork-Check/1.0 (+https://middle.network/bot/)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "MiddleNetwork-Check"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://check-bot.middle.network/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-05T13:22:58.753Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "middlenetwork-user",
+      "name": "MiddleNetwork-User",
+      "operator": {
+        "name": "Middle Enterprises Pty Ltd (middle.network)",
+        "url": "https://middle.network"
+      },
+      "description": "The on-demand diagnostic fetcher of middle.network, a network and domain diagnostics service. The operator documents that it \"only contacts a website when a human visitor, API caller, or MCP client explicitly asks middle.network to run a test on that domain or URL\", and that it \"never runs autonomous background crawls\". It fetches only the submitted target — plus explicit redirects, or robots.txt, sitemap.xml and llms.txt when that specific tool is run — and \"never logs into accounts, never forwards end-user cookies or credentials, never submits forms, and never spiders arbitrary linked pages\". Headers, status codes, TLS details and page metadata are inspected in memory and discarded; raw page bodies are \"never stored, indexed, republished, or used for AI training\". Every target host is rate-capped across all callers combined, with immediate backoff on 429 or 503.",
+      "docs": [
+        "https://middle.network/bot/user/",
+        "https://middle.network/bot/"
+      ],
+      "category": "monitoring",
+      "user_agents": {
+        "patterns": [
+          "MiddleNetwork-User/\\d"
+        ],
+        "instances": [
+          "MiddleNetwork-User/1.0 (+https://middle.network/bot/)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "MiddleNetwork-User"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://user-bot.middle.network/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-05T13:22:58.753Z",
       "resolved_cidrs": []
     },
     {

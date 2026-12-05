@@ -1788,6 +1788,20 @@
     ]
   },
   {
+    "id": "middlenetwork-check",
+    "category": "monitoring",
+    "patterns": [
+      "MiddleNetwork-Check/\\d"
+    ]
+  },
+  {
+    "id": "middlenetwork-user",
+    "category": "monitoring",
+    "patterns": [
+      "MiddleNetwork-User/\\d"
+    ]
+  },
+  {
     "id": "miniflux-feedfetcher",
     "category": "feed-fetcher",
     "patterns": [

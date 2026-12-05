@@ -1,0 +1,36 @@
+{
+  "id": "middlenetwork-user",
+  "name": "MiddleNetwork-User",
+  "operator": {
+    "name": "Middle Enterprises Pty Ltd (middle.network)",
+    "url": "https://middle.network"
+  },
+  "description": "The on-demand diagnostic fetcher of middle.network, a network and domain diagnostics service. The operator documents that it \"only contacts a website when a human visitor, API caller, or MCP client explicitly asks middle.network to run a test on that domain or URL\", and that it \"never runs autonomous background crawls\". It fetches only the submitted target — plus explicit redirects, or robots.txt, sitemap.xml and llms.txt when that specific tool is run — and \"never logs into accounts, never forwards end-user cookies or credentials, never submits forms, and never spiders arbitrary linked pages\". Headers, status codes, TLS details and page metadata are inspected in memory and discarded; raw page bodies are \"never stored, indexed, republished, or used for AI training\". Every target host is rate-capped across all callers combined, with immediate backoff on 429 or 503.",
+  "docs": [
+    "https://middle.network/bot/user/",
+    "https://middle.network/bot/"
+  ],
+  "category": "monitoring",
+  "user_agents": {
+    "patterns": [
+      "MiddleNetwork-User/\\d"
+    ],
+    "instances": [
+      "MiddleNetwork-User/1.0 (+https://middle.network/bot/)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "MiddleNetwork-User"
+  },
+  "verification": [
+    {
+      "type": "web_bot_auth",
+      "signature_agent_url": "https://user-bot.middle.network/.well-known/http-message-signatures-directory"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-05T13:22:58.753Z",
+  "resolved_cidrs": []
+}
