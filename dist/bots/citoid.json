@@ -1,0 +1,41 @@
+{
+  "id": "citoid",
+  "name": "Citoid",
+  "operator": {
+    "name": "Wikimedia Foundation",
+    "url": "https://wikimediafoundation.org"
+  },
+  "description": "The Wikimedia Foundation's citation-metadata fetcher. When an editor pastes a URL into VisualEditor's cite tool on a Wikimedia wiki, Citoid fetches that one page and turns it into citation data. It is user-triggered rather than a crawler: it fetches only the identifier it was handed (a URL, DOI, ISBN, PMID, PMCID or QID) and does not discover or follow links. Wikimedia publishes an allowlisting page naming the stable user-agent token and the Foundation IP ranges the service fetches from. Citations that need a site-specific parser are delegated to a companion Zotero translation server, which sends its own agent.",
+  "docs": [
+    "https://wikitech.wikimedia.org/wiki/Citoid/Allowlisting",
+    "https://www.mediawiki.org/wiki/Citoid"
+  ],
+  "category": "social-preview",
+  "user_agents": {
+    "patterns": [
+      "Citoid/WMF"
+    ],
+    "instances": [
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Citoid/WMF (mailto:noc@wikimedia.org)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [
+    {
+      "type": "static_cidrs",
+      "cidrs": [
+        "208.80.152.0/22",
+        "2620:0:860::/46"
+      ]
+    }
+  ],
+  "tier": 2,
+  "tier_label": "Verifiable",
+  "first_seen": "2026-12-07T13:13:10.560Z",
+  "resolved_cidrs": [
+    "208.80.152.0/22",
+    "2620:0:860::/46"
+  ]
+}

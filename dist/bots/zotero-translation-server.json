@@ -1,0 +1,41 @@
+{
+  "id": "zotero-translation-server",
+  "name": "Zotero Translation Server (WMF)",
+  "operator": {
+    "name": "Wikimedia Foundation",
+    "url": "https://wikimediafoundation.org"
+  },
+  "description": "The Wikimedia Foundation's instance of Zotero's translation server, which Citoid calls when a citation needs a site-specific parser rather than generic metadata. It fetches the single page an editor asked to cite, so it is user-triggered rather than a crawler. Wikimedia's Citoid allowlisting page asks site owners to allow this agent alongside Citoid's own and gives the same Foundation IP ranges for both. The translation server is open-source software that anyone may self-host, so only the \"/WMF\" token identifies traffic as the Foundation's.",
+  "docs": [
+    "https://wikitech.wikimedia.org/wiki/Citoid/Allowlisting",
+    "https://www.mediawiki.org/wiki/Citoid"
+  ],
+  "category": "social-preview",
+  "user_agents": {
+    "patterns": [
+      "ZoteroTranslationServer/WMF"
+    ],
+    "instances": [
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 ZoteroTranslationServer/WMF (mailto:noc@wikimedia.org)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [
+    {
+      "type": "static_cidrs",
+      "cidrs": [
+        "208.80.152.0/22",
+        "2620:0:860::/46"
+      ]
+    }
+  ],
+  "tier": 2,
+  "tier_label": "Verifiable",
+  "first_seen": "2026-12-07T13:13:10.560Z",
+  "resolved_cidrs": [
+    "208.80.152.0/22",
+    "2620:0:860::/46"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-06T13:40:27.233Z",
+  "generated_at": "2026-12-07T13:16:00.011Z",
   "count": 106,
   "bots": [
     {
@@ -6271,9 +6271,9 @@
         "name": "Babbar (ibou)",
         "url": "https://www.ibou.com"
       },
-      "description": "The original crawler of Ibou, the French conversational search engine run by Babbar. It discovers publicly accessible pages and indexes them so Ibou can cite and link back to the sites it answers from. The operator documents a 5-second politeness delay per host (2.5 seconds per IP within a domain), publishes its address ranges as JSON, and documents forward-confirmed reverse DNS as the reliable way to tell a genuine request from a spoofed user agent. The same operator separately documents four newer 2.0 crawlers (ibou-search, ibou-discovery, ibou-images, ibou-news) on its crawlers page.",
+      "description": "The original crawler of Ibou, the French conversational search engine run by Babbar. It discovers publicly accessible pages and indexes them so Ibou can cite and link back to the sites it answers from. The operator documents a 5-second politeness delay per host (2.5 seconds per IP within a domain) and documents forward-confirmed reverse DNS as the reliable way to tell a genuine request from a spoofed user agent. The same operator separately documents four newer 2.0 crawlers (ibou-search, ibou-discovery, ibou-images, ibou-news) on its crawlers page, and as of 2026-12-07 that page no longer names this agent.",
       "docs": [
-        "https://www.ibou.com/iboubot.html"
+        "https://www.ibou.com/crawlers.html"
       ],
       "category": "search-engine",
       "user_agents": {
@@ -6290,23 +6290,16 @@
       },
       "verification": [
         {
-          "type": "cidr_feed",
-          "url": "https://www.ibou.com/iboubot-ip-ranges.json",
-          "format": "prefixes"
-        },
-        {
           "type": "rdns",
           "masks": [
             "*.ibou.io"
           ]
         }
       ],
-      "tier": 1,
-      "tier_label": "Fully verifiable",
+      "tier": 2,
+      "tier_label": "Verifiable",
       "first_seen": "2026-08-25T13:21:31.852Z",
-      "resolved_cidrs": [
-        "217.113.196.0/24"
-      ]
+      "resolved_cidrs": []
     },
     {
       "id": "ioncrawl",

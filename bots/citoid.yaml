@@ -1,0 +1,61 @@
+id: citoid
+name: Citoid
+operator: { name: "Wikimedia Foundation", url: "https://wikimediafoundation.org" }
+description: >-
+  The Wikimedia Foundation's citation-metadata fetcher. When an editor pastes a
+  URL into VisualEditor's cite tool on a Wikimedia wiki, Citoid fetches that one
+  page and turns it into citation data. It is user-triggered rather than a
+  crawler: it fetches only the identifier it was handed (a URL, DOI, ISBN, PMID,
+  PMCID or QID) and does not discover or follow links. Wikimedia publishes an
+  allowlisting page naming the stable user-agent token and the Foundation IP
+  ranges the service fetches from. Citations that need a site-specific parser are
+  delegated to a companion Zotero translation server, which sends its own agent.
+docs:
+  - "https://wikitech.wikimedia.org/wiki/Citoid/Allowlisting"
+  - "https://www.mediawiki.org/wiki/Citoid"
+# GATE #2 DELIBERATION (the 2026-10-01 ledger row asked for this explicitly,
+# because Phabricator T366093 "Change Citoid user agent to use same pattern as
+# Zotero" gave the motivation as reducing the chance Citoid's requests get
+# blocked — which raised the question of whether this is an honest token or an
+# evasion). Judged to PASS, on the actual string rather than on the task:
+#   * It carries a distinctive token, "Citoid/WMF", plus a mailto contact. The
+#     specific worry in that row — that the string might not contain the word
+#     publishers write in robots.txt — is answered: it does.
+#   * The browser prefix is not WMF's doing. The operator's own page says the
+#     "browsery-portion is inherited upstream from translation-server" and may
+#     change, and tells site owners to match the stable token instead.
+#   * The operator publishes an allowlisting page naming the token AND the IP
+#     ranges it fetches from. An agent built to impersonate does not publish
+#     instructions for recognising and allowing it.
+#   * `npm run validate`'s browser-UA check passes on this pattern.
+# The caveat, recorded rather than hidden: unlike the "Mozilla/5.0 (compatible;
+# XBot/1.0)" shape used by most entries here, this string embeds a complete
+# modern Chrome UA, so a naive UA sniffer will read it as a browser. That is an
+# argument about the prefix, not the token, and it did not change the call — but
+# a human who disagrees should overrule it here.
+category: social-preview
+user_agents:
+  patterns:
+    # The allowlisting page: "The 'Citoid/WMF' and 'ZoteroTranslationServer/WMF'
+    # strings should be stable. The browsery-portion is inherited upstream from
+    # translation-server and may change." So the pattern matches the stable
+    # token only, never the Chrome prefix.
+    - 'Citoid/WMF'
+  instances:
+    # Printed verbatim on wikitech.wikimedia.org/wiki/Citoid/Allowlisting as
+    # read this session (fetched as ?action=raw).
+    - 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Citoid/WMF (mailto:noc@wikimedia.org)'
+# The allowlisting page says nothing about robots.txt, and the service fetches
+# only the single URL an editor supplies, so there is no crawl for robots.txt to
+# govern — the same shape as other user-triggered metadata fetchers here.
+behavior: { respects_robots_txt: false }
+verification:
+  # "The Wikimedia Foundation (WMF) has allocated IP ranges. The ones you'll
+  # need to allowlist for citoid are: For IPv4 208.80.152.0/22 / For IPv6
+  # 2620:0:860::/46 ... These resolve to WMF controlled domains
+  # (*.wikimedia.org)" — quoted from the page as fetched this session. Not a
+  # cidr_feed: the page prints the two ranges as prose, it is not a feed.
+  - type: static_cidrs
+    cidrs:
+      - "208.80.152.0/22"
+      - "2620:0:860::/46"

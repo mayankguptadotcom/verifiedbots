@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-06T13:40:27.233Z",
-  "count": 136,
+  "generated_at": "2026-12-07T13:16:00.011Z",
+  "count": 139,
   "bots": [
     {
       "id": "accessiblewebbot",
@@ -7734,6 +7734,47 @@
       "resolved_cidrs": []
     },
     {
+      "id": "citoid",
+      "name": "Citoid",
+      "operator": {
+        "name": "Wikimedia Foundation",
+        "url": "https://wikimediafoundation.org"
+      },
+      "description": "The Wikimedia Foundation's citation-metadata fetcher. When an editor pastes a URL into VisualEditor's cite tool on a Wikimedia wiki, Citoid fetches that one page and turns it into citation data. It is user-triggered rather than a crawler: it fetches only the identifier it was handed (a URL, DOI, ISBN, PMID, PMCID or QID) and does not discover or follow links. Wikimedia publishes an allowlisting page naming the stable user-agent token and the Foundation IP ranges the service fetches from. Citations that need a site-specific parser are delegated to a companion Zotero translation server, which sends its own agent.",
+      "docs": [
+        "https://wikitech.wikimedia.org/wiki/Citoid/Allowlisting",
+        "https://www.mediawiki.org/wiki/Citoid"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "Citoid/WMF"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Citoid/WMF (mailto:noc@wikimedia.org)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "208.80.152.0/22",
+            "2620:0:860::/46"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-07T13:13:10.560Z",
+      "resolved_cidrs": [
+        "208.80.152.0/22",
+        "2620:0:860::/46"
+      ]
+    },
+    {
       "id": "clearscope",
       "name": "Clearscopebot",
       "operator": {
@@ -9224,6 +9265,43 @@
         "3.127.84.21/32",
         "54.174.58.224/27"
       ]
+    },
+    {
+      "id": "iboubot",
+      "name": "IbouBot",
+      "operator": {
+        "name": "Babbar (ibou)",
+        "url": "https://www.ibou.com"
+      },
+      "description": "The original crawler of Ibou, the French conversational search engine run by Babbar. It discovers publicly accessible pages and indexes them so Ibou can cite and link back to the sites it answers from. The operator documents a 5-second politeness delay per host (2.5 seconds per IP within a domain) and documents forward-confirmed reverse DNS as the reliable way to tell a genuine request from a spoofed user agent. The same operator separately documents four newer 2.0 crawlers (ibou-search, ibou-discovery, ibou-images, ibou-news) on its crawlers page, and as of 2026-12-07 that page no longer names this agent.",
+      "docs": [
+        "https://www.ibou.com/crawlers.html"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "IbouBot/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; IbouBot/1.0; +bot@ibou.com; +https://www.ibou.com/iboubot.html)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "IbouBot"
+      },
+      "verification": [
+        {
+          "type": "rdns",
+          "masks": [
+            "*.ibou.io"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-08-25T13:21:31.852Z",
+      "resolved_cidrs": []
     },
     {
       "id": "internet-measurement-driftnet",
@@ -13239,6 +13317,47 @@
       "tier_label": "Verifiable",
       "first_seen": "2026-07-08T19:13:49.571Z",
       "resolved_cidrs": []
+    },
+    {
+      "id": "zotero-translation-server",
+      "name": "Zotero Translation Server (WMF)",
+      "operator": {
+        "name": "Wikimedia Foundation",
+        "url": "https://wikimediafoundation.org"
+      },
+      "description": "The Wikimedia Foundation's instance of Zotero's translation server, which Citoid calls when a citation needs a site-specific parser rather than generic metadata. It fetches the single page an editor asked to cite, so it is user-triggered rather than a crawler. Wikimedia's Citoid allowlisting page asks site owners to allow this agent alongside Citoid's own and gives the same Foundation IP ranges for both. The translation server is open-source software that anyone may self-host, so only the \"/WMF\" token identifies traffic as the Foundation's.",
+      "docs": [
+        "https://wikitech.wikimedia.org/wiki/Citoid/Allowlisting",
+        "https://www.mediawiki.org/wiki/Citoid"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "ZoteroTranslationServer/WMF"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 ZoteroTranslationServer/WMF (mailto:noc@wikimedia.org)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "208.80.152.0/22",
+            "2620:0:860::/46"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-07T13:13:10.560Z",
+      "resolved_cidrs": [
+        "208.80.152.0/22",
+        "2620:0:860::/46"
+      ]
     }
   ]
 }

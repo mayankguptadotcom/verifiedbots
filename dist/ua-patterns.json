@@ -477,6 +477,13 @@
     ]
   },
   {
+    "id": "citoid",
+    "category": "social-preview",
+    "patterns": [
+      "Citoid/WMF"
+    ]
+  },
+  {
     "id": "cl0q-crawler",
     "category": "search-engine",
     "patterns": [
@@ -3199,6 +3206,13 @@
     "category": "seo",
     "patterns": [
       "ZoominfoBot"
+    ]
+  },
+  {
+    "id": "zotero-translation-server",
+    "category": "social-preview",
+    "patterns": [
+      "ZoteroTranslationServer/WMF"
     ]
   }
 ]

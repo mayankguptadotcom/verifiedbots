@@ -5,34 +5,56 @@ description: >-
   The original crawler of Ibou, the French conversational search engine run by
   Babbar. It discovers publicly accessible pages and indexes them so Ibou can
   cite and link back to the sites it answers from. The operator documents a
-  5-second politeness delay per host (2.5 seconds per IP within a domain),
-  publishes its address ranges as JSON, and documents forward-confirmed reverse
-  DNS as the reliable way to tell a genuine request from a spoofed user agent.
-  The same operator separately documents four newer 2.0 crawlers
-  (ibou-search, ibou-discovery, ibou-images, ibou-news) on its crawlers page.
+  5-second politeness delay per host (2.5 seconds per IP within a domain) and
+  documents forward-confirmed reverse DNS as the reliable way to tell a genuine
+  request from a spoofed user agent. The same operator separately documents four
+  newer 2.0 crawlers (ibou-search, ibou-discovery, ibou-images, ibou-news) on
+  its crawlers page, and as of 2026-12-07 that page no longer names this agent.
 docs:
-  # The crawler page is now served under ibou.com, which is also the domain the
-  # user agent below advertises; the ibou.io copy is still live and identical.
-  - "https://www.ibou.com/iboubot.html"
+  # 2026-12-07: https://www.ibou.com/iboubot.html still answers 200 but now
+  # serves the four-crawler content of /crawlers.html, and the string "IbouBot"
+  # appears nowhere on it; https://ibou.io/iboubot.html 301s to
+  # https://www.ibou.com/crawlers.html, so the dedicated IbouBot page is gone
+  # on both hosts. The live crawlers page is cited instead.
+  - "https://www.ibou.com/crawlers.html"
 category: search-engine
 user_agents:
   patterns:
     - 'IbouBot/\d'
   instances:
-    # Printed verbatim on the page as read this session. The entry previously
-    # recorded the ibou.io form of this string ("+bot@ibou.io;
-    # +https://ibou.io/iboubot.html"), which the operator's page no longer
-    # prints after the move to ibou.com.
+    # Recorded from the operator's own IbouBot page while it still existed
+    # (recorded 2026-11-15, commit b4050f6). Kept because the token
+    # may still appear in logs; the operator no longer prints it.
     - 'Mozilla/5.0 (compatible; IbouBot/1.0; +bot@ibou.com; +https://www.ibou.com/iboubot.html)'
 behavior: { respects_robots_txt: true, robots_token: IbouBot }
 verification:
-  # Linked from the page's "IP ranges" row. Fetched live this session: 200
-  # application/json, prefixes shape, creationTime 2025-07-25T14:16:44, one
-  # IPv4 /24 (the ibou.io copy of the same file answers identically).
-  - type: cidr_feed
-    url: "https://www.ibou.com/iboubot-ip-ranges.json"
-    format: prefixes
-  # "Reverse DNS suffix: ibou.io (forward-confirmed — see below)", with a
-  # worked host/dig example in the page's verification section.
+  # 2026-12-07: the cidr_feed that stood here
+  # (https://www.ibou.com/iboubot-ip-ranges.json, format prefixes) was REMOVED
+  # because it now returns HTTP 404 — `fetch-feeds` exit 1, the state CLAUDE.md
+  # says must never be left in place. The evidence that this is a withdrawal
+  # and not a blip: (a) the operator's own page no longer links it — the only
+  # two range files printed on www.ibou.com are ibousearch-ip-ranges.json and
+  # iboumedia-ip-ranges.json, both already consumed by the four 2.0 entries;
+  # (b) the page no longer documents an IbouBot agent at all. The legacy copy
+  # at https://ibou.io/iboubot-ip-ranges.json DOES still answer 200 with the
+  # same single prefix (217.113.196.0/24, creationTime 2025-07-25), but it was
+  # deliberately NOT substituted: ibou.io is the domain the operator has
+  # migrated off (every HTML path on it 301s to www.ibou.com), nothing on the
+  # live site links that file, and its creationTime is ~16 months old — a
+  # Tier 1 recipe pointing at an unlinked legacy artifact is the "stale IP list
+  # is worse than no IP list" case in CLAUDE.md rule 4.
+  #
+  # NOTE FOR A HUMAN: this entry now arguably fails inclusion gate #1, since
+  # the operator documents no bot by this name any more. Withdrawing a listed
+  # entry is a bigger call than fixing a recipe, so it was not made
+  # unattended — the entry is kept at Tier 2 on the rDNS recipe below and
+  # flagged here. If a later run still finds no IbouBot on the operator's
+  # pages, consider removing the entry.
+  #
+  # The rDNS recipe is retained: www.ibou.com/crawlers.html (read in full this
+  # session) still documents the suffix for the operator's crawlers — "The
+  # hostname must end in .ibou.io", with a required forward lookup whose
+  # resolved addresses must include the original IP. Nothing contradicts it,
+  # so CLAUDE.md rule 5 applies.
   - type: rdns
     masks: ["*.ibou.io"]
