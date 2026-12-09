@@ -32,16 +32,27 @@ verification:
   # linked on the page as https://conare.ai/conarebot.json. Fetched live this
   # session: HTTP 200, application/json, a Google-style
   # {"prefixes":[{"ipv4Prefix": ...}]} document, creationTime 2026-12-01.
-  # It holds four /32s: the three the page attributes by role
-  # (20.127.28.163 reads customer-connected websites, 20.110.59.66 is the test
-  # environment, 34.28.160.206 builds Conare's own indexes) plus
-  # 20.121.29.135/32, which the prose does not name — the file is the
-  # operator's machine-readable list and is treated as authoritative over the
-  # worked examples in the text. Churn is not a concern here: four reserved
-  # /32s, not a rotating pool.
+  # It holds four /32s, and as of 2026-12-09 the page attributes all four by
+  # role: 20.127.28.163 reads customer-connected websites, 20.110.59.66 is the
+  # test environment, 34.28.160.206 builds Conare's own indexes, and
+  # 20.121.29.135 "renders pages that require a browser". (That fourth role is
+  # new prose — an earlier run recorded the address as present in the file but
+  # unnamed in the text; the two now agree.) Churn is not a concern here: four
+  # reserved /32s, not a rotating pool.
   - type: cidr_feed
     url: "https://conare.ai/conarebot.json"
     format: prefixes
+  # Third bullet of the same "To check that a visitor is ConareBot" list, read
+  # in full this session: "Web Bot Auth (RFC 9421 HTTP Message Signatures,
+  # Ed25519): signed requests carry Signature-Agent: \"https://conare.ai\" and
+  # verify against conare.ai/.well-known/http-message-signatures-directory",
+  # with the directory hyperlinked. Fetched live this session: HTTP 200,
+  # application/http-message-signatures-directory+json, one Ed25519 OKP key.
+  # The operator states the signing claim itself, so this is not one of the
+  # live-directory-without-an-operator-claim cases held elsewhere in this
+  # project (cf. artsdata-crawler).
+  - type: web_bot_auth
+    signature_agent_url: "https://conare.ai/.well-known/http-message-signatures-directory"
   # No rdns recipe, though the operator documents forward-confirmed reverse
   # DNS for one address: "34.28.160.206 resolves to
   # crawl-34-28-160-206.bot.conare.ai, and that name resolves back to the

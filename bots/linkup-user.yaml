@@ -1,0 +1,45 @@
+id: linkup-user
+name: Linkup-User
+operator: { name: Linkup, url: "https://www.linkup.so" }
+description: >-
+  Linkup's on-demand page fetcher, documented on the operator's bot page
+  alongside LinkupBot. It fetches individual pages when an application built on
+  the Linkup API requests the content of a specific URL, and the operator states
+  plainly that it "does not crawl the web or follow links on its own". Linkup
+  publishes a separate CIDR list for this agent and asks site owners to check
+  both the source address and the user-agent token, since user agents can be
+  spoofed.
+docs:
+  - "https://www.linkup.so/bot"
+category: ai-assistant
+user_agents:
+  # Both strings are printed verbatim in the "Linkup-User" section of the
+  # operator's page: it gives the token under "Requests from Linkup-User
+  # contain the following user-agent token", then "An example complete
+  # user-agent is". The page explicitly advises against matching the complete
+  # string "as its version may change", so the pattern is anchored on the
+  # token plus a version digit.
+  patterns:
+    - 'Linkup-User/\d'
+  instances:
+    - 'Linkup-User/1.0 (+https://www.linkup.so/bot; bot@linkup.so)'
+# The page's robots.txt section is scoped to the crawler throughout: "LinkupBot
+# respects applicable robots.txt rules", and every worked example uses
+# `User-agent: LinkupBot`. Nothing on the page claims robots.txt compliance for
+# Linkup-User, and its traffic is API-caller-triggered rather than a crawl, so
+# no robots behaviour is recorded for it.
+behavior:
+  respects_robots_txt: false
+verification:
+  # "Linkup-User requests originate from the CIDR ranges published at:
+  # https://www.linkup.so/linkup-user-ips.txt", and the allowlisting section
+  # repeats the split — "linkupbot-ips.txt for LinkupBot, linkup-user-ips.txt
+  # for Linkup-User". Fetched live this session: HTTP 200,
+  # text/plain; charset=utf-8, three reserved IPv4 /32s
+  # (34.140.64.172, 34.172.106.31, 34.130.136.221), one per line. Churn is not
+  # a concern on this shape — three fixed /32s, not a rotating pool — and the
+  # list is disjoint from linkupbot-ips.txt (35.198.113.100/32), which confirms
+  # the two agents really do egress separately.
+  - type: cidr_feed
+    url: "https://www.linkup.so/linkup-user-ips.txt"
+    format: text_lines

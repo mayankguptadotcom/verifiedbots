@@ -31,3 +31,13 @@ verification: []
 # from those addresses. Attaching that feed here would be an inference, so this
 # entry stays Tier 3 (identity only) until the operator documents an
 # attribution mechanism for it.
+#
+# 2026-12-09: re-checked, and the same reasoning now has to be applied to Web
+# Bot Auth. The operator's page does publish a live Ed25519 key directory at
+# conare.ai/.well-known/http-message-signatures-directory, but it appears as
+# the third bullet of a list headed "To check that a visitor is ConareBot:",
+# and the Signature-Agent value it documents is the bare origin
+# "https://conare.ai" — nothing scopes it to conare-parse, and nothing on the
+# page says /parse requests are signed at all. The recipe was therefore
+# attached to conare-bot only. Attach it here if Conare ever states that
+# conare-parse signs.

@@ -1645,6 +1645,13 @@
     ]
   },
   {
+    "id": "linkup-user",
+    "category": "ai-assistant",
+    "patterns": [
+      "Linkup-User/\\d"
+    ]
+  },
+  {
     "id": "linkupbot",
     "category": "ai-crawler",
     "patterns": [

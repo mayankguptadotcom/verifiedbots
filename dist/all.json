@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-08T15:40:04.893Z",
-  "count": 450,
+  "generated_at": "2026-12-09T13:18:28.198Z",
+  "count": 451,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -11122,6 +11122,10 @@
           "type": "cidr_feed",
           "url": "https://conare.ai/conarebot.json",
           "format": "prefixes"
+        },
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://conare.ai/.well-known/http-message-signatures-directory"
         }
       ],
       "tier": 1,
@@ -24809,6 +24813,45 @@
       "first_seen": "2026-08-25T13:21:31.852Z",
       "resolved_cidrs": [
         "38.242.228.97/32"
+      ]
+    },
+    {
+      "id": "linkup-user",
+      "name": "Linkup-User",
+      "operator": {
+        "name": "Linkup",
+        "url": "https://www.linkup.so"
+      },
+      "description": "Linkup's on-demand page fetcher, documented on the operator's bot page alongside LinkupBot. It fetches individual pages when an application built on the Linkup API requests the content of a specific URL, and the operator states plainly that it \"does not crawl the web or follow links on its own\". Linkup publishes a separate CIDR list for this agent and asks site owners to check both the source address and the user-agent token, since user agents can be spoofed.",
+      "docs": [
+        "https://www.linkup.so/bot"
+      ],
+      "category": "ai-assistant",
+      "user_agents": {
+        "patterns": [
+          "Linkup-User/\\d"
+        ],
+        "instances": [
+          "Linkup-User/1.0 (+https://www.linkup.so/bot; bot@linkup.so)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://www.linkup.so/linkup-user-ips.txt",
+          "format": "text_lines"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-09T13:18:28.198Z",
+      "resolved_cidrs": [
+        "34.130.136.221/32",
+        "34.140.64.172/32",
+        "34.172.106.31/32"
       ]
     },
     {

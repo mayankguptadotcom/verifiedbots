@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-08T15:40:04.893Z",
+  "generated_at": "2026-12-09T13:18:28.198Z",
   "count": 50,
   "bots": [
     {
@@ -3127,6 +3127,10 @@
           "type": "cidr_feed",
           "url": "https://conare.ai/conarebot.json",
           "format": "prefixes"
+        },
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://conare.ai/.well-known/http-message-signatures-directory"
         }
       ],
       "tier": 1,
