@@ -1,6 +1,6 @@
 {
   "url": "https://allowlists.grafana.com/synthetics",
-  "fetched_at": "2026-12-09T18:00:16.853Z",
+  "fetched_at": "2026-12-10T19:50:41.394Z",
   "ranges": [
     "13.124.15.193/32",
     "13.228.17.76/32",
