@@ -1,0 +1,50 @@
+id: crawlforge
+name: CrawlForge
+operator: { name: CrawlForge, url: "https://www.crawlforge.dev" }
+description: >-
+  A web-data service for AI agents, reached through a hosted REST API and an MCP
+  server, which fetches pages a customer's agent asks for and returns them as
+  markdown or structured JSON. The operator publishes an Ed25519 key directory
+  and signs requests from the hosted service with HTTP Message Signatures
+  (RFC 9421, Web Bot Auth profile), so site owners can attribute them.
+docs:
+  - "https://www.crawlforge.dev/docs/policy/crawler-verification"
+category: ai-assistant
+user_agents:
+  patterns:
+    - 'CrawlForge/\d'
+  instances:
+    - 'CrawlForge/1.0.0 (+https://crawlforge.dev)'
+  # The operator also documents a retired token, "CrawlForge-Bot", which it says
+  # nothing sends any more but which it still honours as a source of robots.txt
+  # disallow rules. No pattern is written for it: there is no current instance to
+  # match, and a bare retired token would match anyone.
+behavior:
+  # true on the operator's own statement — "robots.txt is respected by default
+  # on every fetching tool" — but read the caveat before relying on it: the same
+  # page documents that a customer may pass `respect_robots: false` on an
+  # individual request, in which case the response carries a warning and the
+  # override is logged server-side as a `robots_override` entry. So compliance
+  # is the documented default rather than a guarantee. The operator also offers
+  # a platform-level opt-out that no customer flag can override, by e-mail.
+  respects_robots_txt: true
+  robots_token: CrawlForge
+verification:
+  # "Requests are signed with HTTP Message Signatures (RFC 9421) using Ed25519
+  # keys", Signature-Agent "https://www.crawlforge.dev".
+  #
+  # Fetched live this session: 200, content-type
+  # application/http-message-signatures-directory+json, 170 bytes, one Ed25519
+  # OKP key, and the directory is internally consistent — the RFC 7638
+  # thumbprint of the published key computes to
+  # WNp5-QxDvkyOegclqd03Dc8E-yk6aHonCZWNimy_TLE, exactly the `kid` it carries.
+  #
+  # This recipe is also what makes the entry attributable at all, and that is
+  # worth stating: the operator says the same user agent is sent both by the
+  # hosted API and by the self-run `crawlforge-mcp-server` npm package, so the
+  # UA alone does not distinguish the operator's traffic from anyone's local
+  # copy (the reason `crawl4ai`, `Scrapy` and `HTTrack` are not listed here).
+  # A valid signature over this key directory can only come from the hosted
+  # service, so the signature — not the token — is the accountability claim.
+  - type: web_bot_auth
+    signature_agent_url: "https://www.crawlforge.dev/.well-known/http-message-signatures-directory"

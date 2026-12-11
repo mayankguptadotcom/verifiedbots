@@ -727,6 +727,13 @@
     ]
   },
   {
+    "id": "crawlforge",
+    "category": "ai-assistant",
+    "patterns": [
+      "CrawlForge/\\d"
+    ]
+  },
+  {
     "id": "criteo",
     "category": "seo",
     "patterns": [
@@ -2527,6 +2534,13 @@
     "category": "social-preview",
     "patterns": [
       "Snap URL Preview Service"
+    ]
+  },
+  {
+    "id": "snapchat-adsbot",
+    "category": "seo",
+    "patterns": [
+      "SnapchatAds/\\d"
     ]
   },
   {

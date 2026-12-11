@@ -35,6 +35,8 @@ verification:
   # scrape reads one extra IP that belongs to the machine doing the
   # scraping, not to Amazon. Match the list region, not the whole document.
   # Snapshot creationTime: 2026-09-08.
+  # Re-verified again 2026-12-11 against /amazonbot/ip-addresses/: exact 1292/1292 set
+  # match, nothing added and nothing dropped, creationTime unchanged.
   - type: static_cidrs
     cidrs:
       - "3.81.245.78/32"

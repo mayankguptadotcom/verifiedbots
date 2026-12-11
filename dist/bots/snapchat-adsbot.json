@@ -1,0 +1,30 @@
+{
+  "id": "snapchat-adsbot",
+  "name": "SnapchatAdsBot",
+  "operator": {
+    "name": "Snap Inc.",
+    "url": "https://www.snap.com"
+  },
+  "description": "Snap's ad-review crawler. It renders the landing page URLs of ads submitted to Snapchat and reviews them to check the health and safety of the URLs attached to those ads. Beyond the submitted landing page it also crawls other URLs on the same domain: pages that fire conversion requests, and product pages listed in sitemaps linked from robots.txt.",
+  "docs": [
+    "https://businesshelp.snapchat.com/s/article/adsbot-crawler"
+  ],
+  "category": "seo",
+  "user_agents": {
+    "patterns": [
+      "SnapchatAds/\\d"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; SnapchatAds/1.0; +https://businesshelp.snapchat.com/s/article/adsbot-crawler)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false,
+    "robots_token": "SnapchatAdsBot"
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-11T13:22:33.082Z",
+  "resolved_cidrs": []
+}

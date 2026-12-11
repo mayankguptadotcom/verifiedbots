@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-10T19:51:11.912Z",
-  "count": 30,
+  "generated_at": "2026-12-11T13:22:33.082Z",
+  "count": 31,
   "bots": [
     {
       "id": "aiwebindex-agent",
@@ -2339,7 +2339,6 @@
         "20.192.5.176/28",
         "20.194.1.0/28",
         "20.195.206.224/28",
-        "20.195.206.240/28",
         "20.196.213.160/28",
         "20.196.92.176/28",
         "20.197.251.144/28",
@@ -2432,7 +2431,6 @@
         "4.201.232.64/28",
         "4.201.52.48/28",
         "4.201.58.144/28",
-        "4.201.67.144/28",
         "4.201.67.32/28",
         "4.205.128.176/28",
         "4.205.27.128/28",
@@ -2743,6 +2741,41 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-12-03T13:23:12.173Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "crawlforge",
+      "name": "CrawlForge",
+      "operator": {
+        "name": "CrawlForge",
+        "url": "https://www.crawlforge.dev"
+      },
+      "description": "A web-data service for AI agents, reached through a hosted REST API and an MCP server, which fetches pages a customer's agent asks for and returns them as markdown or structured JSON. The operator publishes an Ed25519 key directory and signs requests from the hosted service with HTTP Message Signatures (RFC 9421, Web Bot Auth profile), so site owners can attribute them.",
+      "docs": [
+        "https://www.crawlforge.dev/docs/policy/crawler-verification"
+      ],
+      "category": "ai-assistant",
+      "user_agents": {
+        "patterns": [
+          "CrawlForge/\\d"
+        ],
+        "instances": [
+          "CrawlForge/1.0.0 (+https://crawlforge.dev)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "CrawlForge"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://www.crawlforge.dev/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-11T13:22:33.082Z",
       "resolved_cidrs": []
     },
     {

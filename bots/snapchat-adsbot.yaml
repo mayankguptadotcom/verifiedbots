@@ -1,0 +1,38 @@
+id: snapchat-adsbot
+name: SnapchatAdsBot
+operator: { name: "Snap Inc.", url: "https://www.snap.com" }
+description: >-
+  Snap's ad-review crawler. It renders the landing page URLs of ads submitted to
+  Snapchat and reviews them to check the health and safety of the URLs attached
+  to those ads. Beyond the submitted landing page it also crawls other URLs on
+  the same domain: pages that fire conversion requests, and product pages listed
+  in sitemaps linked from robots.txt.
+docs:
+  - "https://businesshelp.snapchat.com/s/article/adsbot-crawler"
+category: seo
+user_agents:
+  # TRAP, and the reason this entry took several runs to source: the bot's name
+  # and its robots.txt token are both "SnapchatAdsBot", but the token it
+  # actually sends is "SnapchatAds/1.0" — no "Bot". The operator prints the
+  # string under "Webmasters may easily identify traffic from the
+  # SnapchatAdsBot by its User Agent String", and the pattern below keys on
+  # what is sent rather than on the product name.
+  patterns:
+    - 'SnapchatAds/\d'
+  instances:
+    - 'Mozilla/5.0 (compatible; SnapchatAds/1.0; +https://businesshelp.snapchat.com/s/article/adsbot-crawler)'
+behavior:
+  # Deliberately false, on the operator's own words: "SnapchatAdsBot crawls
+  # landing page URLs of ads that have been submitted to Snapchat, regardless
+  # of a site's robots.txt file." The token is still recorded because robots.txt
+  # does govern the rest of its traffic — for URLs that are not an ad's landing
+  # page the page says it uses "web crawling protocols that attempt to adhere to
+  # standard robots.txt protocol", and it prints a worked example whose second
+  # group is "User-Agent: SnapchatAdsBot".
+  respects_robots_txt: false
+  robots_token: SnapchatAdsBot
+# Empty, and the operator is the reason: the page documents the user agent as
+# the sole means of identification ("Webmasters may easily identify traffic
+# from the SnapchatAdsBot by its User Agent String") and publishes no address
+# list and no reverse-DNS method. Identity only — Tier 3.
+verification: []
