@@ -3223,6 +3223,13 @@
     ]
   },
   {
+    "id": "zapier",
+    "category": "webhook",
+    "patterns": [
+      "Zapier"
+    ]
+  },
+  {
     "id": "zoominfobot",
     "category": "seo",
     "patterns": [

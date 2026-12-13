@@ -1,0 +1,37 @@
+id: zapier
+name: Zapier
+operator: { name: Zapier, url: "https://zapier.com" }
+description: >-
+  Automation platform that sends HTTP requests to third-party endpoints on
+  behalf of its users — Webhooks by Zapier, polling triggers and app actions.
+  Not a crawler. Zapier states that every HTTP request it sends carries the
+  header "User-Agent: Zapier" and recommends matching that header where
+  allowlisting its addresses is impractical, because its traffic runs on
+  dynamically provisioned AWS us-east-1 instances with no fixed range. The
+  two addresses below are Zapier's opt-in static-IP feature, so an IP match
+  attributes traffic to Zapier but most Zapier traffic will not match.
+docs:
+  - "https://help.zapier.com/hc/en-us/articles/8496216020877-Zapier-IP-addresses-and-allowlisting"
+  - "https://docs.zapier.com/integrations/build/static-ip"
+category: webhook
+user_agents:
+  patterns:
+    - 'Zapier'
+  instances:
+    - 'Zapier'
+behavior: { respects_robots_txt: false }
+verification:
+  # docs.zapier.com/integrations/build/static-ip publishes exactly these two
+  # blocks, labelled by AWS region ("44.214.195.64/28 (us-east-1)" and
+  # "18.246.81.208/28 (us-west-2)"). They are NOT the full Zapier egress: the
+  # page says the static-IP feature applies only to requests from paid
+  # (Professional, Team, Enterprise) accounts and must be enabled per
+  # integration. Zapier publishes no feed and no complete range -- the IP
+  # allowlisting article says Zapier "does not operate with a single, static
+  # range of IP addresses" -- so this stays a documented static snapshot and
+  # the UA header is the operator's own recommended check. Both pages fetched
+  # live 2026-12-13 (200).
+  - type: static_cidrs
+    cidrs:
+      - "44.214.195.64/28"
+      - "18.246.81.208/28"
