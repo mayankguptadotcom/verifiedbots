@@ -1,0 +1,30 @@
+id: marfeel-audits
+name: Marfeel Audits Crawler
+operator: { name: Marfeel, url: "https://www.marfeel.com" }
+description: >-
+  Marfeel's audits crawler, which periodically re-crawls the URLs of a customer
+  site that receive traffic to detect structured data, meta tags and other
+  issues in the client HTML. Marfeel documents two agents for it:
+  mrfCompass-Booldog crawls each URL with a mobile user agent first and repeats
+  the fetch with a desktop one when the response carries vary: User-Agent, and
+  mrfCompass-Marshall crawls the amphtml links Booldog finds.
+docs:
+  - "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+category: seo
+user_agents:
+  # Chrome-shaped strings, so each pattern anchors on the constant
+  # self-identification Marfeel prints in the trailing platform comment.
+  patterns:
+    - 'mrfCompass-Booldog'
+    - 'mrfCompass-Marshall'
+  instances:
+    - 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA51N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Mobile Safari/537.36 (compatible; mrfCompass-Booldog/1.0)'
+    - 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; mrfCompass-Marshall/1.0)'
+behavior:
+  # Same as the other Marfeel crawlers: "good citizen practices" are documented,
+  # a robots.txt policy is not.
+  respects_robots_txt: false
+verification:
+  - type: cidr_feed
+    url: "https://hub.marfeel.com/crawler-ips.json"
+    format: json_array

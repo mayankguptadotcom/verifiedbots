@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-14T21:07:03.900Z",
-  "count": 12,
+  "generated_at": "2026-12-15T13:16:33.131Z",
+  "count": 13,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -210,6 +210,36 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-07-30T16:13:28.285Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "copyleaksbot",
+      "name": "CopyleaksBot",
+      "operator": {
+        "name": "Copyleaks",
+        "url": "https://copyleaks.com"
+      },
+      "description": "Copyleaks' web crawler, which the operator describes as discovering and crawling publicly available web pages for the search services behind its plagiarism and AI-content detection products. Copyleaks publishes the user agent, states that the crawler fully respects the robots.txt standard, and documents the robots token site owners can use to limit or block it.",
+      "docs": [
+        "https://docs.copyleaks.com/resources/legal/copyleaksbot"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "CopyleaksBot"
+        ],
+        "instances": [
+          "CopyleaksBot/1.0"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "CopyleaksBot"
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-15T13:16:33.131Z",
       "resolved_cidrs": []
     },
     {

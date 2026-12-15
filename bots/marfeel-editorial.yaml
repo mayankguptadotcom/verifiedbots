@@ -1,0 +1,35 @@
+id: marfeel-editorial
+name: Marfeel Editorial Crawler
+operator: { name: Marfeel, url: "https://www.marfeel.com" }
+description: >-
+  Marfeel's editorial crawler, which visits a publisher's URLs and builds the
+  editorial profile of each page from its metadata. Marfeel documents that it
+  crawls a URL when it first receives a hit and again whenever the content is
+  modified, and that it only crawls canonical URLs and their amphtml
+  counterparts. The crawler identifies itself with the NewsRoom.BI token and
+  all Marfeel crawler addresses are published as a JSON list.
+docs:
+  - "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+category: seo
+user_agents:
+  patterns:
+    - 'NewsRoom\.BI'
+  instances:
+    - 'Mozilla/5.0 (compatible; NewsRoom.BI/0.1; +http://www.newsroom.bi/bot.html)'
+behavior:
+  # Marfeel publishes "good citizen practices" (no proactive crawling — only
+  # URLs with active users; concurrency and re-crawl rate limits; central asset
+  # caching) but states no robots.txt policy anywhere on the page, so this stays
+  # false per the rule that it is true only when the operator documents it.
+  respects_robots_txt: false
+verification:
+  # "whitelist the static IP addresses available here" and "the Marfeel crawler
+  # IPs listed at hub.marfeel.com/crawler-ips.json". Fetched live 2026-12-15:
+  # 200 application/json, a flat JSON array of 55 bare IPv4 addresses.
+  - type: cidr_feed
+    url: "https://hub.marfeel.com/crawler-ips.json"
+    format: json_array
+  # Marfeel also documents a forward-confirmed reverse-DNS check, but the PTR it
+  # publishes is the single exact name "crawler.marfeel.com" rather than a
+  # per-host suffix. An rdns mask must be a "*." suffix, and "*.marfeel.com"
+  # would be broader than what the operator documents, so no mask is recorded.

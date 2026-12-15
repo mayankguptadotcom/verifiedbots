@@ -8,6 +8,7 @@ description: >-
   the fixed addresses it crawls from for allowlisting.
 docs:
   - "https://www.addsearch.com/bot/"
+  - "https://www.addsearch.com/docs/indexing/whitelisting-addsearch-bot/"
   - "https://www.addsearch.com/docs/indexing/excluding-content/"
 category: search-engine
 user_agents:
@@ -18,6 +19,11 @@ user_agents:
     - 'Mozilla/5.0 (compatible; AddSearchBot/0.9; +http://www.addsearch.com/bot; info@addsearch.com)'
 behavior: { respects_robots_txt: true, robots_token: AddSearchBot }
 verification:
+  # Snapshot of the list AddSearch publishes under "below is a current list of
+  # our bots' IP addresses", dated on the page "Last updated October 13th,
+  # 2026". Re-read live 2026-12-15 from the whitelisting doc above (which
+  # www.addsearch.com/bot/ now serves): 10 addresses, one more than this entry
+  # carried — 54.74.146.8 was added by the operator and is now recorded.
   - type: static_cidrs
     cidrs:
       - "18.211.152.50/32"
@@ -29,3 +35,4 @@ verification:
       - "52.22.51.159/32"
       - "52.45.51.99/32"
       - "52.205.33.118/32"
+      - "54.74.146.8/32"

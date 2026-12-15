@@ -1,0 +1,29 @@
+{
+  "id": "seoditybot",
+  "name": "SeodityBot",
+  "operator": {
+    "name": "Seodity (PQ studio)",
+    "url": "https://seodity.com"
+  },
+  "description": "Crawler for Seodity's on-site audit feature, which requests the pages of a customer's own verified project so the platform can report technical SEO issues against them. Seodity documents the user agent site owners should note when the crawler needs access.",
+  "docs": [
+    "https://docs.seodity.com/features/on-site/crawler-whitelisting"
+  ],
+  "category": "seo",
+  "user_agents": {
+    "patterns": [
+      "SeodityBot"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; SeodityBot/3.1; +https://seodity.com/bots)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-15T13:16:33.131Z",
+  "resolved_cidrs": []
+}

@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-14T21:07:03.900Z",
-  "count": 142,
+  "generated_at": "2026-12-15T13:16:33.131Z",
+  "count": 148,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -12971,6 +12971,463 @@
       ]
     },
     {
+      "id": "marfeel-amplify",
+      "name": "Marfeel Amplify",
+      "operator": {
+        "name": "Marfeel",
+        "url": "https://www.marfeel.com"
+      },
+      "description": "Fetcher used by Marfeel's Amplify service to handle images when it autoposts a publisher's content to distribution channels. Marfeel documents it as a separate user agent from its editorial, audits, flowcards and social crawlers, and it requests from the same published pool of Marfeel crawler addresses.",
+      "docs": [
+        "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "mrfCompass-Amplify"
+        ],
+        "instances": [
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; mrfCompass-Amplify/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://hub.marfeel.com/crawler-ips.json",
+          "format": "json_array"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "145.239.138.136/32",
+        "145.239.138.137/32",
+        "145.239.138.138/32",
+        "145.239.138.139/32",
+        "145.239.138.140/32",
+        "145.239.138.141/32",
+        "145.239.138.142/32",
+        "145.239.138.143/32",
+        "15.235.26.168/32",
+        "15.235.26.169/32",
+        "15.235.26.170/32",
+        "15.235.26.171/32",
+        "15.235.26.172/32",
+        "15.235.26.173/32",
+        "15.235.26.174/32",
+        "15.235.26.175/32",
+        "167.114.119.97/32",
+        "192.99.228.120/32",
+        "192.99.228.121/32",
+        "192.99.228.122/32",
+        "192.99.228.123/32",
+        "192.99.228.124/32",
+        "192.99.228.125/32",
+        "192.99.228.126/32",
+        "192.99.228.127/32",
+        "198.50.207.168/32",
+        "198.50.207.169/32",
+        "198.50.207.170/32",
+        "198.50.207.171/32",
+        "198.50.207.172/32",
+        "198.50.207.173/32",
+        "198.50.207.174/32",
+        "198.50.207.175/32",
+        "51.161.12.6/32",
+        "51.79.18.38/32",
+        "51.79.20.90/32",
+        "51.89.126.168/32",
+        "51.89.126.169/32",
+        "51.89.126.170/32",
+        "51.89.126.171/32",
+        "51.89.126.172/32",
+        "51.89.126.173/32",
+        "51.89.126.174/32",
+        "51.89.126.175/32",
+        "51.89.21.140/32",
+        "51.89.37.208/32",
+        "51.89.37.209/32",
+        "51.89.37.210/32",
+        "51.89.37.211/32",
+        "51.89.37.212/32",
+        "51.89.37.213/32",
+        "51.89.37.214/32",
+        "51.89.37.215/32",
+        "51.89.67.74/32",
+        "57.129.102.202/32"
+      ]
+    },
+    {
+      "id": "marfeel-audits",
+      "name": "Marfeel Audits Crawler",
+      "operator": {
+        "name": "Marfeel",
+        "url": "https://www.marfeel.com"
+      },
+      "description": "Marfeel's audits crawler, which periodically re-crawls the URLs of a customer site that receive traffic to detect structured data, meta tags and other issues in the client HTML. Marfeel documents two agents for it: mrfCompass-Booldog crawls each URL with a mobile user agent first and repeats the fetch with a desktop one when the response carries vary: User-Agent, and mrfCompass-Marshall crawls the amphtml links Booldog finds.",
+      "docs": [
+        "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "mrfCompass-Booldog",
+          "mrfCompass-Marshall"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA51N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Mobile Safari/537.36 (compatible; mrfCompass-Booldog/1.0)",
+          "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; mrfCompass-Marshall/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://hub.marfeel.com/crawler-ips.json",
+          "format": "json_array"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "145.239.138.136/32",
+        "145.239.138.137/32",
+        "145.239.138.138/32",
+        "145.239.138.139/32",
+        "145.239.138.140/32",
+        "145.239.138.141/32",
+        "145.239.138.142/32",
+        "145.239.138.143/32",
+        "15.235.26.168/32",
+        "15.235.26.169/32",
+        "15.235.26.170/32",
+        "15.235.26.171/32",
+        "15.235.26.172/32",
+        "15.235.26.173/32",
+        "15.235.26.174/32",
+        "15.235.26.175/32",
+        "167.114.119.97/32",
+        "192.99.228.120/32",
+        "192.99.228.121/32",
+        "192.99.228.122/32",
+        "192.99.228.123/32",
+        "192.99.228.124/32",
+        "192.99.228.125/32",
+        "192.99.228.126/32",
+        "192.99.228.127/32",
+        "198.50.207.168/32",
+        "198.50.207.169/32",
+        "198.50.207.170/32",
+        "198.50.207.171/32",
+        "198.50.207.172/32",
+        "198.50.207.173/32",
+        "198.50.207.174/32",
+        "198.50.207.175/32",
+        "51.161.12.6/32",
+        "51.79.18.38/32",
+        "51.79.20.90/32",
+        "51.89.126.168/32",
+        "51.89.126.169/32",
+        "51.89.126.170/32",
+        "51.89.126.171/32",
+        "51.89.126.172/32",
+        "51.89.126.173/32",
+        "51.89.126.174/32",
+        "51.89.126.175/32",
+        "51.89.21.140/32",
+        "51.89.37.208/32",
+        "51.89.37.209/32",
+        "51.89.37.210/32",
+        "51.89.37.211/32",
+        "51.89.37.212/32",
+        "51.89.37.213/32",
+        "51.89.37.214/32",
+        "51.89.37.215/32",
+        "51.89.67.74/32",
+        "57.129.102.202/32"
+      ]
+    },
+    {
+      "id": "marfeel-editorial",
+      "name": "Marfeel Editorial Crawler",
+      "operator": {
+        "name": "Marfeel",
+        "url": "https://www.marfeel.com"
+      },
+      "description": "Marfeel's editorial crawler, which visits a publisher's URLs and builds the editorial profile of each page from its metadata. Marfeel documents that it crawls a URL when it first receives a hit and again whenever the content is modified, and that it only crawls canonical URLs and their amphtml counterparts. The crawler identifies itself with the NewsRoom.BI token and all Marfeel crawler addresses are published as a JSON list.",
+      "docs": [
+        "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "NewsRoom\\.BI"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; NewsRoom.BI/0.1; +http://www.newsroom.bi/bot.html)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://hub.marfeel.com/crawler-ips.json",
+          "format": "json_array"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "145.239.138.136/32",
+        "145.239.138.137/32",
+        "145.239.138.138/32",
+        "145.239.138.139/32",
+        "145.239.138.140/32",
+        "145.239.138.141/32",
+        "145.239.138.142/32",
+        "145.239.138.143/32",
+        "15.235.26.168/32",
+        "15.235.26.169/32",
+        "15.235.26.170/32",
+        "15.235.26.171/32",
+        "15.235.26.172/32",
+        "15.235.26.173/32",
+        "15.235.26.174/32",
+        "15.235.26.175/32",
+        "167.114.119.97/32",
+        "192.99.228.120/32",
+        "192.99.228.121/32",
+        "192.99.228.122/32",
+        "192.99.228.123/32",
+        "192.99.228.124/32",
+        "192.99.228.125/32",
+        "192.99.228.126/32",
+        "192.99.228.127/32",
+        "198.50.207.168/32",
+        "198.50.207.169/32",
+        "198.50.207.170/32",
+        "198.50.207.171/32",
+        "198.50.207.172/32",
+        "198.50.207.173/32",
+        "198.50.207.174/32",
+        "198.50.207.175/32",
+        "51.161.12.6/32",
+        "51.79.18.38/32",
+        "51.79.20.90/32",
+        "51.89.126.168/32",
+        "51.89.126.169/32",
+        "51.89.126.170/32",
+        "51.89.126.171/32",
+        "51.89.126.172/32",
+        "51.89.126.173/32",
+        "51.89.126.174/32",
+        "51.89.126.175/32",
+        "51.89.21.140/32",
+        "51.89.37.208/32",
+        "51.89.37.209/32",
+        "51.89.37.210/32",
+        "51.89.37.211/32",
+        "51.89.37.212/32",
+        "51.89.37.213/32",
+        "51.89.37.214/32",
+        "51.89.37.215/32",
+        "51.89.67.74/32",
+        "57.129.102.202/32"
+      ]
+    },
+    {
+      "id": "marfeel-flowcards",
+      "name": "Marfeel Flowcards Crawler",
+      "operator": {
+        "name": "Marfeel",
+        "url": "https://www.marfeel.com"
+      },
+      "description": "Dedicated fetcher for Marfeel Flowcards — the cards a publisher configures to load content directly from specific URLs. Marfeel documents that this bot fetches that content under its own mrfCompass-Jukebox token and that its crawling frequency respects the cache-control header the server returns.",
+      "docs": [
+        "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "mrfCompass-Jukebox"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA51N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Mobile Safari/537.36 (compatible; mrfCompass-Jukebox/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://hub.marfeel.com/crawler-ips.json",
+          "format": "json_array"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "145.239.138.136/32",
+        "145.239.138.137/32",
+        "145.239.138.138/32",
+        "145.239.138.139/32",
+        "145.239.138.140/32",
+        "145.239.138.141/32",
+        "145.239.138.142/32",
+        "145.239.138.143/32",
+        "15.235.26.168/32",
+        "15.235.26.169/32",
+        "15.235.26.170/32",
+        "15.235.26.171/32",
+        "15.235.26.172/32",
+        "15.235.26.173/32",
+        "15.235.26.174/32",
+        "15.235.26.175/32",
+        "167.114.119.97/32",
+        "192.99.228.120/32",
+        "192.99.228.121/32",
+        "192.99.228.122/32",
+        "192.99.228.123/32",
+        "192.99.228.124/32",
+        "192.99.228.125/32",
+        "192.99.228.126/32",
+        "192.99.228.127/32",
+        "198.50.207.168/32",
+        "198.50.207.169/32",
+        "198.50.207.170/32",
+        "198.50.207.171/32",
+        "198.50.207.172/32",
+        "198.50.207.173/32",
+        "198.50.207.174/32",
+        "198.50.207.175/32",
+        "51.161.12.6/32",
+        "51.79.18.38/32",
+        "51.79.20.90/32",
+        "51.89.126.168/32",
+        "51.89.126.169/32",
+        "51.89.126.170/32",
+        "51.89.126.171/32",
+        "51.89.126.172/32",
+        "51.89.126.173/32",
+        "51.89.126.174/32",
+        "51.89.126.175/32",
+        "51.89.21.140/32",
+        "51.89.37.208/32",
+        "51.89.37.209/32",
+        "51.89.37.210/32",
+        "51.89.37.211/32",
+        "51.89.37.212/32",
+        "51.89.37.213/32",
+        "51.89.37.214/32",
+        "51.89.37.215/32",
+        "51.89.67.74/32",
+        "57.129.102.202/32"
+      ]
+    },
+    {
+      "id": "marfeel-social",
+      "name": "Marfeel Social Experiences",
+      "operator": {
+        "name": "Marfeel",
+        "url": "https://www.marfeel.com"
+      },
+      "description": "Fetcher behind Marfeel's social experiences, which the operator documents as covering Facebook, X (Twitter), Telegram, Reddit and LinkedIn distribution. Marfeel states that these experiences and services use its published public crawler addresses when they request pages from a customer site.",
+      "docs": [
+        "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "mrfCompass-Social"
+        ],
+        "instances": [
+          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36 (compatible; mrfCompass-Social/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://hub.marfeel.com/crawler-ips.json",
+          "format": "json_array"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "145.239.138.136/32",
+        "145.239.138.137/32",
+        "145.239.138.138/32",
+        "145.239.138.139/32",
+        "145.239.138.140/32",
+        "145.239.138.141/32",
+        "145.239.138.142/32",
+        "145.239.138.143/32",
+        "15.235.26.168/32",
+        "15.235.26.169/32",
+        "15.235.26.170/32",
+        "15.235.26.171/32",
+        "15.235.26.172/32",
+        "15.235.26.173/32",
+        "15.235.26.174/32",
+        "15.235.26.175/32",
+        "167.114.119.97/32",
+        "192.99.228.120/32",
+        "192.99.228.121/32",
+        "192.99.228.122/32",
+        "192.99.228.123/32",
+        "192.99.228.124/32",
+        "192.99.228.125/32",
+        "192.99.228.126/32",
+        "192.99.228.127/32",
+        "198.50.207.168/32",
+        "198.50.207.169/32",
+        "198.50.207.170/32",
+        "198.50.207.171/32",
+        "198.50.207.172/32",
+        "198.50.207.173/32",
+        "198.50.207.174/32",
+        "198.50.207.175/32",
+        "51.161.12.6/32",
+        "51.79.18.38/32",
+        "51.79.20.90/32",
+        "51.89.126.168/32",
+        "51.89.126.169/32",
+        "51.89.126.170/32",
+        "51.89.126.171/32",
+        "51.89.126.172/32",
+        "51.89.126.173/32",
+        "51.89.126.174/32",
+        "51.89.126.175/32",
+        "51.89.21.140/32",
+        "51.89.37.208/32",
+        "51.89.37.209/32",
+        "51.89.37.210/32",
+        "51.89.37.211/32",
+        "51.89.37.212/32",
+        "51.89.37.213/32",
+        "51.89.37.214/32",
+        "51.89.37.215/32",
+        "51.89.67.74/32",
+        "57.129.102.202/32"
+      ]
+    },
+    {
       "id": "marginalia",
       "name": "Marginalia",
       "operator": {
@@ -13461,6 +13918,46 @@
         "64.251.197.0/24",
         "64.251.198.0/24",
         "64.251.199.0/24"
+      ]
+    },
+    {
+      "id": "nosto-crawler",
+      "name": "NostoCrawlerBot",
+      "operator": {
+        "name": "Nosto",
+        "url": "https://www.nosto.com"
+      },
+      "description": "Nosto's product crawler, which fetches product images and product pages directly from a merchant's store as an alternative to syncing the catalogue through Nosto's product API. The operator documents that the crawler is enabled per account on request, names the user agent site owners should allow for product-page access, and points to an authoritative endpoint for the addresses it crawls from.",
+      "docs": [
+        "https://help.nosto.com/en/articles/586911-nosto-s-bot-crawler-s-header-agent-details"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "NostoCrawlerBot"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; NostoCrawlerBot/1.0; +http://my.nosto.com/tagging)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://api.nosto.com/meta",
+          "format": "github_meta",
+          "selector": "crawler"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "18.209.181.40/32",
+        "34.233.200.247/32",
+        "34.238.228.86/32"
       ]
     },
     {

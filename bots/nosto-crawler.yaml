@@ -1,0 +1,31 @@
+id: nosto-crawler
+name: NostoCrawlerBot
+operator: { name: Nosto, url: "https://www.nosto.com" }
+description: >-
+  Nosto's product crawler, which fetches product images and product pages
+  directly from a merchant's store as an alternative to syncing the catalogue
+  through Nosto's product API. The operator documents that the crawler is
+  enabled per account on request, names the user agent site owners should allow
+  for product-page access, and points to an authoritative endpoint for the
+  addresses it crawls from.
+docs:
+  - "https://help.nosto.com/en/articles/586911-nosto-s-bot-crawler-s-header-agent-details"
+category: search-engine
+user_agents:
+  patterns:
+    - 'NostoCrawlerBot'
+  instances:
+    - 'Mozilla/5.0 (compatible; NostoCrawlerBot/1.0; +http://my.nosto.com/tagging)'
+behavior:
+  # Nosto's page documents no robots.txt policy for the crawler; it is catalogue
+  # traffic a merchant switches on for their own store, so this stays false.
+  respects_robots_txt: false
+verification:
+  # "Always fetch the authoritative list from: https://api.nosto.com/meta ->
+  # 'crawler' property". Fetched live 2026-12-15: 200, 86 bytes, {"crawler":
+  # ["18.209.181.40","34.233.200.247","34.238.228.86"]} — a dot-path to an array
+  # of bare addresses, which is the github_meta shape.
+  - type: cidr_feed
+    url: "https://api.nosto.com/meta"
+    format: github_meta
+    selector: crawler

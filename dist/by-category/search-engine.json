@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-14T21:07:03.900Z",
-  "count": 106,
+  "generated_at": "2026-12-15T13:16:33.131Z",
+  "count": 108,
   "bots": [
     {
       "id": "addsearch",
@@ -13,6 +13,7 @@
       "description": "Crawler for AddSearch's hosted site-search service. It indexes the pages of customer sites so AddSearch can serve search results for them, obeys robots.txt rules written for the AddSearchBot token, and AddSearch publishes the fixed addresses it crawls from for allowlisting.",
       "docs": [
         "https://www.addsearch.com/bot/",
+        "https://www.addsearch.com/docs/indexing/whitelisting-addsearch-bot/",
         "https://www.addsearch.com/docs/indexing/excluding-content/"
       ],
       "category": "search-engine",
@@ -41,7 +42,8 @@
             "52.21.18.234/32",
             "52.22.51.159/32",
             "52.45.51.99/32",
-            "52.205.33.118/32"
+            "52.205.33.118/32",
+            "54.74.146.8/32"
           ]
         }
       ],
@@ -57,7 +59,8 @@
         "52.205.33.118/32",
         "52.21.18.234/32",
         "52.22.51.159/32",
-        "52.45.51.99/32"
+        "52.45.51.99/32",
+        "54.74.146.8/32"
       ]
     },
     {
@@ -2694,6 +2697,36 @@
         "79.125.87.0/32",
         "99.79.134.66/32"
       ]
+    },
+    {
+      "id": "datocms-searchbot",
+      "name": "DatoCmsSearchBot",
+      "operator": {
+        "name": "DatoCMS",
+        "url": "https://www.datocms.com"
+      },
+      "description": "Crawler for DatoCMS's hosted site-search feature. It starts from the sitemap directives in robots.txt (falling back to /sitemap.xml) and indexes the pages of the frontend URL configured in a customer's build trigger, ignoring links to any other domain. DatoCMS documents which robots.txt directives the crawler honours and which it does not.",
+      "docs": [
+        "https://www.datocms.com/docs/site-search/how-the-crawling-works"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "DatoCmsSearchBot"
+        ],
+        "instances": [
+          "DatoCmsSearchBot"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "DatoCmsSearchBot"
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": []
     },
     {
       "id": "daumbot",
@@ -6990,6 +7023,46 @@
       "tier_label": "Listed only",
       "first_seen": "2026-09-25T13:31:23.814Z",
       "resolved_cidrs": []
+    },
+    {
+      "id": "nosto-crawler",
+      "name": "NostoCrawlerBot",
+      "operator": {
+        "name": "Nosto",
+        "url": "https://www.nosto.com"
+      },
+      "description": "Nosto's product crawler, which fetches product images and product pages directly from a merchant's store as an alternative to syncing the catalogue through Nosto's product API. The operator documents that the crawler is enabled per account on request, names the user agent site owners should allow for product-page access, and points to an authoritative endpoint for the addresses it crawls from.",
+      "docs": [
+        "https://help.nosto.com/en/articles/586911-nosto-s-bot-crawler-s-header-agent-details"
+      ],
+      "category": "search-engine",
+      "user_agents": {
+        "patterns": [
+          "NostoCrawlerBot"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; NostoCrawlerBot/1.0; +http://my.nosto.com/tagging)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://api.nosto.com/meta",
+          "format": "github_meta",
+          "selector": "crawler"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-15T13:16:33.131Z",
+      "resolved_cidrs": [
+        "18.209.181.40/32",
+        "34.233.200.247/32",
+        "34.238.228.86/32"
+      ]
     },
     {
       "id": "openindex-crawler",

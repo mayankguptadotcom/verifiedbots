@@ -1,0 +1,27 @@
+id: datocms-searchbot
+name: DatoCmsSearchBot
+operator: { name: DatoCMS, url: "https://www.datocms.com" }
+description: >-
+  Crawler for DatoCMS's hosted site-search feature. It starts from the sitemap
+  directives in robots.txt (falling back to /sitemap.xml) and indexes the pages
+  of the frontend URL configured in a customer's build trigger, ignoring links
+  to any other domain. DatoCMS documents which robots.txt directives the crawler
+  honours and which it does not.
+docs:
+  - "https://www.datocms.com/docs/site-search/how-the-crawling-works"
+category: search-engine
+user_agents:
+  # Per-index custom suffixes are supported ("Docs" yields DatoCmsSearchBotDocs),
+  # so the pattern matches the operator-fixed prefix rather than a whole string.
+  patterns:
+    - 'DatoCmsSearchBot'
+  instances:
+    - 'DatoCmsSearchBot'
+behavior:
+  # Documented: it respects the user-agent, allow and disallow directives
+  # (case-insensitive, with * and $ support). The operator is equally explicit
+  # about the limits — no crawl-delay, no robots meta tags, only the first
+  # matching Allow/Disallow per URL, and no multiple groups per user agent.
+  respects_robots_txt: true
+  robots_token: DatoCmsSearchBot
+verification: []

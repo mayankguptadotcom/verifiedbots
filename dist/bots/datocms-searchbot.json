@@ -1,0 +1,30 @@
+{
+  "id": "datocms-searchbot",
+  "name": "DatoCmsSearchBot",
+  "operator": {
+    "name": "DatoCMS",
+    "url": "https://www.datocms.com"
+  },
+  "description": "Crawler for DatoCMS's hosted site-search feature. It starts from the sitemap directives in robots.txt (falling back to /sitemap.xml) and indexes the pages of the frontend URL configured in a customer's build trigger, ignoring links to any other domain. DatoCMS documents which robots.txt directives the crawler honours and which it does not.",
+  "docs": [
+    "https://www.datocms.com/docs/site-search/how-the-crawling-works"
+  ],
+  "category": "search-engine",
+  "user_agents": {
+    "patterns": [
+      "DatoCmsSearchBot"
+    ],
+    "instances": [
+      "DatoCmsSearchBot"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "DatoCmsSearchBot"
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-15T13:16:33.131Z",
+  "resolved_cidrs": []
+}

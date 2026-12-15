@@ -1,0 +1,93 @@
+{
+  "id": "marfeel-audits",
+  "name": "Marfeel Audits Crawler",
+  "operator": {
+    "name": "Marfeel",
+    "url": "https://www.marfeel.com"
+  },
+  "description": "Marfeel's audits crawler, which periodically re-crawls the URLs of a customer site that receive traffic to detect structured data, meta tags and other issues in the client HTML. Marfeel documents two agents for it: mrfCompass-Booldog crawls each URL with a mobile user agent first and repeats the fetch with a desktop one when the response carries vary: User-Agent, and mrfCompass-Marshall crawls the amphtml links Booldog finds.",
+  "docs": [
+    "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+  ],
+  "category": "seo",
+  "user_agents": {
+    "patterns": [
+      "mrfCompass-Booldog",
+      "mrfCompass-Marshall"
+    ],
+    "instances": [
+      "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA51N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Mobile Safari/537.36 (compatible; mrfCompass-Booldog/1.0)",
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2272.96 Mobile Safari/537.36 (compatible; mrfCompass-Marshall/1.0)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://hub.marfeel.com/crawler-ips.json",
+      "format": "json_array"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-15T13:16:33.131Z",
+  "resolved_cidrs": [
+    "145.239.138.136/32",
+    "145.239.138.137/32",
+    "145.239.138.138/32",
+    "145.239.138.139/32",
+    "145.239.138.140/32",
+    "145.239.138.141/32",
+    "145.239.138.142/32",
+    "145.239.138.143/32",
+    "15.235.26.168/32",
+    "15.235.26.169/32",
+    "15.235.26.170/32",
+    "15.235.26.171/32",
+    "15.235.26.172/32",
+    "15.235.26.173/32",
+    "15.235.26.174/32",
+    "15.235.26.175/32",
+    "167.114.119.97/32",
+    "192.99.228.120/32",
+    "192.99.228.121/32",
+    "192.99.228.122/32",
+    "192.99.228.123/32",
+    "192.99.228.124/32",
+    "192.99.228.125/32",
+    "192.99.228.126/32",
+    "192.99.228.127/32",
+    "198.50.207.168/32",
+    "198.50.207.169/32",
+    "198.50.207.170/32",
+    "198.50.207.171/32",
+    "198.50.207.172/32",
+    "198.50.207.173/32",
+    "198.50.207.174/32",
+    "198.50.207.175/32",
+    "51.161.12.6/32",
+    "51.79.18.38/32",
+    "51.79.20.90/32",
+    "51.89.126.168/32",
+    "51.89.126.169/32",
+    "51.89.126.170/32",
+    "51.89.126.171/32",
+    "51.89.126.172/32",
+    "51.89.126.173/32",
+    "51.89.126.174/32",
+    "51.89.126.175/32",
+    "51.89.21.140/32",
+    "51.89.37.208/32",
+    "51.89.37.209/32",
+    "51.89.37.210/32",
+    "51.89.37.211/32",
+    "51.89.37.212/32",
+    "51.89.37.213/32",
+    "51.89.37.214/32",
+    "51.89.37.215/32",
+    "51.89.67.74/32",
+    "57.129.102.202/32"
+  ]
+}

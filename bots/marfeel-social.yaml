@@ -1,0 +1,21 @@
+id: marfeel-social
+name: Marfeel Social Experiences
+operator: { name: Marfeel, url: "https://www.marfeel.com" }
+description: >-
+  Fetcher behind Marfeel's social experiences, which the operator documents as
+  covering Facebook, X (Twitter), Telegram, Reddit and LinkedIn distribution.
+  Marfeel states that these experiences and services use its published public
+  crawler addresses when they request pages from a customer site.
+docs:
+  - "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+category: social-preview
+user_agents:
+  patterns:
+    - 'mrfCompass-Social'
+  instances:
+    - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/98.0.4758.102 Safari/537.36 (compatible; mrfCompass-Social/1.0)'
+behavior: { respects_robots_txt: false }
+verification:
+  - type: cidr_feed
+    url: "https://hub.marfeel.com/crawler-ips.json"
+    format: json_array

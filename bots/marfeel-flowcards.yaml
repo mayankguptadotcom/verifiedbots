@@ -1,0 +1,21 @@
+id: marfeel-flowcards
+name: Marfeel Flowcards Crawler
+operator: { name: Marfeel, url: "https://www.marfeel.com" }
+description: >-
+  Dedicated fetcher for Marfeel Flowcards — the cards a publisher configures to
+  load content directly from specific URLs. Marfeel documents that this bot
+  fetches that content under its own mrfCompass-Jukebox token and that its
+  crawling frequency respects the cache-control header the server returns.
+docs:
+  - "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+category: social-preview
+user_agents:
+  patterns:
+    - 'mrfCompass-Jukebox'
+  instances:
+    - 'Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA51N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.67 Mobile Safari/537.36 (compatible; mrfCompass-Jukebox/1.0)'
+behavior: { respects_robots_txt: false }
+verification:
+  - type: cidr_feed
+    url: "https://hub.marfeel.com/crawler-ips.json"
+    format: json_array

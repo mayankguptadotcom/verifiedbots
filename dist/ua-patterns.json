@@ -706,6 +706,13 @@
     ]
   },
   {
+    "id": "copyleaksbot",
+    "category": "archiver",
+    "patterns": [
+      "CopyleaksBot"
+    ]
+  },
+  {
     "id": "cortex-xpanse",
     "category": "security",
     "patterns": [
@@ -774,6 +781,13 @@
     "category": "seo",
     "patterns": [
       "Dataprovider\\.com"
+    ]
+  },
+  {
+    "id": "datocms-searchbot",
+    "category": "search-engine",
+    "patterns": [
+      "DatoCmsSearchBot"
     ]
   },
   {
@@ -1718,6 +1732,42 @@
     ]
   },
   {
+    "id": "marfeel-amplify",
+    "category": "social-preview",
+    "patterns": [
+      "mrfCompass-Amplify"
+    ]
+  },
+  {
+    "id": "marfeel-audits",
+    "category": "seo",
+    "patterns": [
+      "mrfCompass-Booldog",
+      "mrfCompass-Marshall"
+    ]
+  },
+  {
+    "id": "marfeel-editorial",
+    "category": "seo",
+    "patterns": [
+      "NewsRoom\\.BI"
+    ]
+  },
+  {
+    "id": "marfeel-flowcards",
+    "category": "social-preview",
+    "patterns": [
+      "mrfCompass-Jukebox"
+    ]
+  },
+  {
+    "id": "marfeel-social",
+    "category": "social-preview",
+    "patterns": [
+      "mrfCompass-Social"
+    ]
+  },
+  {
     "id": "marginalia",
     "category": "search-engine",
     "patterns": [
@@ -1961,6 +2011,13 @@
     "category": "ai-crawler",
     "patterns": [
       "NoahBot/\\d"
+    ]
+  },
+  {
+    "id": "nosto-crawler",
+    "category": "search-engine",
+    "patterns": [
+      "NostoCrawlerBot"
     ]
   },
   {
@@ -2419,6 +2476,13 @@
     "category": "seo",
     "patterns": [
       "SeobilityBot"
+    ]
+  },
+  {
+    "id": "seoditybot",
+    "category": "seo",
+    "patterns": [
+      "SeodityBot"
     ]
   },
   {

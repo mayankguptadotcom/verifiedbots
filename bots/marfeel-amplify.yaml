@@ -1,0 +1,21 @@
+id: marfeel-amplify
+name: Marfeel Amplify
+operator: { name: Marfeel, url: "https://www.marfeel.com" }
+description: >-
+  Fetcher used by Marfeel's Amplify service to handle images when it autoposts a
+  publisher's content to distribution channels. Marfeel documents it as a
+  separate user agent from its editorial, audits, flowcards and social crawlers,
+  and it requests from the same published pool of Marfeel crawler addresses.
+docs:
+  - "https://www.marfeel.com/docs/analytics/sdk-integrations/marfeel-crawlers-user-agents-and-ip-whitelisting"
+category: social-preview
+user_agents:
+  patterns:
+    - 'mrfCompass-Amplify'
+  instances:
+    - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 (compatible; mrfCompass-Amplify/1.0)'
+behavior: { respects_robots_txt: false }
+verification:
+  - type: cidr_feed
+    url: "https://hub.marfeel.com/crawler-ips.json"
+    format: json_array

@@ -1,0 +1,40 @@
+{
+  "id": "nosto-crawler",
+  "name": "NostoCrawlerBot",
+  "operator": {
+    "name": "Nosto",
+    "url": "https://www.nosto.com"
+  },
+  "description": "Nosto's product crawler, which fetches product images and product pages directly from a merchant's store as an alternative to syncing the catalogue through Nosto's product API. The operator documents that the crawler is enabled per account on request, names the user agent site owners should allow for product-page access, and points to an authoritative endpoint for the addresses it crawls from.",
+  "docs": [
+    "https://help.nosto.com/en/articles/586911-nosto-s-bot-crawler-s-header-agent-details"
+  ],
+  "category": "search-engine",
+  "user_agents": {
+    "patterns": [
+      "NostoCrawlerBot"
+    ],
+    "instances": [
+      "Mozilla/5.0 (compatible; NostoCrawlerBot/1.0; +http://my.nosto.com/tagging)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://api.nosto.com/meta",
+      "format": "github_meta",
+      "selector": "crawler"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-15T13:16:33.131Z",
+  "resolved_cidrs": [
+    "18.209.181.40/32",
+    "34.233.200.247/32",
+    "34.238.228.86/32"
+  ]
+}
