@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-17T11:03:26.990Z",
-  "count": 148,
+  "generated_at": "2026-12-17T13:14:32.917Z",
+  "count": 149,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -13476,6 +13476,42 @@
         "193.183.0.173/32",
         "193.183.0.174/32"
       ]
+    },
+    {
+      "id": "metricsmine",
+      "name": "metricsmine",
+      "operator": {
+        "name": "LouzetTech S.L.U.",
+        "url": "https://www.metricsmine.com"
+      },
+      "description": "On-page SEO analyser that fetches pages its users ask it to check and crawls the sites they add for monitoring. The operator's bot page distinguishes two modes: a \"single analysis\" fetches one requested URL plus robots.txt, sitemaps, llms.txt, auth.md and /.well-known/ files without following page links, while a \"site crawl\" starts from sitemaps and links on a monitored site and revisits on a schedule to detect changes, at most 10 pages per minute per host (60 if the site owner verifies the site). On a 429 or 503 it pauses that host for the Retry-After period. Every request is signed with HTTP Message Signatures, and the page states that requests claiming to be metricsmine without a valid signature are not theirs.",
+      "docs": [
+        "https://www.metricsmine.com/bot"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "metricsmine/\\d"
+        ],
+        "instances": [
+          "metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "metricsmine"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://app.metricsmine.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": []
     },
     {
       "id": "microsoft-preview",

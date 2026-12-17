@@ -1,0 +1,44 @@
+{
+  "id": "transcend-web-auditor",
+  "name": "Transcend Web Auditor",
+  "operator": {
+    "name": "Transcend Inc.",
+    "url": "https://transcend.io"
+  },
+  "description": "The scanner behind Transcend's Web Auditor, a privacy-compliance product that scans a customer's own sites for violations - the cookies, trackers and third-party requests a page fires - and reports the findings. The operator publishes an allowlisting page for site owners whose bot protection blocks the scanner, naming both the user agent it sends and the addresses it scans from, and states that either or both may be used to recognise its traffic.",
+  "docs": [
+    "https://docs.transcend.io/docs/articles/web-auditor/allowlisting"
+  ],
+  "category": "security",
+  "user_agents": {
+    "patterns": [
+      "Transcend/\\d"
+    ],
+    "instances": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.5938.62 Safari/537.36 Transcend/1.0"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": false
+  },
+  "verification": [
+    {
+      "type": "static_cidrs",
+      "cidrs": [
+        "50.18.84.211",
+        "52.9.96.253",
+        "3.255.47.34",
+        "52.209.12.46"
+      ]
+    }
+  ],
+  "tier": 2,
+  "tier_label": "Verifiable",
+  "first_seen": "2026-12-17T13:14:32.917Z",
+  "resolved_cidrs": [
+    "3.255.47.34",
+    "50.18.84.211",
+    "52.209.12.46",
+    "52.9.96.253"
+  ]
+}

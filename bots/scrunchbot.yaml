@@ -8,11 +8,42 @@ description: >-
   internet — requests are made only in response to customer configuration.
 docs:
   - "https://scrunch.com/bots/"
+  - "https://helpcenter.scrunchai.com/en/articles/14082629-how-to-allowlist-scrunch-crawlers"
 category: monitoring
 user_agents:
   patterns:
     - 'Scrunchbot/[\d.]+'
   instances:
     - 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Scrunchbot/1.0; +https://scrunchai.com/bots)'
+# The allowlisting article asks site owners to "make sure Scrunchbot and
+# ScrunchAI-testbot are not disallowed" in robots.txt and prints an
+# "User-agent: Scrunchbot / Allow: /" example, which documents a robots token
+# but still never states that the fetcher obeys a Disallow. Combined with the
+# operator's own statement that it does not proactively crawl and fetches only
+# what a customer configures, this stays false per the non-crawler service rule.
 behavior: { respects_robots_txt: false }
-verification: []
+verification:
+  # Upgraded from Tier 3 on 2026-12-17. The operator's allowlisting article
+  # (dated March 17, 2026; fetched live this run, 200) publishes exactly three
+  # addresses under "IP Addresses:" — "34.42.160.208, 34.133.153.129,
+  # 35.223.169.148" — and says "You'll need to allowlist both our IP addresses
+  # and user agents". Copied verbatim; bare addresses normalise to /32. Scrunch
+  # publishes no feed URL, so this is a documented static snapshot.
+  - type: static_cidrs
+    cidrs:
+      - "34.42.160.208"
+      - "34.133.153.129"
+      - "35.223.169.148"
+  # FLAGGED FOR HUMAN REVIEW, not a recipe. The same article discloses, under
+  # "Additional user agents (used for specific analysis scenarios)", that
+  # Scrunch also sends
+  #   "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible;
+  #    ChatGPT-User/1.0; +https://openai.com/bot"
+  # and a plain Chrome 131 desktop string. Sending OpenAI's ChatGPT-User token
+  # from Scrunch's own infrastructure is one operator presenting another
+  # operator's bot identity, which is exactly what inclusion gate #2 excludes.
+  # Scrunch's own tokens (Scrunchbot, ScrunchAI-testbot) remain honest and
+  # self-identifying, so this entry stands, and the disclosure is itself
+  # transparent — but whether Scrunch should be listed at all is a judgment
+  # call a human should make. The three addresses above are what lets a site
+  # owner tell a Scrunch-sent "ChatGPT-User" from a real one.

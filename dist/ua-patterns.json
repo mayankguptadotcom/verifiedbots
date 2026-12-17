@@ -1440,6 +1440,13 @@
     ]
   },
   {
+    "id": "impact-compliance-bot",
+    "category": "monitoring",
+    "patterns": [
+      "Impact\\.com Agent"
+    ]
+  },
+  {
     "id": "innguma-fetcher",
     "category": "feed-fetcher",
     "patterns": [
@@ -1849,6 +1856,13 @@
     "category": "seo",
     "patterns": [
       "MTRobot/\\d"
+    ]
+  },
+  {
+    "id": "metricsmine",
+    "category": "seo",
+    "patterns": [
+      "metricsmine/\\d"
     ]
   },
   {
@@ -2367,6 +2381,13 @@
     ]
   },
   {
+    "id": "scrunchai-testbot",
+    "category": "monitoring",
+    "patterns": [
+      "ScrunchAI-testbot/[\\d.]+"
+    ]
+  },
+  {
     "id": "scrunchbot",
     "category": "monitoring",
     "patterns": [
@@ -2546,6 +2567,13 @@
     "category": "monitoring",
     "patterns": [
       "Site24x7/[\\d.]+"
+    ]
+  },
+  {
+    "id": "sitebulb",
+    "category": "seo",
+    "patterns": [
+      "sitebulb\\.com"
     ]
   },
   {
@@ -2766,6 +2794,13 @@
     "category": "search-engine",
     "patterns": [
       "TinEye"
+    ]
+  },
+  {
+    "id": "transcend-web-auditor",
+    "category": "security",
+    "patterns": [
+      "Transcend/\\d"
     ]
   },
   {

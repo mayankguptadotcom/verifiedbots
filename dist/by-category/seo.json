@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-17T11:03:26.990Z",
-  "count": 97,
+  "generated_at": "2026-12-17T13:14:32.917Z",
+  "count": 99,
   "bots": [
     {
       "id": "adobe-edge-optimize",
@@ -2063,6 +2063,42 @@
       "resolved_cidrs": []
     },
     {
+      "id": "metricsmine",
+      "name": "metricsmine",
+      "operator": {
+        "name": "LouzetTech S.L.U.",
+        "url": "https://www.metricsmine.com"
+      },
+      "description": "On-page SEO analyser that fetches pages its users ask it to check and crawls the sites they add for monitoring. The operator's bot page distinguishes two modes: a \"single analysis\" fetches one requested URL plus robots.txt, sitemaps, llms.txt, auth.md and /.well-known/ files without following page links, while a \"site crawl\" starts from sitemaps and links on a monitored site and revisits on a schedule to detect changes, at most 10 pages per minute per host (60 if the site owner verifies the site). On a 429 or 503 it pauses that host for the Retry-After period. Every request is signed with HTTP Message Signatures, and the page states that requests claiming to be metricsmine without a valid signature are not theirs.",
+      "docs": [
+        "https://www.metricsmine.com/bot"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "metricsmine/\\d"
+        ],
+        "instances": [
+          "metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "metricsmine"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://app.metricsmine.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": []
+    },
+    {
       "id": "mj12bot",
       "name": "MJ12bot",
       "operator": {
@@ -3543,6 +3579,36 @@
       "tier": 2,
       "tier_label": "Verifiable",
       "first_seen": "2026-07-08T19:13:49.571Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "sitebulb",
+      "name": "Sitebulb",
+      "operator": {
+        "name": "Sitebulb",
+        "url": "https://sitebulb.com"
+      },
+      "description": "The crawler of Sitebulb, a technical-SEO auditing tool sold as desktop software and as a hosted service (Sitebulb Cloud). It crawls a site only when one of its users starts an audit of that site - the operator states Sitebulb \"is not a public bot\" and \"will only ever crawl a website if a user proactively chooses to use it while performing an audit\". Sitebulb documents two default user agents, Desktop and Smartphone, each carrying its own identity and a link back to the operator's site.",
+      "docs": [
+        "https://support.sitebulb.com/en/articles/9993764-sitebulb-s-user-agent",
+        "https://support.sitebulb.com/en/articles/11666005-identifying-traffic-from-sitebulb-cloud"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "sitebulb\\.com"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6439.0 Mobile Safari/537.36 +https://sitebulb.com"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-17T13:14:32.917Z",
       "resolved_cidrs": []
     },
     {

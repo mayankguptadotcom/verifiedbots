@@ -1,0 +1,62 @@
+id: sitebulb
+name: Sitebulb
+operator: { name: Sitebulb, url: "https://sitebulb.com" }
+description: >-
+  The crawler of Sitebulb, a technical-SEO auditing tool sold as desktop
+  software and as a hosted service (Sitebulb Cloud). It crawls a site only when
+  one of its users starts an audit of that site - the operator states Sitebulb
+  "is not a public bot" and "will only ever crawl a website if a user
+  proactively chooses to use it while performing an audit". Sitebulb documents
+  two default user agents, Desktop and Smartphone, each carrying its own
+  identity and a link back to the operator's site.
+docs:
+  - "https://support.sitebulb.com/en/articles/9993764-sitebulb-s-user-agent"
+  - "https://support.sitebulb.com/en/articles/11666005-identifying-traffic-from-sitebulb-cloud"
+category: seo
+user_agents:
+  # Both defaults are quoted from the operator's own user-agent article, which
+  # prints "W.X.Y.Z" as a placeholder for the Chrome version it updates with
+  # each Sitebulb release:
+  #   Desktop:    "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36
+  #               (KHTML, like Gecko) Chrome/W.X.Y.Z Safari/537.36
+  #               (compatible; Sitebulb/1.1; + https://sitebulb.com)"
+  #   Smartphone: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P)
+  #               AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z
+  #               Mobile Safari/537.36 + https://sitebulb.com"
+  # The Smartphone default carries no version token, only the operator URL, so
+  # a second pattern covers it. The instance below is the concrete string
+  # arcjet/well-known-bots records for this id (Chrome/126.0.6439.0), i.e. the
+  # placeholder resolved in the wild.
+  #
+  # Caveat kept deliberately: the operator documents that a user may switch the
+  # agent to Google, Bing, Yahoo, Yandex or a custom string, in which case the
+  # request carries no Sitebulb identity at all. These patterns match only the
+  # defaults.
+  # Only `sitebulb.com` is used as a pattern. The Desktop default's stronger
+  # token, `Sitebulb/1.1`, is operator-published but the operator prints that
+  # string only with the `W.X.Y.Z` placeholder in place of a Chrome version, and
+  # no concrete Desktop instance was recorded this run - so it is documented
+  # above rather than matched. Add `Sitebulb/\d` once a real Desktop instance is
+  # in hand.
+  patterns:
+    - 'sitebulb\.com'
+  instances:
+    - 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6439.0 Mobile Safari/537.36 +https://sitebulb.com'
+# "Robots politeness rules are set to respect robots directives" by default, on
+# the operator's allowlisting article; the same article notes a user may tell
+# Sitebulb to read robots.txt as a different agent (e.g. Google Smartphone).
+behavior: { respects_robots_txt: true }
+verification: []
+# No verification recipe, deliberately - this entry is Tier 3 on identity alone.
+#
+# Desktop audits run on the user's own machine: "When using Sitebulb Desktop,
+# Sitebulb sends requests from your local machine's IP address", so those
+# requests come from arbitrary end users, not from the operator.
+#
+# Sitebulb Cloud does run on operator infrastructure and its article publishes
+# bounds rather than CIDRs - "IP Range Start: 78.40.58.128 / IP Range End:
+# 78.40.58.147" (UK) and "IP Range Start: 78.40.59.128 / IP Range End:
+# 78.40.59.147" (US) - plus per-plan dedicated addresses it explicitly does not
+# publish. Turning those bounds into prefixes would mean deriving CIDRs the
+# operator never wrote, so no static_cidrs recipe is attached; a human can
+# convert them if the project decides derived prefixes are acceptable.

@@ -1,0 +1,40 @@
+id: transcend-web-auditor
+name: Transcend Web Auditor
+operator: { name: "Transcend Inc.", url: "https://transcend.io" }
+description: >-
+  The scanner behind Transcend's Web Auditor, a privacy-compliance product that
+  scans a customer's own sites for violations - the cookies, trackers and
+  third-party requests a page fires - and reports the findings. The operator
+  publishes an allowlisting page for site owners whose bot protection blocks
+  the scanner, naming both the user agent it sends and the addresses it scans
+  from, and states that either or both may be used to recognise its traffic.
+docs:
+  - "https://docs.transcend.io/docs/articles/web-auditor/allowlisting"
+category: security
+user_agents:
+  # Quoted verbatim from the operator's allowlisting page under its heading
+  # "User Agent Verification": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+  # AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.5938.62 Safari/537.36
+  # Transcend/1.0". The same page states "The user agent always ends with
+  # Transcend/<version>", so the pattern matches the operator-declared stable
+  # suffix rather than the Chrome chassis in front of it.
+  patterns:
+    - 'Transcend/\d'
+  instances:
+    - 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.5938.62 Safari/537.36 Transcend/1.0'
+# The allowlisting page makes no robots.txt statement, and this is a scan a
+# customer runs against a site they already control, not crawler traffic, so
+# robots obedience stays false per the non-crawler service rule.
+behavior: { respects_robots_txt: false }
+verification:
+  # "Add the following IP addresses to your allowlist: 50.18.84.211,
+  # 52.9.96.253, 3.255.47.34, 52.209.12.46" - the complete list the operator's
+  # allowlisting page publishes, copied verbatim (bare addresses normalise to
+  # /32). Transcend publishes no feed URL and no ranges, so this is a
+  # documented static snapshot and the page should be re-read for drift.
+  - type: static_cidrs
+    cidrs:
+      - "50.18.84.211"
+      - "52.9.96.253"
+      - "3.255.47.34"
+      - "52.209.12.46"

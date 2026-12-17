@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-17T11:03:26.990Z",
+  "generated_at": "2026-12-17T13:14:32.917Z",
   "count": 175,
   "bots": [
     {
@@ -3870,35 +3870,6 @@
       "resolved_cidrs": []
     },
     {
-      "id": "scrunchbot",
-      "name": "Scrunchbot",
-      "operator": {
-        "name": "Scrunch AI",
-        "url": "https://scrunch.com"
-      },
-      "description": "Fetcher for Scrunch AI's brand-visibility product. Scrunch documents that it accesses customer websites to diagnose issues with their content and configuration, and that it does not proactively crawl or spider the general internet — requests are made only in response to customer configuration.",
-      "docs": [
-        "https://scrunch.com/bots/"
-      ],
-      "category": "monitoring",
-      "user_agents": {
-        "patterns": [
-          "Scrunchbot/[\\d.]+"
-        ],
-        "instances": [
-          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Scrunchbot/1.0; +https://scrunchai.com/bots)"
-        ]
-      },
-      "behavior": {
-        "respects_robots_txt": false
-      },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
-      "first_seen": "2026-08-29T13:18:16.426Z",
-      "resolved_cidrs": []
-    },
-    {
       "id": "searchatlas",
       "name": "Search Atlas Bot",
       "operator": {
@@ -4225,6 +4196,36 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-08-29T13:18:16.426Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "sitebulb",
+      "name": "Sitebulb",
+      "operator": {
+        "name": "Sitebulb",
+        "url": "https://sitebulb.com"
+      },
+      "description": "The crawler of Sitebulb, a technical-SEO auditing tool sold as desktop software and as a hosted service (Sitebulb Cloud). It crawls a site only when one of its users starts an audit of that site - the operator states Sitebulb \"is not a public bot\" and \"will only ever crawl a website if a user proactively chooses to use it while performing an audit\". Sitebulb documents two default user agents, Desktop and Smartphone, each carrying its own identity and a link back to the operator's site.",
+      "docs": [
+        "https://support.sitebulb.com/en/articles/9993764-sitebulb-s-user-agent",
+        "https://support.sitebulb.com/en/articles/11666005-identifying-traffic-from-sitebulb-cloud"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "sitebulb\\.com"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6439.0 Mobile Safari/537.36 +https://sitebulb.com"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-17T13:14:32.917Z",
       "resolved_cidrs": []
     },
     {

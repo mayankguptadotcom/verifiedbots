@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-17T11:03:26.990Z",
-  "count": 463,
+  "generated_at": "2026-12-17T13:14:32.917Z",
+  "count": 468,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -23345,6 +23345,84 @@
       "resolved_cidrs": []
     },
     {
+      "id": "impact-compliance-bot",
+      "name": "impact.com Regulated Compliance Bot",
+      "operator": {
+        "name": "Impact Tech, Inc",
+        "url": "https://impact.com"
+      },
+      "description": "The crawler behind impact.com's Regulated Compliance monitoring. The operator documents that a partner's website \"may be monitored by impact.com's Regulated Compliance Bot to ensure specific content aligns with your agreement with the brand(s)\", and that \"each monitored item requires a separate visit to your site, so websites with a high volume of monitored content will receive proportionally more requests\". The page asks partners to allowlist it and warns that if the bot is restricted with HTTP 429 or 403, impact.com \"may be unable to review and verify your content\".",
+      "docs": [
+        "https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/tracking/website-crawling-requirements-for-partners"
+      ],
+      "category": "monitoring",
+      "user_agents": {
+        "patterns": [
+          "Impact\\.com Agent"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible;Impact.com Agent) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "163.116.128.0/17",
+            "162.10.0.0/17",
+            "31.186.239.0/24",
+            "8.39.144.0/24",
+            "8.36.116.0/24",
+            "34.145.188.137",
+            "35.245.212.57",
+            "34.21.56.213",
+            "34.48.90.233",
+            "35.245.229.167",
+            "34.150.151.151",
+            "35.245.185.65",
+            "35.188.242.212",
+            "34.86.33.122",
+            "34.145.224.193",
+            "35.245.135.218",
+            "35.221.1.178",
+            "34.150.217.77",
+            "107.175.80.80",
+            "162.212.175.22",
+            "107.172.69.119"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": [
+        "107.172.69.119",
+        "107.175.80.80",
+        "162.10.0.0/17",
+        "162.212.175.22",
+        "163.116.128.0/17",
+        "31.186.239.0/24",
+        "34.145.188.137",
+        "34.145.224.193",
+        "34.150.151.151",
+        "34.150.217.77",
+        "34.21.56.213",
+        "34.48.90.233",
+        "34.86.33.122",
+        "35.188.242.212",
+        "35.221.1.178",
+        "35.245.135.218",
+        "35.245.185.65",
+        "35.245.212.57",
+        "35.245.229.167",
+        "8.36.116.0/24",
+        "8.39.144.0/24"
+      ]
+    },
+    {
       "id": "innguma-fetcher",
       "name": "Innguma Fetcher",
       "operator": {
@@ -26228,6 +26306,42 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-07-26T13:26:40.725Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "metricsmine",
+      "name": "metricsmine",
+      "operator": {
+        "name": "LouzetTech S.L.U.",
+        "url": "https://www.metricsmine.com"
+      },
+      "description": "On-page SEO analyser that fetches pages its users ask it to check and crawls the sites they add for monitoring. The operator's bot page distinguishes two modes: a \"single analysis\" fetches one requested URL plus robots.txt, sitemaps, llms.txt, auth.md and /.well-known/ files without following page links, while a \"site crawl\" starts from sitemaps and links on a monitored site and revisits on a schedule to detect changes, at most 10 pages per minute per host (60 if the site owner verifies the site). On a 429 or 503 it pauses that host for the Retry-After period. Every request is signed with HTTP Message Signatures, and the page states that requests claiming to be metricsmine without a valid signature are not theirs.",
+      "docs": [
+        "https://www.metricsmine.com/bot"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "metricsmine/\\d"
+        ],
+        "instances": [
+          "metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "metricsmine"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://app.metricsmine.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
       "resolved_cidrs": []
     },
     {
@@ -29856,6 +29970,48 @@
       "resolved_cidrs": []
     },
     {
+      "id": "scrunchai-testbot",
+      "name": "ScrunchAI Testbot",
+      "operator": {
+        "name": "Scrunch AI",
+        "url": "https://scrunch.com"
+      },
+      "description": "Scrunch AI's validation fetcher, documented alongside Scrunchbot on the operator's allowlisting page as the agent \"used for validation checks\" — the request Scrunch makes to confirm that a customer has allowlisted it correctly before a crawl is re-enabled. It carries its own user-agent token and its own robots.txt group, distinct from the primary Scrunchbot crawler, and runs from the same three published addresses.",
+      "docs": [
+        "https://helpcenter.scrunchai.com/en/articles/14082629-how-to-allowlist-scrunch-crawlers"
+      ],
+      "category": "monitoring",
+      "user_agents": {
+        "patterns": [
+          "ScrunchAI-testbot/[\\d.]+"
+        ],
+        "instances": [
+          "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ScrunchAI-testbot/1.0; +https://scrunchai.com/bots)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "34.42.160.208",
+            "34.133.153.129",
+            "35.223.169.148"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": [
+        "34.133.153.129",
+        "34.42.160.208",
+        "35.223.169.148"
+      ]
+    },
+    {
       "id": "scrunchbot",
       "name": "Scrunchbot",
       "operator": {
@@ -29864,7 +30020,8 @@
       },
       "description": "Fetcher for Scrunch AI's brand-visibility product. Scrunch documents that it accesses customer websites to diagnose issues with their content and configuration, and that it does not proactively crawl or spider the general internet — requests are made only in response to customer configuration.",
       "docs": [
-        "https://scrunch.com/bots/"
+        "https://scrunch.com/bots/",
+        "https://helpcenter.scrunchai.com/en/articles/14082629-how-to-allowlist-scrunch-crawlers"
       ],
       "category": "monitoring",
       "user_agents": {
@@ -29878,11 +30035,24 @@
       "behavior": {
         "respects_robots_txt": false
       },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "34.42.160.208",
+            "34.133.153.129",
+            "35.223.169.148"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
       "first_seen": "2026-08-29T13:18:16.426Z",
-      "resolved_cidrs": []
+      "resolved_cidrs": [
+        "34.133.153.129",
+        "34.42.160.208",
+        "35.223.169.148"
+      ]
     },
     {
       "id": "se-ranking-crawler",
@@ -32690,6 +32860,36 @@
       ]
     },
     {
+      "id": "sitebulb",
+      "name": "Sitebulb",
+      "operator": {
+        "name": "Sitebulb",
+        "url": "https://sitebulb.com"
+      },
+      "description": "The crawler of Sitebulb, a technical-SEO auditing tool sold as desktop software and as a hosted service (Sitebulb Cloud). It crawls a site only when one of its users starts an audit of that site - the operator states Sitebulb \"is not a public bot\" and \"will only ever crawl a website if a user proactively chooses to use it while performing an audit\". Sitebulb documents two default user agents, Desktop and Smartphone, each carrying its own identity and a link back to the operator's site.",
+      "docs": [
+        "https://support.sitebulb.com/en/articles/9993764-sitebulb-s-user-agent",
+        "https://support.sitebulb.com/en/articles/11666005-identifying-traffic-from-sitebulb-cloud"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "sitebulb\\.com"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6439.0 Mobile Safari/537.36 +https://sitebulb.com"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": []
+    },
+    {
       "id": "siteguru",
       "name": "SiteGuru Crawler",
       "operator": {
@@ -34199,6 +34399,50 @@
       "tier_label": "Listed only",
       "first_seen": "2026-07-16T01:14:20.999Z",
       "resolved_cidrs": []
+    },
+    {
+      "id": "transcend-web-auditor",
+      "name": "Transcend Web Auditor",
+      "operator": {
+        "name": "Transcend Inc.",
+        "url": "https://transcend.io"
+      },
+      "description": "The scanner behind Transcend's Web Auditor, a privacy-compliance product that scans a customer's own sites for violations - the cookies, trackers and third-party requests a page fires - and reports the findings. The operator publishes an allowlisting page for site owners whose bot protection blocks the scanner, naming both the user agent it sends and the addresses it scans from, and states that either or both may be used to recognise its traffic.",
+      "docs": [
+        "https://docs.transcend.io/docs/articles/web-auditor/allowlisting"
+      ],
+      "category": "security",
+      "user_agents": {
+        "patterns": [
+          "Transcend/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.5938.62 Safari/537.36 Transcend/1.0"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "50.18.84.211",
+            "52.9.96.253",
+            "3.255.47.34",
+            "52.209.12.46"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-17T13:14:32.917Z",
+      "resolved_cidrs": [
+        "3.255.47.34",
+        "50.18.84.211",
+        "52.209.12.46",
+        "52.9.96.253"
+      ]
     },
     {
       "id": "trendiction-crawler",

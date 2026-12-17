@@ -1,0 +1,45 @@
+id: metricsmine
+name: metricsmine
+operator: { name: "LouzetTech S.L.U.", url: "https://www.metricsmine.com" }
+description: >-
+  On-page SEO analyser that fetches pages its users ask it to check and crawls
+  the sites they add for monitoring. The operator's bot page distinguishes two
+  modes: a "single analysis" fetches one requested URL plus robots.txt,
+  sitemaps, llms.txt, auth.md and /.well-known/ files without following page
+  links, while a "site crawl" starts from sitemaps and links on a monitored
+  site and revisits on a schedule to detect changes, at most 10 pages per
+  minute per host (60 if the site owner verifies the site). On a 429 or 503 it
+  pauses that host for the Retry-After period. Every request is signed with
+  HTTP Message Signatures, and the page states that requests claiming to be
+  metricsmine without a valid signature are not theirs.
+docs:
+  - "https://www.metricsmine.com/bot"
+category: seo
+user_agents:
+  # "metricsmine/1.0 (+https://www.metricsmine.com/bot)", quoted from the
+  # operator's bot page. The page notes a desktop or mobile browser user agent
+  # may precede the token so the page is served as that browser would see it;
+  # arcjet records both shapes as accepted instances.
+  patterns:
+    - 'metricsmine/\d'
+  instances:
+    - 'metricsmine/1.0 (+https://www.metricsmine.com/bot)'
+    - 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)'
+# The bot page documents the robots policy in detail: site crawls obey
+# robots.txt, a "metricsmine" group alone governs the bot's access, and without
+# such a group a page is crawled only if the rules for Googlebot and * both
+# allow it. Crawl-delay in that group (or in * when none exists) is obeyed.
+# Single analyses are explicitly NOT governed by robots.txt - the report
+# instead states what the site's rules say about the page.
+behavior: { respects_robots_txt: true, robots_token: metricsmine }
+verification:
+  # "Requests are signed with HTTP Message Signatures (RFC 9421, Ed25519) and
+  # carry Signature-Agent, Signature-Input and Signature headers", with the key
+  # directory named on the operator's own bot page. Fetched live this run:
+  # HTTP 200, content-type
+  # application/http-message-signatures-directory+json, 142 bytes, one Ed25519
+  # OKP key (kid BqO1GNcK7mf1dP9G86IGIGgSE_pzB9S-hKB3u7uzwLs).
+  #
+  # No address recipe: the bot page publishes no IP ranges at all.
+  - type: web_bot_auth
+    signature_agent_url: "https://app.metricsmine.com/.well-known/http-message-signatures-directory"

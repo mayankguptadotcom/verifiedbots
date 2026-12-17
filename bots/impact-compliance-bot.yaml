@@ -1,0 +1,66 @@
+id: impact-compliance-bot
+name: impact.com Regulated Compliance Bot
+operator: { name: "Impact Tech, Inc", url: "https://impact.com" }
+description: >-
+  The crawler behind impact.com's Regulated Compliance monitoring. The operator
+  documents that a partner's website "may be monitored by impact.com's
+  Regulated Compliance Bot to ensure specific content aligns with your
+  agreement with the brand(s)", and that "each monitored item requires a
+  separate visit to your site, so websites with a high volume of monitored
+  content will receive proportionally more requests". The page asks partners to
+  allowlist it and warns that if the bot is restricted with HTTP 429 or 403,
+  impact.com "may be unable to review and verify your content".
+docs:
+  - "https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/tracking/website-crawling-requirements-for-partners"
+category: monitoring
+user_agents:
+  # Quoted verbatim from the operator's page under "User-Agent identification",
+  # which prints it as the "User-Agent String to allowlist (use exactly as
+  # shown)": "Mozilla/5.0 (compatible;Impact.com Agent) AppleWebKit/537.36
+  # (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36". Note the missing space
+  # after the semicolon in "(compatible;Impact.com Agent)" - that is the
+  # operator's own spelling, reproduced as published. The pattern matches the
+  # distinctive token inside the compatible clause, not the Chrome chassis.
+  patterns:
+    - 'Impact\.com Agent'
+  instances:
+    - 'Mozilla/5.0 (compatible;Impact.com Agent) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36'
+# The page makes no robots.txt statement. This is contractual compliance
+# monitoring of specific pages on a partner's own site, not crawler traffic
+# seeking new content, so robots obedience stays false per the non-crawler
+# service rule rather than being assumed.
+behavior: { respects_robots_txt: false }
+verification:
+  # "Allow the following IP ranges" - all 21 entries copied verbatim from the
+  # operator's "IP allowlist for regulated compliance monitoring" section
+  # (bare addresses normalise to /32). impact.com publishes no feed URL, so
+  # this is a documented static snapshot; re-read the page for drift.
+  - type: static_cidrs
+    cidrs:
+      - "163.116.128.0/17"
+      - "162.10.0.0/17"
+      - "31.186.239.0/24"
+      - "8.39.144.0/24"
+      - "8.36.116.0/24"
+      - "34.145.188.137"
+      - "35.245.212.57"
+      - "34.21.56.213"
+      - "34.48.90.233"
+      - "35.245.229.167"
+      - "34.150.151.151"
+      - "35.245.185.65"
+      - "35.188.242.212"
+      - "34.86.33.122"
+      - "34.145.224.193"
+      - "35.245.135.218"
+      - "35.221.1.178"
+      - "34.150.217.77"
+      - "107.175.80.80"
+      - "162.212.175.22"
+      - "107.172.69.119"
+  # NOT a recipe, but worth recording: every request also carries an
+  # "X-Impact-Crawler-Signature" header holding an HMAC-SHA256 of the
+  # User-Agent value. The operator publishes the signing secret on the same
+  # page ("Secret: /impact/crawler/signature/"), so the header is a
+  # tamper-check a site owner can recompute, not a secret-based proof of
+  # origin, and the directory does not treat it as a verification recipe.

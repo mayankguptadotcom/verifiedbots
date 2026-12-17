@@ -1,0 +1,35 @@
+id: scrunchai-testbot
+name: ScrunchAI Testbot
+operator: { name: Scrunch AI, url: "https://scrunch.com" }
+description: >-
+  Scrunch AI's validation fetcher, documented alongside Scrunchbot on the
+  operator's allowlisting page as the agent "used for validation checks" —
+  the request Scrunch makes to confirm that a customer has allowlisted it
+  correctly before a crawl is re-enabled. It carries its own user-agent token
+  and its own robots.txt group, distinct from the primary Scrunchbot crawler,
+  and runs from the same three published addresses.
+docs:
+  - "https://helpcenter.scrunchai.com/en/articles/14082629-how-to-allowlist-scrunch-crawlers"
+category: monitoring
+user_agents:
+  # Quoted verbatim from the operator's allowlisting article under its
+  # "ScrunchAI Testbot (used for validation checks)" heading.
+  patterns:
+    - 'ScrunchAI-testbot/[\d.]+'
+  instances:
+    - 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ScrunchAI-testbot/1.0; +https://scrunchai.com/bots)'
+# As for Scrunchbot: the article prints an "User-agent: ScrunchAI-testbot /
+# Allow: /" example and asks that the token not be disallowed, but never states
+# that the agent obeys a Disallow. This is a validation request against a site
+# the customer already controls, so it stays false.
+behavior: { respects_robots_txt: false }
+verification:
+  # The same three addresses the allowlisting article publishes for both
+  # agents: "IP Addresses: 34.42.160.208, 34.133.153.129, 35.223.169.148".
+  # Copied verbatim; bare addresses normalise to /32. See scrunchbot.yaml for
+  # the flagged note about the ChatGPT-User token this operator also sends.
+  - type: static_cidrs
+    cidrs:
+      - "34.42.160.208"
+      - "34.133.153.129"
+      - "35.223.169.148"
