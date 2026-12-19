@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-19T10:08:29.136Z",
-  "count": 175,
+  "generated_at": "2026-12-19T13:12:26.200Z",
+  "count": 176,
   "bots": [
     {
       "id": "adobe-edge-optimize",
@@ -3838,6 +3838,36 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-10-03T13:31:02.196Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "scanmyseo-preview",
+      "name": "ScanMySEO Preview",
+      "operator": {
+        "name": "SCANMYSEO LTD",
+        "url": "https://www.scanmyseo.com"
+      },
+      "description": "Staff preview checker operated by ScanMySEO, separate from its Cozmo audit crawler. The operator's bot page describes it as \"a separate, much smaller checker to preview a few public pages of a website\": it does not start an audit, each check covers at most 3 pages and makes at most 12 requests over HTTPS only, it reads robots.txt first, and it uses no cookies and does no AI training.",
+      "docs": [
+        "https://www.scanmyseo.com/cozmo-bot"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "ScanMySEO-Preview/\\d"
+        ],
+        "instances": [
+          "ScanMySEO-Preview/1.0 (+https://www.scanmyseo.com/about/how-it-works)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "ScanMySEO-Preview"
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-19T13:12:26.200Z",
       "resolved_cidrs": []
     },
     {

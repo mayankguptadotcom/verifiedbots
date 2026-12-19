@@ -24,7 +24,13 @@ verification:
     # cidr_feed formats can consume, so it is snapshotted here. Re-checked
     # against the live feed (creationDate 2026-10-27) this session: the
     # operator has added 131.162.90.20/30 (region gcp-us-central1) since this
-    # entry was written, and dropped nothing.
+    # entry was written, and dropped nothing. Re-checked again on 2026-12-19
+    # against creationDate 2026-12-15: all 13 ranges below are still present
+    # and the live feed carries no rovo-crawler egress range that is missing
+    # here, so the snapshot is exactly current. NB when re-checking: the
+    # feed's "direction" is an array, not a string - filtering it as a string
+    # silently yields zero matches and looks like the operator dropped
+    # everything.
     cidrs:
       - "13.200.41.240/28"
       - "16.63.53.240/28"

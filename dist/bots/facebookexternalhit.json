@@ -12,11 +12,13 @@
   "category": "social-preview",
   "user_agents": {
     "patterns": [
-      "facebookexternalhit/\\d"
+      "facebookexternalhit/\\d",
+      "Meta-ExternalHit/\\d"
     ],
     "instances": [
       "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-      "facebookexternalhit/1.1"
+      "facebookexternalhit/1.1",
+      "Mozilla/5.0 (compatible; Meta-ExternalHit/1.1; +http://www.facebook.com/externalhit_uatext.php)"
     ]
   },
   "behavior": {

@@ -14,9 +14,20 @@ category: social-preview
 user_agents:
   patterns:
     - 'facebookexternalhit/\d'
+    # Coverage only, added 2026-12-19. Meta's crawler page, re-read live this
+    # run, names just the two lowercase forms below; the capitalised token is
+    # recorded by arcjet/well-known-bots (id meta-externalhit, operator
+    # meta.com) and self-identifies with Meta's own externalhit_uatext.php
+    # URL, so it is the same crawler under a different spelling rather than a
+    # separate agent. It is matched here because this entry's patterns are
+    # case-sensitive and a site owner grepping only for the lowercase token
+    # would miss it. Attribution is unaffected: it still rests on the ASN
+    # below, so the wider pattern cannot be used to impersonate the crawler.
+    - 'Meta-ExternalHit/\d'
   instances:
     - 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'
     - 'facebookexternalhit/1.1'
+    - 'Mozilla/5.0 (compatible; Meta-ExternalHit/1.1; +http://www.facebook.com/externalhit_uatext.php)'
 behavior: { respects_robots_txt: true, robots_token: facebookexternalhit }
 verification:
   - type: asn

@@ -1,0 +1,59 @@
+id: scanmyseo-crawler
+name: Cozmo (ScanMySEO)
+operator: { name: "SCANMYSEO LTD", url: "https://www.scanmyseo.com" }
+description: >-
+  Website audit crawler for ScanMySEO, branded Cozmo. It collects the evidence
+  behind a technical SEO and AI-search-readiness audit - page status,
+  redirects, titles and headings, canonical and hreflang tags, structured data
+  and internal links - and only for a site a signed-in user has confirmed they
+  own or are authorised to audit. The operator's bot page states it does not
+  crawl on its own schedule and builds no search index: an audit covers the
+  submitted site only, follows redirects to other domains just far enough to
+  record where they lead, runs one audit at a time across the whole service,
+  and spaces page requests 0.5 to 1.5 seconds apart absent a Crawl-delay. It
+  does not log in, submit forms, reach checkout or admin areas, solve CAPTCHAs
+  or work around bot protection; when a site challenges it the audit stops.
+docs:
+  - "https://www.scanmyseo.com/cozmo-bot"
+category: seo
+user_agents:
+  # Both strings quoted from the operator's bot page ("How to recognise
+  # Cozmo"), which names "ScanMySEO/1.0 (+https://www.scanmyseo.com)" as the
+  # product token every default user agent contains. The page explains the
+  # Chrome-compatible prefix: some audits render pages in Chrome, and it gives
+  # the production string with "the Chrome version changing as our browser
+  # build is updated", so the pattern anchors on the product token only.
+  # arcjet/well-known-bots records the same rendered string as an accepted
+  # instance (id scanmyseo-crawler, added 2026/12/16).
+  patterns:
+    - 'ScanMySEO/\d'
+  instances:
+    - 'ScanMySEO/1.0 (+https://www.scanmyseo.com)'
+    - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 ScanMySEO/1.0 (+https://www.scanmyseo.com)'
+# The bot page documents the policy in full: robots.txt is read before any page
+# and, if it cannot be read reliably, "the audit stops rather than guessing".
+# Disallow rules and Crawl-delay for the ScanMySEO group, or for *, are
+# "always applied". A noindex page may still be read, because noindex governs
+# indexing rather than access - robots.txt is the documented way to exclude it.
+behavior: { respects_robots_txt: true, robots_token: ScanMySEO }
+verification:
+  # The bot page's "Signed requests (Web Bot Auth)" section states Cozmo's HTTP
+  # client signs every request it sends to an audited site - page fetches,
+  # robots.txt, sitemaps and link checks - with HTTP Message Signatures
+  # (RFC 9421) and an Ed25519 key, carrying Signature-Agent
+  # "https://www.scanmyseo.com", Signature-Input and Signature. Fetched live
+  # this run: HTTP 200, content-type
+  # application/http-message-signatures-directory+json, one Ed25519 OKP key
+  # whose kid (JKEzwV1rmFM4XQkic0BqbA5U9TnkH6ywqPDV0PGurEE) matches the keyid
+  # the page documents exactly.
+  #
+  # CAVEAT, from the same page: requests Chrome makes while Cozmo renders a
+  # page "are not signed yet" - those carry the user agent above and, for some
+  # checks, an X-ScanMySEO-Audit header. A small number of browser rechecks use
+  # Chrome's own user agent and are identifiable only by that header.
+  #
+  # No address recipe, on the operator's explicit instruction: "Cozmo does not
+  # crawl from fixed IP addresses, so please do not allow it by IP address."
+  # The page also warns to check the signature rather than the user agent.
+  - type: web_bot_auth
+    signature_agent_url: "https://www.scanmyseo.com/.well-known/http-message-signatures-directory"

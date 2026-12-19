@@ -1,0 +1,32 @@
+id: scanmyseo-preview
+name: ScanMySEO Preview
+operator: { name: "SCANMYSEO LTD", url: "https://www.scanmyseo.com" }
+description: >-
+  Staff preview checker operated by ScanMySEO, separate from its Cozmo audit
+  crawler. The operator's bot page describes it as "a separate, much smaller
+  checker to preview a few public pages of a website": it does not start an
+  audit, each check covers at most 3 pages and makes at most 12 requests over
+  HTTPS only, it reads robots.txt first, and it uses no cookies and does no AI
+  training.
+docs:
+  - "https://www.scanmyseo.com/cozmo-bot"
+category: seo
+user_agents:
+  # Quoted verbatim from the "Preview checks" section of the operator's bot
+  # page, which prints the string in full. arcjet/well-known-bots records the
+  # identical string as the accepted instance for id scanmyseo-preview
+  # (added 2026/12/16), and as a *rejected* instance for scanmyseo-crawler -
+  # the two tokens are deliberately distinct.
+  patterns:
+    - 'ScanMySEO-Preview/\d'
+  instances:
+    - 'ScanMySEO-Preview/1.0 (+https://www.scanmyseo.com/about/how-it-works)'
+# "It obeys the robots.txt group for ScanMySEO-Preview, and any rules you set
+# for ScanMySEO apply to it as well." It reads robots.txt before the pages.
+behavior: { respects_robots_txt: true, robots_token: ScanMySEO-Preview }
+# Tier 3 deliberately. The same page that gives Cozmo a verified Web Bot Auth
+# directory says of this checker, in as many words, "Its requests are not
+# signed." No IP ranges are published for it either, and the operator's advice
+# against allowing by address covers its infrastructure generally. Identity
+# alone is what is verifiable here; re-check if ScanMySEO starts signing it.
+verification: []

@@ -1013,7 +1013,8 @@
     "id": "facebookexternalhit",
     "category": "social-preview",
     "patterns": [
-      "facebookexternalhit/\\d"
+      "facebookexternalhit/\\d",
+      "Meta-ExternalHit/\\d"
     ]
   },
   {
@@ -2364,6 +2365,20 @@
     "category": "ai-crawler",
     "patterns": [
       "ScalePostBot/\\d"
+    ]
+  },
+  {
+    "id": "scanmyseo-crawler",
+    "category": "seo",
+    "patterns": [
+      "ScanMySEO/\\d"
+    ]
+  },
+  {
+    "id": "scanmyseo-preview",
+    "category": "seo",
+    "patterns": [
+      "ScanMySEO-Preview/\\d"
     ]
   },
   {

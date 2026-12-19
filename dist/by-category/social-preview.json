@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-19T10:08:29.136Z",
+  "generated_at": "2026-12-19T13:12:26.200Z",
   "count": 34,
   "bots": [
     {
@@ -213,11 +213,13 @@
       "category": "social-preview",
       "user_agents": {
         "patterns": [
-          "facebookexternalhit/\\d"
+          "facebookexternalhit/\\d",
+          "Meta-ExternalHit/\\d"
         ],
         "instances": [
           "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
-          "facebookexternalhit/1.1"
+          "facebookexternalhit/1.1",
+          "Mozilla/5.0 (compatible; Meta-ExternalHit/1.1; +http://www.facebook.com/externalhit_uatext.php)"
         ]
       },
       "behavior": {
