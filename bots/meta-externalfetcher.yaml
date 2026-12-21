@@ -13,6 +13,19 @@ category: ai-assistant
 user_agents:
   patterns:
     - 'meta-externalfetcher/\d'
+    # Coverage only, added 2026-12-21, exactly as done for Meta-ExternalHit on
+    # facebookexternalhit (2026-12-19). Meta's crawler page, re-read live this
+    # run, uses "Meta-ExternalFetcher" as the crawler's name and heading but
+    # prints only the lowercase forms below as "the specific UA string that you
+    # will see in your log files". The capitalised string is recorded by
+    # arcjet/well-known-bots (id meta-crawler-user, operator meta.com) as an
+    # accepted instance and self-identifies with Meta's own crawler-docs URL,
+    # so it is the same fetcher under a different spelling rather than a
+    # separate agent. It is matched here because this entry's patterns are
+    # case-sensitive and a site owner grepping only for the lowercase token
+    # would miss it. Attribution is unaffected: it still rests on the ASN
+    # below, so the wider pattern cannot be used to impersonate the fetcher.
+    - 'Meta-ExternalFetcher/\d'
   instances:
     - 'meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)'
     - 'meta-externalfetcher/1.1'
@@ -20,6 +33,7 @@ user_agents:
     # developers.facebook.com/documentation/sharing/webmasters/web-crawlers
     # (the /docs/ URL now 301s there); the +URL is site-relative as printed.
     - 'meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)'
+    - 'Mozilla/5.0 (compatible; Meta-ExternalFetcher/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)'
 behavior: { respects_robots_txt: false, robots_token: meta-externalfetcher }
 verification:
   - type: asn

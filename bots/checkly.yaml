@@ -8,10 +8,33 @@ docs:
   - "https://www.checklyhq.com/docs/platform/allowlisting-traffic/"
 category: monitoring
 user_agents:
+  # Both patterns are quoted from the operator's "Default Checkly user agent"
+  # section, re-read live this run (page lastModified 2026-11-23). It states
+  # what each check type sends: "API & Multistep checks:
+  # Checkly/1.0 (https://www.checklyhq.com)"; "Browser checks: a Chrome user
+  # agent ending in (Checkly, https://www.checklyhq.com)"; and "Playwright
+  # Check Suites: the browser's user agent, or the userAgent you configure,
+  # with (Checkly, https://www.checklyhq.com) appended."
+  #
+  # The second pattern is the operator's own recommended match, verbatim: "To
+  # identify Checkly's browser traffic in a firewall or WAF rule, match user
+  # agents that contain (Checkly, https://www.checklyhq.com) instead of the
+  # full string, which changes with the browser version." Without it this
+  # entry matched only API and multistep checks - every browser check and
+  # every Playwright Check Suite was missed, including the case where the
+  # customer sets their own userAgent and Checkly appends its suffix to it.
+  #
+  # Attribution is unaffected: it rests on the two address feeds below, so the
+  # wider pattern cannot be used to impersonate Checkly.
   patterns:
     - 'Checkly/[\d.]+'
+    - '\(Checkly, https://www\.checklyhq\.com\)'
   instances:
     - 'Checkly/1.0 (https://www.checklyhq.com)'
+    # Concrete browser-check string from arcjet/well-known-bots (id
+    # checkly-monitor, operator checklyhq.com); the operator's page prints the
+    # same shape with a <version> placeholder for the Chromium build.
+    - 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.6998.35 Safari/537.36 (Checkly, https://www.checklyhq.com)'
 behavior: { respects_robots_txt: false }
 verification:
   - type: cidr_feed

@@ -466,7 +466,8 @@
     "id": "checkly",
     "category": "monitoring",
     "patterns": [
-      "Checkly/[\\d.]+"
+      "Checkly/[\\d.]+",
+      "\\(Checkly, https://www\\.checklyhq\\.com\\)"
     ]
   },
   {
@@ -1835,7 +1836,8 @@
     "id": "meta-externalfetcher",
     "category": "ai-assistant",
     "patterns": [
-      "meta-externalfetcher/\\d"
+      "meta-externalfetcher/\\d",
+      "Meta-ExternalFetcher/\\d"
     ]
   },
   {
@@ -2286,6 +2288,7 @@
     "category": "search-engine",
     "patterns": [
       "Qwantify/\\d",
+      "Qwantify/Bleriot/\\d",
       "Qwantbot/\\d",
       "Qwantbot-news/\\d"
     ]
@@ -2605,7 +2608,8 @@
       "SiteCheck-sitecrawl by Siteimprove\\.com",
       "LinkCheck by Siteimprove\\.com",
       "Image size by Siteimprove\\.com",
-      "Probe by Siteimprove\\.com"
+      "Probe by Siteimprove\\.com",
+      "siteimprove-lookup"
     ]
   },
   {

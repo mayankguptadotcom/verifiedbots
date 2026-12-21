@@ -12,12 +12,14 @@
   "category": "ai-assistant",
   "user_agents": {
     "patterns": [
-      "meta-externalfetcher/\\d"
+      "meta-externalfetcher/\\d",
+      "Meta-ExternalFetcher/\\d"
     ],
     "instances": [
       "meta-externalfetcher/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)",
       "meta-externalfetcher/1.1",
-      "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)"
+      "meta-externalfetcher/1.1 (+/documentation/sharing/webmasters/web-crawlers)",
+      "Mozilla/5.0 (compatible; Meta-ExternalFetcher/1.0; +https://developers.facebook.com/docs/sharing/webmasters/crawler)"
     ]
   },
   "behavior": {
