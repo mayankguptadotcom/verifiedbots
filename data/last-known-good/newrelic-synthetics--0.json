@@ -1,6 +1,6 @@
 {
   "url": "https://s3.amazonaws.com/nr-synthetics-assets/nat-ip-dnsname/production/ip-ranges.json",
-  "fetched_at": "2026-12-20T10:14:38.990Z",
+  "fetched_at": "2026-12-21T11:58:20.253Z",
   "ranges": [
     "13.214.223.192/26",
     "13.214.242.0/25",
