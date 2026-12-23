@@ -16,4 +16,20 @@ user_agents:
     - 'Mozilla/5.0 (compatible; Yahoo Ad monitoring; https://help.yahoo.com/kb/yahoo-ad-monitoring-SLN24857.html)'
     - 'Mozilla/5.0 (compatible; Yahoo Ad Monitoring https://help.yahoo.com/kb/yahoo-ad-monitoring-SLN24857.html) <YahooInternalTag>'
 behavior: { respects_robots_txt: false }
-verification: []
+verification:
+  # "Option 2: Match the published IP ranges — Yahoo publishes the IP ranges
+  # (for Ad Monitoring) in JSON format and CIDR notation, at
+  # https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json. The list is
+  # updated when the ranges change. If you add the ranges to an allowlist
+  # automatically, download the file regularly." Quoted from this entry's own
+  # docs page, re-read live 2026-12-23 — the same file Yahoo documents for
+  # Slurp, which this directory already consumes for yahoo-crawler (fetched
+  # live this run: HTTP 200, application/json, "prefixes" shape, 6 ranges).
+  - type: cidr_feed
+    url: "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json"
+    format: prefixes
+  # "Option 1: Check DNS — Run a reverse DNS lookup on the IP address. The
+  # hostname returned must end in .crawl.yahoo.net ... Run a forward DNS lookup
+  # on that hostname and confirm it resolves back to the same IP address."
+  - type: rdns
+    masks: ["*.crawl.yahoo.net"]

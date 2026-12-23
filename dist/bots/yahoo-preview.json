@@ -21,9 +21,28 @@
   "behavior": {
     "respects_robots_txt": false
   },
-  "verification": [],
-  "tier": 3,
-  "tier_label": "Listed only",
+  "verification": [
+    {
+      "type": "cidr_feed",
+      "url": "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json",
+      "format": "prefixes"
+    },
+    {
+      "type": "rdns",
+      "masks": [
+        "*.crawl.yahoo.net"
+      ]
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
   "first_seen": "2026-07-16T01:14:20.999Z",
-  "resolved_cidrs": []
+  "resolved_cidrs": [
+    "192.152.66.0/24",
+    "204.29.186.0/24",
+    "204.29.187.0/24",
+    "72.30.14.0/25",
+    "72.30.246.0/24",
+    "74.6.168.240/28"
+  ]
 }

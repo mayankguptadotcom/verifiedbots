@@ -1,0 +1,32 @@
+id: cloudflare-agent-readiness
+name: Cloudflare Agent Readiness Diagnostics
+operator: { name: Cloudflare, url: "https://www.cloudflare.com" }
+description: >-
+  The crawler behind Cloudflare's Agent Readiness Diagnostics, which checks a
+  customer's own site for the issues that stop AI agents from discovering and
+  reading it. Cloudflare documents that it only scans hostnames of an active
+  zone in the customer's account, fetches the homepage and a sample of pages
+  found through sitemaps and homepage links, and sends one request at a time.
+docs:
+  - "https://developers.cloudflare.com/agent-readiness/features/diagnostics/"
+  - "https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/"
+category: seo
+user_agents:
+  patterns:
+    - 'Cloudflare-AgentReadiness/\d'
+  instances:
+    - 'Mozilla/5.0 (compatible; Cloudflare-AgentReadiness/1.0)'
+# The diagnostics page documents the robots.txt behaviour verbatim: "When
+# Diagnostics checks a sample of your pages, it follows your robots.txt file.
+# It uses the rules in a group for the Cloudflare-AgentReadiness user agent if
+# one exists, or the * group otherwise", and it honours Crawl-delay.
+behavior: { respects_robots_txt: true, robots_token: Cloudflare-AgentReadiness }
+# No recipe. The operator states "Requests are signed using Web Bot Auth" and
+# tells site owners to "match the User-Agent and verify its Web Bot Auth
+# signature", but publishes no key-directory URL for the Diagnostics key on
+# either documentation page, and this directory does not attach a signature
+# agent it has not fetched. Re-check for a published
+# /.well-known/http-message-signatures-directory: that would make this Tier 1.
+# (The separate WebMCP check navigates through Browser Run, whose own signed
+# agent is listed as cloudflare-browser-run-crawler.)
+verification: []

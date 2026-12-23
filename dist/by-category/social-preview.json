@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-23T11:38:08.267Z",
+  "generated_at": "2026-12-23T13:25:50.119Z",
   "count": 34,
   "bots": [
     {
@@ -952,11 +952,27 @@
         "respects_robots_txt": true,
         "robots_token": "PagePeeker"
       },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://api.pagepeeker.com/v3/ips",
+          "format": "github_meta",
+          "selector": "ips"
+        },
+        {
+          "type": "rdns",
+          "masks": [
+            "*.pagepeeker.com"
+          ]
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
       "first_seen": "2026-07-24T13:19:52.933Z",
-      "resolved_cidrs": []
+      "resolved_cidrs": [
+        "136.243.59.41/32",
+        "148.251.87.78/32"
+      ]
     },
     {
       "id": "pinterestbot",
@@ -1390,11 +1406,30 @@
       "behavior": {
         "respects_robots_txt": false
       },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json",
+          "format": "prefixes"
+        },
+        {
+          "type": "rdns",
+          "masks": [
+            "*.crawl.yahoo.net"
+          ]
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
       "first_seen": "2026-07-16T01:14:20.999Z",
-      "resolved_cidrs": []
+      "resolved_cidrs": [
+        "192.152.66.0/24",
+        "204.29.186.0/24",
+        "204.29.187.0/24",
+        "72.30.14.0/25",
+        "72.30.246.0/24",
+        "74.6.168.240/28"
+      ]
     },
     {
       "id": "yandex-rca",

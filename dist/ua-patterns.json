@@ -548,6 +548,13 @@
     ]
   },
   {
+    "id": "cloudflare-agent-readiness",
+    "category": "seo",
+    "patterns": [
+      "Cloudflare-AgentReadiness/\\d"
+    ]
+  },
+  {
     "id": "cloudflare-ai-search",
     "category": "ai-crawler",
     "patterns": [
@@ -2876,6 +2883,13 @@
     "category": "monitoring",
     "patterns": [
       "updown\\.io"
+    ]
+  },
+  {
+    "id": "uptime-analyzer",
+    "category": "monitoring",
+    "patterns": [
+      "UptimeAnalyzer/\\d"
     ]
   },
   {

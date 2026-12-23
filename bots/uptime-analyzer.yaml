@@ -1,0 +1,38 @@
+id: uptime-analyzer
+name: Uptime.com Analyzer
+operator: { name: Uptime.com, url: "https://uptime.com" }
+description: >-
+  Uptime.com Analyzer, described by the operator as "a separate automated
+  service that examines websites provided by customers to identify relevant
+  pages and endpoints and help recommend or create suitable monitoring
+  checks". Unlike the Uptime.com monitoring probes, its requests are made for
+  one-off website analysis rather than continuous availability monitoring, and
+  it signs them with Web Bot Auth instead of relying on the published probe
+  address list.
+docs:
+  - "https://uptime.com/monitoring-bot"
+category: monitoring
+user_agents:
+  # Quoted verbatim from uptime.com/monitoring-bot, section "Uptime.com
+  # Analyzer": "Analyzer traffic uses the UptimeAnalyzer/ User-Agent
+  # identifier, for example Mozilla/5.0 (compatible; UptimeAnalyzer/1.0;
+  # http://uptime.com). This is distinct from the Uptime/ User-Agent used by
+  # our monitoring probes."
+  patterns:
+    - 'UptimeAnalyzer/\d'
+  instances:
+    - 'Mozilla/5.0 (compatible; UptimeAnalyzer/1.0; http://uptime.com)'
+# The page documents no robots.txt policy or token for Analyzer: it is a
+# customer-initiated analysis of a website the customer supplies, which is the
+# non-crawler service case.
+behavior: { respects_robots_txt: false }
+verification:
+  # "Analyzer's request identity method is Web Bot Auth (HTTP Message
+  # Signatures). Verification keys are published in our HTTP Message Signatures
+  # directory. This is separate from the IP-list-based identity method
+  # documented above for monitoring probes." The words "HTTP Message Signatures
+  # directory" link to the URL below on that page. Fetched live 2026-12-23:
+  # HTTP 200, content-type application/http-message-signatures-directory+json,
+  # one Ed25519 OKP key (kid y7t3oWiMCzbSCsx8IiXUN_P9ciN7Qc11SbcoP-6bCVE).
+  - type: web_bot_auth
+    signature_agent_url: "https://uptime.com/.well-known/http-message-signatures-directory"

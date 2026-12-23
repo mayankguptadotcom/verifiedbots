@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-23T11:38:08.267Z",
-  "count": 176,
+  "generated_at": "2026-12-23T13:25:50.119Z",
+  "count": 173,
   "bots": [
     {
       "id": "adobe-edge-optimize",
@@ -851,6 +851,37 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-11-13T15:24:28.570Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "cloudflare-agent-readiness",
+      "name": "Cloudflare Agent Readiness Diagnostics",
+      "operator": {
+        "name": "Cloudflare",
+        "url": "https://www.cloudflare.com"
+      },
+      "description": "The crawler behind Cloudflare's Agent Readiness Diagnostics, which checks a customer's own site for the issues that stop AI agents from discovering and reading it. Cloudflare documents that it only scans hostnames of an active zone in the customer's account, fetches the homepage and a sample of pages found through sitemaps and homepage links, and sends one request at a time.",
+      "docs": [
+        "https://developers.cloudflare.com/agent-readiness/features/diagnostics/",
+        "https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "Cloudflare-AgentReadiness/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; Cloudflare-AgentReadiness/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Cloudflare-AgentReadiness"
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-23T13:25:50.119Z",
       "resolved_cidrs": []
     },
     {
@@ -3269,36 +3300,6 @@
       "resolved_cidrs": []
     },
     {
-      "id": "pagepeeker",
-      "name": "PagePeeker",
-      "operator": {
-        "name": "PagePeeker SRL",
-        "url": "https://pagepeeker.com"
-      },
-      "description": "PagePeeker's thumbnailing robot. It captures a screenshot of a page when one of PagePeeker's customers requests a thumbnail for it, refetching a given site at most once every five to seven days.",
-      "docs": [
-        "https://pagepeeker.com/robots/"
-      ],
-      "category": "social-preview",
-      "user_agents": {
-        "patterns": [
-          "PagePeeker/\\d"
-        ],
-        "instances": [
-          "Mozilla/5.0 (Windows NT 6.3; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.120 Safari/537.36 (compatible; PagePeeker/3.0; +https://pagepeeker.com/robots/)"
-        ]
-      },
-      "behavior": {
-        "respects_robots_txt": true,
-        "robots_token": "PagePeeker"
-      },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
-      "first_seen": "2026-07-24T13:19:52.933Z",
-      "resolved_cidrs": []
-    },
-    {
       "id": "panscient",
       "name": "Panscient Crawler",
       "operator": {
@@ -4919,44 +4920,6 @@
       "resolved_cidrs": []
     },
     {
-      "id": "uptime-com",
-      "name": "Uptime.com",
-      "operator": {
-        "name": "Uptime.com",
-        "url": "https://uptime.com"
-      },
-      "description": "Uptime.com's synthetic-monitoring probes. They request the URLs its customers configure as checks, from probe servers in many locations, including headless-browser transaction checks that execute JavaScript. Uptime.com publishes its probe IP list only inside the authenticated dashboard, so the user agent is the public identifier.",
-      "docs": [
-        "https://support.uptime.com/hc/en-us/articles/360020716399-How-to-Identify-the-Uptime-com-User-Agent",
-        "https://support.uptime.com/hc/en-us/articles/26061039101084-How-Do-I-Whitelist-Uptime-com-Probe-Servers-and-User-Agents"
-      ],
-      "category": "monitoring",
-      "user_agents": {
-        "patterns": [
-          "compatible; Uptime/\\d",
-          "Uptime/\\d\\.\\d \\(https://uptime\\.com\\)",
-          "Uptimebot/\\d"
-        ],
-        "instances": [
-          "Mozilla/5.0 (compatible; Uptime/2.0; http://uptime.com)",
-          "Mozilla/5.0 (compatible; Uptime/1.0; http://uptime.com)",
-          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Uptime/1.0 (https://uptime.com)",
-          "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36 Uptime/1.0 (https://uptime.com)",
-          "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Uptime/2.0 (https://uptime.com)",
-          "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36 Uptime/2.0 (https://uptime.com)",
-          "Mozilla/5.0 (compatible; Uptimebot/1.0; +http://www.uptime.com/uptimebot)"
-        ]
-      },
-      "behavior": {
-        "respects_robots_txt": false
-      },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
-      "first_seen": "2026-07-24T13:19:52.933Z",
-      "resolved_cidrs": []
-    },
-    {
       "id": "urlsuma",
       "name": "urlsuma",
       "operator": {
@@ -5168,36 +5131,6 @@
       "resolved_cidrs": []
     },
     {
-      "id": "yahoo-ad-monitoring",
-      "name": "Yahoo Ad Monitoring",
-      "operator": {
-        "name": "Yahoo",
-        "url": "https://www.yahoo.com"
-      },
-      "description": "Page-fetch client that retrieves the landing pages of URLs listed with Yahoo advertising services. Yahoo documents that it fetches each advertiser-supplied landing page to check policy compliance and to improve the accuracy of the ad listing, and that it uses separate desktop and mobile user agents.",
-      "docs": [
-        "https://help.yahoo.com/kb/yahoo-ad-monitoring-SLN24857.html"
-      ],
-      "category": "seo",
-      "user_agents": {
-        "patterns": [
-          "Yahoo Ad [Mm]onitoring"
-        ],
-        "instances": [
-          "Mozilla/5.0 (compatible; Yahoo Ad monitoring; https://help.yahoo.com/kb/yahoo-ad-monitoring-SLN24857.html)",
-          "Mozilla/5.0 (compatible; Yahoo Ad Monitoring https://help.yahoo.com/kb/yahoo-ad-monitoring-SLN24857.html) <YahooInternalTag>"
-        ]
-      },
-      "behavior": {
-        "respects_robots_txt": false
-      },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
-      "first_seen": "2026-08-29T13:18:16.426Z",
-      "resolved_cidrs": []
-    },
-    {
       "id": "yahoo-crawler-japan",
       "name": "Yahoo! JAPAN Crawler",
       "operator": {
@@ -5220,35 +5153,6 @@
       },
       "behavior": {
         "respects_robots_txt": true
-      },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
-      "first_seen": "2026-07-16T01:14:20.999Z",
-      "resolved_cidrs": []
-    },
-    {
-      "id": "yahoo-preview",
-      "name": "Yahoo Link Preview",
-      "operator": {
-        "name": "Yahoo",
-        "url": "https://www.yahoo.com"
-      },
-      "description": "Yahoo Link Preview fetches a page when a Yahoo Mail user includes its URL in an email message, generating a thumbnail, title and description preview. It fetches only user-referenced pages rather than crawling the web.",
-      "docs": [
-        "https://help.yahoo.com/kb/mail/yahoo-link-preview-SLN23615.html"
-      ],
-      "category": "social-preview",
-      "user_agents": {
-        "patterns": [
-          "Yahoo Link Preview"
-        ],
-        "instances": [
-          "Mozilla/5.0 (compatible; Yahoo Link Preview; https://help.yahoo.com/kb/mail/yahoo-link-preview-SLN23615.html)"
-        ]
-      },
-      "behavior": {
-        "respects_robots_txt": false
       },
       "verification": [],
       "tier": 3,

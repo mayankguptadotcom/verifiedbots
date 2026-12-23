@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-23T11:38:08.267Z",
-  "count": 101,
+  "generated_at": "2026-12-23T13:25:50.119Z",
+  "count": 102,
   "bots": [
     {
       "id": "adobe-edge-optimize",
@@ -806,6 +806,37 @@
         "35.212.6.64/32",
         "35.212.80.198/32"
       ]
+    },
+    {
+      "id": "cloudflare-agent-readiness",
+      "name": "Cloudflare Agent Readiness Diagnostics",
+      "operator": {
+        "name": "Cloudflare",
+        "url": "https://www.cloudflare.com"
+      },
+      "description": "The crawler behind Cloudflare's Agent Readiness Diagnostics, which checks a customer's own site for the issues that stop AI agents from discovering and reading it. Cloudflare documents that it only scans hostnames of an active zone in the customer's account, fetches the homepage and a sample of pages found through sitemaps and homepage links, and sends one request at a time.",
+      "docs": [
+        "https://developers.cloudflare.com/agent-readiness/features/diagnostics/",
+        "https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "Cloudflare-AgentReadiness/\\d"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; Cloudflare-AgentReadiness/1.0)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Cloudflare-AgentReadiness"
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-23T13:25:50.119Z",
+      "resolved_cidrs": []
     },
     {
       "id": "cocolyzebot",
@@ -4418,11 +4449,30 @@
       "behavior": {
         "respects_robots_txt": false
       },
-      "verification": [],
-      "tier": 3,
-      "tier_label": "Listed only",
+      "verification": [
+        {
+          "type": "cidr_feed",
+          "url": "https://s.yimg.com/bo/crawling/ipranges/common-crawlers.json",
+          "format": "prefixes"
+        },
+        {
+          "type": "rdns",
+          "masks": [
+            "*.crawl.yahoo.net"
+          ]
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
       "first_seen": "2026-08-29T13:18:16.426Z",
-      "resolved_cidrs": []
+      "resolved_cidrs": [
+        "192.152.66.0/24",
+        "204.29.186.0/24",
+        "204.29.187.0/24",
+        "72.30.14.0/25",
+        "72.30.246.0/24",
+        "74.6.168.240/28"
+      ]
     },
     {
       "id": "yandex-accessibility",
