@@ -1,6 +1,6 @@
 {
   "url": "https://api.ahrefs.com/v3/public/crawler-ip-ranges",
-  "fetched_at": "2026-12-23T11:37:19.044Z",
+  "fetched_at": "2026-12-23T13:27:55.953Z",
   "ranges": [
     "142.44.220.0/24",
     "142.44.225.0/24",
