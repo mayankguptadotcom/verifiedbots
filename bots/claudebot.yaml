@@ -17,3 +17,19 @@ verification:
   - type: cidr_feed
     url: "https://claude.com/crawling/bots.json"
     format: prefixes
+  # Second operator feed, added 2026-12-25. Anthropic's SAIL document
+  # (https://claude.com/.well-known/sail, fetched live this session: 200,
+  # media type application/sail+toml, schema draft-kelley-webbotauth-sail-00,
+  # own `modified` stamp 2026-12-23T01:01:51Z) now declares FOUR [[services]]
+  # where the 2026-12-21 read of the same file found only Claude-Agent:
+  # Claude-Agent, Claude-SearchBot, Claude-User and ClaudeBot. ClaudeBot binds
+  # `prefix_sets = ["crawling"]` with `exhaustive = false` - the 14-prefix set
+  # that is exactly bots.json minus 153.61.208.192/27, because the operator
+  # puts that /27 in a separate "crawling-web-fetch" set bound to Claude-User
+  # alone. Kept alongside bots.json rather than replacing it: bots.json is the
+  # list the support article links as "this list", and carrying both means a
+  # single feed going away cannot drop this entry to Tier 2.
+  - type: cidr_feed
+    url: "https://claude.com/.well-known/sail"
+    format: sail
+    selector: ClaudeBot

@@ -17,3 +17,16 @@ verification:
   - type: cidr_feed
     url: "https://claude.com/crawling/bots.json"
     format: prefixes
+  # Second operator feed, added 2026-12-25 - see claudebot.yaml for the full
+  # note. Anthropic's SAIL document (https://claude.com/.well-known/sail,
+  # fetched live this session: 200, application/sail+toml, schema
+  # draft-kelley-webbotauth-sail-00, `modified` 2026-12-23T01:01:51Z) gained
+  # three new [[services]] entries since the 2026-12-21 read, one of them
+  # `Claude-SearchBot`, binding `prefix_sets = ["crawling"]` with
+  # `exhaustive = false`. That set is bots.json minus 153.61.208.192/27, which
+  # the operator assigns to "crawling-web-fetch" and binds to Claude-User
+  # only, so SAIL is the narrower of the two statements for this agent.
+  - type: cidr_feed
+    url: "https://claude.com/.well-known/sail"
+    format: sail
+    selector: Claude-SearchBot

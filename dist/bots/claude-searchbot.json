@@ -27,6 +27,12 @@
       "type": "cidr_feed",
       "url": "https://claude.com/crawling/bots.json",
       "format": "prefixes"
+    },
+    {
+      "type": "cidr_feed",
+      "url": "https://claude.com/.well-known/sail",
+      "format": "sail",
+      "selector": "Claude-SearchBot"
     }
   ],
   "tier": 1,

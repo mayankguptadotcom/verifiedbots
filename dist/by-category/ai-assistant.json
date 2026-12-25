@@ -1,6 +1,6 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-25T11:39:07.635Z",
+  "generated_at": "2026-12-25T13:18:59.516Z",
   "count": 31,
   "bots": [
     {
@@ -1726,6 +1726,12 @@
           "type": "cidr_feed",
           "url": "https://claude.com/crawling/bots.json",
           "format": "prefixes"
+        },
+        {
+          "type": "cidr_feed",
+          "url": "https://claude.com/.well-known/sail",
+          "format": "sail",
+          "selector": "Claude-User"
         }
       ],
       "tier": 1,

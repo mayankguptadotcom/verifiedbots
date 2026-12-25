@@ -17,3 +17,17 @@ verification:
   - type: cidr_feed
     url: "https://claude.com/crawling/bots.json"
     format: prefixes
+  # Second operator feed, added 2026-12-25 - see claudebot.yaml for the full
+  # note. Anthropic's SAIL document (https://claude.com/.well-known/sail,
+  # fetched live this session: 200, application/sail+toml, schema
+  # draft-kelley-webbotauth-sail-00, `modified` 2026-12-23T01:01:51Z) now
+  # declares a `Claude-User` service, and it is the only one of the four that
+  # binds two sets: `prefix_sets = ["crawling","crawling-web-fetch"]`
+  # (`exhaustive = false`). The second set holds 153.61.208.192/27, the
+  # user-triggered web-fetch egress, which the operator binds to no other
+  # service - so for this agent the SAIL union equals bots.json while naming
+  # which half of it is the fetcher's own.
+  - type: cidr_feed
+    url: "https://claude.com/.well-known/sail"
+    format: sail
+    selector: Claude-User
