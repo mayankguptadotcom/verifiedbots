@@ -1,0 +1,53 @@
+id: pandalytics
+name: Pandalytics
+operator: { name: "Domainsbot Inc.", url: "https://domainsbot.com" }
+description: >-
+  The web crawler of Domainsbot, an ICANN-accredited domain-data company. It
+  reads a domain's robots.txt, then fetches the homepage and, where robots.txt
+  allows, up to four more of the site's own pages (legal notice, terms or
+  privacy, contact, about, shop or cart, and any page listing partners or
+  links) plus the sitemap, to collect public technical metadata — HTTP status,
+  title and description, language, detected technologies, TLS and DNS facts —
+  for Domainsbot's domain-intelligence and analytics products. The operator
+  documents GET requests only, no logins, no form submissions and no
+  JavaScript execution, one request at a time per site at least a second apart,
+  and says it keeps business facts only for companies and registered
+  organisations, never for private persons or sole traders.
+docs:
+  - "https://domainsbot.com/network-crawler-pandalytics-kdc68dhsbd/"
+  - "https://domainsbot.com/network-crawler-pandalytics/"
+# Technology and metadata profiling of public sites, the same work the listed
+# BuiltWith crawler does, which this project files under seo.
+category: seo
+user_agents:
+  # The 2.0 string is printed verbatim in the operator's "How to identify
+  # Pandalytics" table (User-Agent row). The 1.0 string is the accepted
+  # instance arcjet/well-known-bots records for id `domainsbot-crawler`
+  # (added 2020/03/16) and is kept for log corpora that predate the rewrite:
+  # note that it cites the older /pandalytics/ path, which now redirects to a
+  # product page. The pattern keys on the token and a version digit, so it
+  # matches both.
+  patterns:
+    - 'Pandalytics/\d'
+  instances:
+    - 'Pandalytics/2.0 (+https://domainsbot.com/network-crawler-pandalytics-kdc68dhsbd/)'
+    - 'Pandalytics/1.0 (https://domainsbot.com/pandalytics/)'
+# "robots.txt token: Pandalytics", and under Crawling behaviour: "We honour
+# Disallow and Crawl-delay (up to 60 seconds) in robots.txt for every page we
+# fetch, including the sitemap. If your robots.txt is temporarily unavailable,
+# we fetch nothing beyond the homepage."
+behavior: { respects_robots_txt: true, robots_token: Pandalytics }
+verification:
+  # From the same identification table: "Verification — Cloudflare Verified Bot
+  # via Web Bot Auth (RFC 9421 HTTP Message Signatures, Ed25519). Requests
+  # carry Signature, Signature-Input and Signature-Agent: \"https://domainsbot.com\"
+  # headers." and "Key directory — https://domainsbot.com/.well-known/http-message-signatures-directory".
+  #
+  # Fetched live this session, by curl and by node's own fetch: HTTP 200,
+  # application/http-message-signatures-directory+json, one Ed25519 OKP key.
+  #
+  # No cidr_feed or static_cidrs, deliberately, and on the operator's own
+  # instruction: the Network row of the same table reads "Identity is proven by
+  # request signature, not a fixed IP list; egress IP addresses may vary."
+  - type: web_bot_auth
+    signature_agent_url: "https://domainsbot.com/.well-known/http-message-signatures-directory"

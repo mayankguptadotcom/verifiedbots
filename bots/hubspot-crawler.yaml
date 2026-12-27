@@ -18,7 +18,22 @@ behavior: { respects_robots_txt: true, robots_token: HubSpot Crawler }
 verification:
   # HubSpot's ip-ranges API returns objects tagged by service; these are the
   # entries with service == WEB_SCRAPING ("Web crawling and user-generated
-  # traffic") from https://api.hubapi.com/meta/network-origins/2026-03/ip-ranges
+  # traffic") from https://api.hubapi.com/meta/network-origins/2026-09/ip-ranges
+  #
+  # 2026-12-27: re-verified against the current API version. The dated path has
+  # moved from 2026-03 to 2026-09; the 2026-09 document returns 99 ranges over
+  # four services (API 5, DNS 30, EMAIL 28, WEB_SCRAPING 36) and its
+  # WEB_SCRAPING set is byte-for-byte the 36 addresses below — nothing added,
+  # nothing dropped.
+  #
+  # Still static_cidrs rather than a cidr_feed, and the reason is the shape:
+  # the JSON endpoint needs a filter on `service`, which no supported format
+  # applies (the same bar that keeps route53-healthchecks a snapshot), and the
+  # operator's unfiltered alternative — /meta/network-origins/2026-09/ip-ranges/simple,
+  # fetched live this session, 200 text/plain, 99 prefixes — is HubSpot's whole
+  # egress set including its mail and DNS servers. Reading that daily would
+  # attribute marketing-email traffic to this crawler, which is wider than the
+  # entry claims, so the filtered snapshot is the honest recipe.
   - type: static_cidrs
     cidrs:
       - "3.125.72.185/32"

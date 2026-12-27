@@ -25,14 +25,31 @@
   },
   "verification": [
     {
+      "type": "cidr_feed",
+      "url": "https://trychannel3.com/channel3bot/ip.json",
+      "format": "github_meta",
+      "selector": "staticIps"
+    },
+    {
+      "type": "web_bot_auth",
+      "signature_agent_url": "https://bot.trychannel3.com/.well-known/http-message-signatures-directory"
+    },
+    {
       "type": "rdns",
       "masks": [
         "*.bot.trychannel3.com"
       ]
     }
   ],
-  "tier": 2,
-  "tier_label": "Verifiable",
+  "tier": 1,
+  "tier_label": "Fully verifiable",
   "first_seen": "2026-08-23T13:20:46.873Z",
-  "resolved_cidrs": []
+  "resolved_cidrs": [
+    "44.217.210.41/32",
+    "50.19.200.236/32",
+    "54.163.108.252/32",
+    "98.89.240.165/32",
+    "98.90.220.245/32",
+    "98.91.55.238/32"
+  ]
 }

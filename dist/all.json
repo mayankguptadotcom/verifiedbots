@@ -1,8 +1,43 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-27T11:15:31.932Z",
-  "count": 472,
+  "generated_at": "2026-12-27T13:26:44.297Z",
+  "count": 474,
   "bots": [
+    {
+      "id": "9bot",
+      "name": "9bot",
+      "operator": {
+        "name": "9bot",
+        "url": "https://9bot.com.br"
+      },
+      "description": "The web fetcher of 9bot, a WhatsApp group management and automation platform. Its own documentation scopes the HTTP requests it makes to public websites to exactly two triggers: a link preview, when a member shares a URL in a group 9bot manages, and feed fetching, when a group admin adds an RSS or Atom feed that 9bot then checks periodically to post new items to the group. The operator states plainly that it \"does not crawl websites and does not follow links beyond these requests\", so request volume follows group activity rather than a crawl schedule.",
+      "docs": [
+        "https://9bot.com.br/en/9bot-docs"
+      ],
+      "category": "social-preview",
+      "user_agents": {
+        "patterns": [
+          "9bot/\\d"
+        ],
+        "instances": [
+          "9bot/1.0 (+https://9bot.com.br/en/9bot-docs)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "9bot"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://9bot.com.br/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-27T13:26:44.297Z",
+      "resolved_cidrs": []
+    },
     {
       "id": "academicbot-rtu",
       "name": "AcademicBotRTU",
@@ -5314,16 +5349,33 @@
       },
       "verification": [
         {
+          "type": "cidr_feed",
+          "url": "https://trychannel3.com/channel3bot/ip.json",
+          "format": "github_meta",
+          "selector": "staticIps"
+        },
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://bot.trychannel3.com/.well-known/http-message-signatures-directory"
+        },
+        {
           "type": "rdns",
           "masks": [
             "*.bot.trychannel3.com"
           ]
         }
       ],
-      "tier": 2,
-      "tier_label": "Verifiable",
+      "tier": 1,
+      "tier_label": "Fully verifiable",
       "first_seen": "2026-08-23T13:20:46.873Z",
-      "resolved_cidrs": []
+      "resolved_cidrs": [
+        "44.217.210.41/32",
+        "50.19.200.236/32",
+        "54.163.108.252/32",
+        "98.89.240.165/32",
+        "98.90.220.245/32",
+        "98.91.55.238/32"
+      ]
     },
     {
       "id": "chatgpt-user",
@@ -23995,6 +24047,43 @@
         "136.243.59.41/32",
         "148.251.87.78/32"
       ]
+    },
+    {
+      "id": "pandalytics",
+      "name": "Pandalytics",
+      "operator": {
+        "name": "Domainsbot Inc.",
+        "url": "https://domainsbot.com"
+      },
+      "description": "The web crawler of Domainsbot, an ICANN-accredited domain-data company. It reads a domain's robots.txt, then fetches the homepage and, where robots.txt allows, up to four more of the site's own pages (legal notice, terms or privacy, contact, about, shop or cart, and any page listing partners or links) plus the sitemap, to collect public technical metadata — HTTP status, title and description, language, detected technologies, TLS and DNS facts — for Domainsbot's domain-intelligence and analytics products. The operator documents GET requests only, no logins, no form submissions and no JavaScript execution, one request at a time per site at least a second apart, and says it keeps business facts only for companies and registered organisations, never for private persons or sole traders.",
+      "docs": [
+        "https://domainsbot.com/network-crawler-pandalytics-kdc68dhsbd/",
+        "https://domainsbot.com/network-crawler-pandalytics/"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "Pandalytics/\\d"
+        ],
+        "instances": [
+          "Pandalytics/2.0 (+https://domainsbot.com/network-crawler-pandalytics-kdc68dhsbd/)",
+          "Pandalytics/1.0 (https://domainsbot.com/pandalytics/)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Pandalytics"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://domainsbot.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-27T13:26:44.297Z",
+      "resolved_cidrs": []
     },
     {
       "id": "panscient",

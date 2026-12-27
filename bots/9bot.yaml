@@ -1,0 +1,45 @@
+id: 9bot
+name: 9bot
+operator: { name: 9bot, url: "https://9bot.com.br" }
+description: >-
+  The web fetcher of 9bot, a WhatsApp group management and automation platform.
+  Its own documentation scopes the HTTP requests it makes to public websites to
+  exactly two triggers: a link preview, when a member shares a URL in a group
+  9bot manages, and feed fetching, when a group admin adds an RSS or Atom feed
+  that 9bot then checks periodically to post new items to the group. The
+  operator states plainly that it "does not crawl websites and does not follow
+  links beyond these requests", so request volume follows group activity rather
+  than a crawl schedule.
+docs:
+  - "https://9bot.com.br/en/9bot-docs"
+# Link previews are the first of the two documented triggers and the one that
+# reaches the widest set of sites; the feed polling is the recurring half. No
+# single category covers both, and this entry is filed under the preview side
+# because that is what a site owner seeing one request will be looking at.
+category: social-preview
+user_agents:
+  # "All web fetches use this user agent, and only this one" — the page prints
+  # the string twice, once in a Bot Identification table and once under the
+  # "Web fetching" heading, identically both times. arcjet/well-known-bots
+  # records the same string as the accepted instance for id `ninebot`.
+  patterns:
+    - '9bot/\d'
+  instances:
+    - '9bot/1.0 (+https://9bot.com.br/en/9bot-docs)'
+# "9bot reads and respects robots.txt, including rules for the user agent 9bot
+# and for *", with a worked `User-agent: 9bot` / `Disallow: /` example. The
+# page also documents honouring a reduced rate on request by email.
+behavior: { respects_robots_txt: true, robots_token: 9bot }
+verification:
+  # Under its own "Verification" heading: "9bot publishes Ed25519 public keys
+  # for Web Bot Auth (HTTP Message Signatures) in this key directory:
+  # https://9bot.com.br/.well-known/http-message-signatures-directory". The
+  # operator makes the signing claim itself, so this is not one of the
+  # live-directory-without-an-operator-claim cases held elsewhere in this
+  # project (cf. artsdata-crawler).
+  #
+  # Fetched live this session, by curl and by node's own fetch (the pipeline's
+  # client): HTTP 200, application/http-message-signatures-directory+json, one
+  # Ed25519 OKP key.
+  - type: web_bot_auth
+    signature_agent_url: "https://9bot.com.br/.well-known/http-message-signatures-directory"

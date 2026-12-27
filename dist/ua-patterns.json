@@ -1,5 +1,12 @@
 [
   {
+    "id": "9bot",
+    "category": "social-preview",
+    "patterns": [
+      "9bot/\\d"
+    ]
+  },
+  {
     "id": "academicbot-rtu",
     "category": "archiver",
     "patterns": [
@@ -2126,6 +2133,13 @@
     "category": "social-preview",
     "patterns": [
       "PagePeeker/\\d"
+    ]
+  },
+  {
+    "id": "pandalytics",
+    "category": "seo",
+    "patterns": [
+      "Pandalytics/\\d"
     ]
   },
   {

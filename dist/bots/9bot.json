@@ -1,0 +1,35 @@
+{
+  "id": "9bot",
+  "name": "9bot",
+  "operator": {
+    "name": "9bot",
+    "url": "https://9bot.com.br"
+  },
+  "description": "The web fetcher of 9bot, a WhatsApp group management and automation platform. Its own documentation scopes the HTTP requests it makes to public websites to exactly two triggers: a link preview, when a member shares a URL in a group 9bot manages, and feed fetching, when a group admin adds an RSS or Atom feed that 9bot then checks periodically to post new items to the group. The operator states plainly that it \"does not crawl websites and does not follow links beyond these requests\", so request volume follows group activity rather than a crawl schedule.",
+  "docs": [
+    "https://9bot.com.br/en/9bot-docs"
+  ],
+  "category": "social-preview",
+  "user_agents": {
+    "patterns": [
+      "9bot/\\d"
+    ],
+    "instances": [
+      "9bot/1.0 (+https://9bot.com.br/en/9bot-docs)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "9bot"
+  },
+  "verification": [
+    {
+      "type": "web_bot_auth",
+      "signature_agent_url": "https://9bot.com.br/.well-known/http-message-signatures-directory"
+    }
+  ],
+  "tier": 1,
+  "tier_label": "Fully verifiable",
+  "first_seen": "2026-12-27T13:26:44.297Z",
+  "resolved_cidrs": []
+}

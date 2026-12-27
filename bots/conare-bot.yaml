@@ -53,6 +53,15 @@ verification:
   # project (cf. artsdata-crawler).
   - type: web_bot_auth
     signature_agent_url: "https://conare.ai/.well-known/http-message-signatures-directory"
+  # 2026-12-27: the operator now documents a SECOND forward-confirmed name —
+  # "20.121.29.135 resolves to crawl-20-121-29-135.bot.conare.ai; each name
+  # resolves back to its address" — so the page covers two of the four
+  # addresses. Forward half re-checked this session for the new one
+  # (crawl-20-121-29-135.bot.conare.ai -> 20.121.29.135, exact match). PTR
+  # lookups are still unavailable in this sandbox (node's dns.reverse fails
+  # with ENOTFOUND even for 8.8.8.8), so the reverse half is still not taken on
+  # trust and no rdns recipe is attached.
+  #
   # No rdns recipe, though the operator documents forward-confirmed reverse
   # DNS for one address: "34.28.160.206 resolves to
   # crawl-34-28-160-206.bot.conare.ai, and that name resolves back to the

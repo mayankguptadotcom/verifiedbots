@@ -20,5 +20,48 @@ user_agents:
     - 'Channel3/1.0 (+https://trychannel3.com/channel3bot)'
 behavior: { respects_robots_txt: true }
 verification:
+  # All three mechanisms come from the "Verify Channel3Bot" section of the
+  # operator's own bot page, read in full this session. The page opens that
+  # section with "A user agent alone cannot verify a request. Use one of the
+  # verification methods below before allowing access to public product pages."
+  #
+  # "IPv4 ranges — For IP-based rules, use these individual addresses. Check
+  # the feed for updates." followed by the six /32s and an "Open the IP feed
+  # (JSON)" link to the URL below. Fetched live this session: HTTP 200,
+  # application/json, {"creationTime":"2025-10-31T12:00:00.000Z",
+  # "staticIps":[...6 addresses...],"reverseDnsSuffix":"bot.trychannel3.com",
+  # "contactEmail":"bot@trychannel3.com"} — the six addresses in the file are
+  # exactly the six the page prints, so feed and prose agree. The array holds
+  # bare addresses rather than prefixes, which is why the format is
+  # github_meta (dot-path to an array of strings) with selector "staticIps"
+  # rather than prefixes.
+  #
+  # Churn is not a concern: the operator calls them "staticIps", the file's own
+  # creationTime is 2025-10-31 (14 months old and unchanged), and the page's
+  # printed list still matches it. The page does also say "Do not hard code IP
+  # addresses in your configuration, because the addresses Channel3Bot uses can
+  # change without notice" — which is the argument for reading the feed daily
+  # rather than freezing a snapshot, exactly what this recipe does.
+  - type: cidr_feed
+    url: "https://trychannel3.com/channel3bot/ip.json"
+    format: github_meta
+    selector: staticIps
+  # "Web Bot Auth (WBA) — If your provider supports WBA, ask them to verify
+  # signed requests using Channel3Bot's public keys. Signature-Agent:
+  # \"https://bot.trychannel3.com\"", with "Open the public key directory"
+  # hyperlinked to the URL below. The operator states the signing claim itself,
+  # so this is not one of the live-directory-without-an-operator-claim cases
+  # held elsewhere in this project (cf. artsdata-crawler). Fetched live this
+  # session: HTTP 200, application/http-message-signatures-directory+json, one
+  # Ed25519 OKP key, and the document echoes its own
+  # "signature_agent":"https://bot.trychannel3.com" and
+  # "purpose":"agentic_commerce".
+  - type: web_bot_auth
+    signature_agent_url: "https://bot.trychannel3.com/.well-known/http-message-signatures-directory"
+  # "DNS verification — ... Verify that the domain name in the response ends
+  # with bot.trychannel3.com ... Verify that it resolves to the same IP
+  # address" — forward-confirmed reverse DNS, the mechanism this entry has
+  # carried since it was added. The feed's own "reverseDnsSuffix" field
+  # repeats the same suffix.
   - type: rdns
     masks: ["*.bot.trychannel3.com"]
