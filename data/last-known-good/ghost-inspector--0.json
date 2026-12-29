@@ -1,6 +1,6 @@
 {
   "url": "https://api.ghostinspector.com/v1/test-runner-ip-addresses",
-  "fetched_at": "2026-12-29T12:45:51.659Z",
+  "fetched_at": "2026-12-29T13:32:19.090Z",
   "ranges": [
     "13.244.136.56/32",
     "13.244.48.162/32",
