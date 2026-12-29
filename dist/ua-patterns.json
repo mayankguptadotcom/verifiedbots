@@ -2003,6 +2003,13 @@
     ]
   },
   {
+    "id": "netarkivet-harvester",
+    "category": "archiver",
+    "patterns": [
+      "heritrix/[\\d.]+ \\+?https://www\\.kb\\.dk/netarkivindsamling"
+    ]
+  },
+  {
     "id": "netestate-ne-crawler",
     "category": "search-engine",
     "patterns": [
@@ -2035,6 +2042,20 @@
     "category": "ai-crawler",
     "patterns": [
       "ICC-Crawler"
+    ]
+  },
+  {
+    "id": "nlnbot",
+    "category": "archiver",
+    "patterns": [
+      "nlnbot/\\d"
+    ]
+  },
+  {
+    "id": "nlux-iaharvester",
+    "category": "archiver",
+    "patterns": [
+      "NLUX_IAHarvester"
     ]
   },
   {

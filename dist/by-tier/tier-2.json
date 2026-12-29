@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-29T12:46:26.467Z",
-  "count": 140,
+  "generated_at": "2026-12-29T13:31:18.419Z",
+  "count": 141,
   "bots": [
     {
       "id": "accessiblewebbot",
@@ -3725,6 +3725,45 @@
       "resolved_cidrs": [
         "202.180.34.186/32",
         "61.86.246.72/32"
+      ]
+    },
+    {
+      "id": "nlnbot",
+      "name": "nlnbot (Veidemann)",
+      "operator": {
+        "name": "National Library of Norway (Nasjonalbiblioteket)",
+        "url": "https://www.nb.no"
+      },
+      "description": "The harvester of the Norwegian Web Archive, which collects websites on the .no top-level domain — and sites elsewhere with Norwegian rights holders, in Norwegian or Sámi, or about Norway — for legal deposit. The National Library built its own harvester rather than using an off-the-shelf one; its official name is \"Veidemann\" (\"hunter\"), and it drives a special build of Chrome to render pages before storing them as WARC. The library publishes both the user agent it declares and the IP subnet it harvests from, and says it primarily follows robots.txt but may ignore it in exceptional cases.",
+      "docs": [
+        "https://www.nb.no/en/collection/web-archive/to-website-owner/",
+        "https://www.nb.no/en/collection/web-archive/technology/"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "nlnbot/\\d"
+        ],
+        "instances": [
+          "nlnbot/0.1 (+https://www.nb.no/nettarkivet)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "128.39.224.0/24"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-29T13:31:18.419Z",
+      "resolved_cidrs": [
+        "128.39.224.0/24"
       ]
     },
     {

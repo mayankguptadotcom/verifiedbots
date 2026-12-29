@@ -1,0 +1,45 @@
+id: netarkivet-harvester
+name: Netarkivet Harvester
+operator:
+  name: Royal Danish Library (Det Kgl. Bibliotek)
+  url: "https://www.kb.dk"
+description: >-
+  The Heritrix-based harvester of Netarkivet, Denmark's national web archive,
+  which collects the Danish part of the internet between two and four times a
+  year under the Danish Legal Deposit Act. The library states plainly that its
+  crawlers ignore robots.txt — and may override HTML robots meta tags — because
+  honouring them would lose newspaper sites and tens of thousands of private
+  sites it treats as cultural heritage. It sends only GET requests, never fills
+  in forms, and asks site owners with problems to write to the address its
+  crawlers put in a From header.
+docs:
+  - "https://www.kb.dk/en/find-materials/collections/netarkivet/about-collecting-internet-material"
+  - "https://www.kb.dk/en/find-materials/collections/netarkivet/guide-website-owners"
+category: archiver
+user_agents:
+  # The pattern is deliberately anchored on the operator's own URL inside the
+  # string rather than on a product token: the token this crawler sends is
+  # "heritrix", which is the open-source harvester that BnF, Arquivo.pt, the
+  # Internet Archive and many other archives also run (arcjet files all of them
+  # under one `internetarchive-crawler-oss` entry). The kb.dk URL is the part
+  # that identifies this operator, and the library publishes it as part of the
+  # user agent on both pages above.
+  #
+  # Instance 1 is from "About collecting internet material", under "We usually
+  # identify ourselves with the following headers", which also gives
+  # "From: kb@kb.dk". Instance 2 is from the site-owner guide and is quoted
+  # exactly as published, including its unbalanced parenthesis.
+  patterns:
+    - 'heritrix/[\d.]+ \+?https://www\.kb\.dk/netarkivindsamling'
+  instances:
+    - 'Mozilla/5.0 (compatible; heritrix/3.10.0 +https://www.kb.dk/netarkivindsamling) Firefox/144'
+    - 'Mozilla/5.0 (compatible; heritrix/3.4.0 https://www.kb.dk/netarkivindsamling/ Firefox/57'
+# The operator documents non-compliance in as many words ("Why do your web
+# crawlers ignore robots.txt?"), so no robots token is recorded — naming one
+# would imply a rule that the library says it does not follow.
+behavior: { respects_robots_txt: false }
+# No crawler addresses are published. The two IP addresses on the "technical
+# issues" FAQ are examples of what a site owner should send the library about
+# *their own* domain, not the harvester's egress, so they are deliberately not
+# recorded here.
+verification: []

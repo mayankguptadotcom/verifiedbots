@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-29T12:46:26.467Z",
-  "count": 13,
+  "generated_at": "2026-12-29T13:31:18.419Z",
+  "count": 16,
   "bots": [
     {
       "id": "academicbot-rtu",
@@ -344,6 +344,106 @@
       "tier": 3,
       "tier_label": "Listed only",
       "first_seen": "2026-07-16T01:14:20.999Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "netarkivet-harvester",
+      "name": "Netarkivet Harvester",
+      "operator": {
+        "name": "Royal Danish Library (Det Kgl. Bibliotek)",
+        "url": "https://www.kb.dk"
+      },
+      "description": "The Heritrix-based harvester of Netarkivet, Denmark's national web archive, which collects the Danish part of the internet between two and four times a year under the Danish Legal Deposit Act. The library states plainly that its crawlers ignore robots.txt — and may override HTML robots meta tags — because honouring them would lose newspaper sites and tens of thousands of private sites it treats as cultural heritage. It sends only GET requests, never fills in forms, and asks site owners with problems to write to the address its crawlers put in a From header.",
+      "docs": [
+        "https://www.kb.dk/en/find-materials/collections/netarkivet/about-collecting-internet-material",
+        "https://www.kb.dk/en/find-materials/collections/netarkivet/guide-website-owners"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "heritrix/[\\d.]+ \\+?https://www\\.kb\\.dk/netarkivindsamling"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; heritrix/3.10.0 +https://www.kb.dk/netarkivindsamling) Firefox/144",
+          "Mozilla/5.0 (compatible; heritrix/3.4.0 https://www.kb.dk/netarkivindsamling/ Firefox/57"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-29T13:31:18.419Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "nlnbot",
+      "name": "nlnbot (Veidemann)",
+      "operator": {
+        "name": "National Library of Norway (Nasjonalbiblioteket)",
+        "url": "https://www.nb.no"
+      },
+      "description": "The harvester of the Norwegian Web Archive, which collects websites on the .no top-level domain — and sites elsewhere with Norwegian rights holders, in Norwegian or Sámi, or about Norway — for legal deposit. The National Library built its own harvester rather than using an off-the-shelf one; its official name is \"Veidemann\" (\"hunter\"), and it drives a special build of Chrome to render pages before storing them as WARC. The library publishes both the user agent it declares and the IP subnet it harvests from, and says it primarily follows robots.txt but may ignore it in exceptional cases.",
+      "docs": [
+        "https://www.nb.no/en/collection/web-archive/to-website-owner/",
+        "https://www.nb.no/en/collection/web-archive/technology/"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "nlnbot/\\d"
+        ],
+        "instances": [
+          "nlnbot/0.1 (+https://www.nb.no/nettarkivet)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [
+        {
+          "type": "static_cidrs",
+          "cidrs": [
+            "128.39.224.0/24"
+          ]
+        }
+      ],
+      "tier": 2,
+      "tier_label": "Verifiable",
+      "first_seen": "2026-12-29T13:31:18.419Z",
+      "resolved_cidrs": [
+        "128.39.224.0/24"
+      ]
+    },
+    {
+      "id": "nlux-iaharvester",
+      "name": "NLUX_IAHarvester",
+      "operator": {
+        "name": "Bibliothèque nationale du Luxembourg (BnL)",
+        "url": "https://bnl.public.lu"
+      },
+      "description": "The web crawler of the National Library of Luxembourg's web archive, which harvests publicly accessible Luxembourg-related websites under the country's legal deposit regulations. It runs large-scale crawls of the .lu domain four times a year, plus event and thematic collections. The library tells site owners they can recognise it in their server logs by its user agent, and states it only collects publicly available content and generally respects robots.txt, excepting files needed to display a page correctly (CSS, images) and the landing pages of all sites.",
+      "docs": [
+        "https://bnl.public.lu/en/offres-numeriques/webarchive.html",
+        "https://bnl.public.lu/en/offres-numeriques/webarchive/guides-conformite.html"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "NLUX_IAHarvester"
+        ],
+        "instances": [
+          "NLUX_IAHarvester"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2026-12-29T13:31:18.419Z",
       "resolved_cidrs": []
     },
     {

@@ -1,0 +1,37 @@
+id: nlnbot
+name: nlnbot (Veidemann)
+operator:
+  name: National Library of Norway (Nasjonalbiblioteket)
+  url: "https://www.nb.no"
+description: >-
+  The harvester of the Norwegian Web Archive, which collects websites on the .no
+  top-level domain — and sites elsewhere with Norwegian rights holders, in
+  Norwegian or Sámi, or about Norway — for legal deposit. The National Library
+  built its own harvester rather than using an off-the-shelf one; its official
+  name is "Veidemann" ("hunter"), and it drives a special build of Chrome to
+  render pages before storing them as WARC. The library publishes both the user
+  agent it declares and the IP subnet it harvests from, and says it primarily
+  follows robots.txt but may ignore it in exceptional cases.
+docs:
+  - "https://www.nb.no/en/collection/web-archive/to-website-owner/"
+  - "https://www.nb.no/en/collection/web-archive/technology/"
+category: archiver
+user_agents:
+  # Both pages above print this string. The technology page states "Veidemann
+  # declares the following User-Agent: «nlnbot/0.1 (+https://www.nb.no/nettarkivet)»"
+  # and the site-owner page repeats it verbatim beside the IP subnet below.
+  patterns:
+    - 'nlnbot/\d'
+  instances:
+    - 'nlnbot/0.1 (+https://www.nb.no/nettarkivet)'
+# The operator does not print a robots.txt token, so none is recorded here
+# rather than inferring one from the product token.
+behavior: { respects_robots_txt: true }
+verification:
+  # "How can you know we harvested your sites?" on the site-owner page gives
+  # exactly one subnet beside the user agent: "IP-subnet: 128.39.224.0/24".
+  # Recorded as a snapshot because the library publishes it as prose on the
+  # page, not as a machine-readable feed.
+  - type: static_cidrs
+    cidrs:
+      - "128.39.224.0/24"

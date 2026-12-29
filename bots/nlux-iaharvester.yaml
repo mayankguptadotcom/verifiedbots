@@ -1,0 +1,35 @@
+id: nlux-iaharvester
+name: NLUX_IAHarvester
+operator:
+  name: Bibliothèque nationale du Luxembourg (BnL)
+  url: "https://bnl.public.lu"
+description: >-
+  The web crawler of the National Library of Luxembourg's web archive, which
+  harvests publicly accessible Luxembourg-related websites under the country's
+  legal deposit regulations. It runs large-scale crawls of the .lu domain four
+  times a year, plus event and thematic collections. The library tells site
+  owners they can recognise it in their server logs by its user agent, and
+  states it only collects publicly available content and generally respects
+  robots.txt, excepting files needed to display a page correctly (CSS, images)
+  and the landing pages of all sites.
+docs:
+  - "https://bnl.public.lu/en/offres-numeriques/webarchive.html"
+  - "https://bnl.public.lu/en/offres-numeriques/webarchive/guides-conformite.html"
+category: archiver
+user_agents:
+  # The FAQ states: "Website owners can check their server logs for requests
+  # from our web crawler, identified by the user agent 'NLUX_IAHarvester',
+  # which includes a link to further information." The library publishes the
+  # token only, not a complete string, so the token is recorded as the instance
+  # rather than reconstructing the full user agent around it.
+  patterns:
+    - 'NLUX_IAHarvester'
+  instances:
+    - 'NLUX_IAHarvester'
+# The library states it generally respects robots.txt but does not print a
+# robots.txt token or an example rule, so none is recorded here.
+behavior: { respects_robots_txt: true }
+# No addresses, hostnames or signing mechanism are published on either page
+# (the compliance guidelines were read in full and cover sitemaps and markup
+# only), so there is nothing to attach and the entry is identity-only.
+verification: []

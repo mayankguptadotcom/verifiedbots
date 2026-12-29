@@ -1,0 +1,30 @@
+{
+  "id": "nlux-iaharvester",
+  "name": "NLUX_IAHarvester",
+  "operator": {
+    "name": "Bibliothèque nationale du Luxembourg (BnL)",
+    "url": "https://bnl.public.lu"
+  },
+  "description": "The web crawler of the National Library of Luxembourg's web archive, which harvests publicly accessible Luxembourg-related websites under the country's legal deposit regulations. It runs large-scale crawls of the .lu domain four times a year, plus event and thematic collections. The library tells site owners they can recognise it in their server logs by its user agent, and states it only collects publicly available content and generally respects robots.txt, excepting files needed to display a page correctly (CSS, images) and the landing pages of all sites.",
+  "docs": [
+    "https://bnl.public.lu/en/offres-numeriques/webarchive.html",
+    "https://bnl.public.lu/en/offres-numeriques/webarchive/guides-conformite.html"
+  ],
+  "category": "archiver",
+  "user_agents": {
+    "patterns": [
+      "NLUX_IAHarvester"
+    ],
+    "instances": [
+      "NLUX_IAHarvester"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-29T13:31:18.419Z",
+  "resolved_cidrs": []
+}
