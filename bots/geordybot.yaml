@@ -1,0 +1,50 @@
+id: geordybot
+name: GeordyBot
+operator: { name: "Geordy", url: "https://geordy.ai" }
+description: >-
+  The crawler of Geordy, an AI-visibility (GEO/AEO) platform. It reads web
+  pages so Geordy can build AI-readable copies of them — a Markdown copy,
+  schema.org JSON-LD, Open Graph JSON and YAML per page, plus llms.txt,
+  humans.txt, a web app manifest and an RSS feed per site. The operator states
+  it fetches only sites a Geordy customer has added to their own account, and
+  only the files that account asked for, on a customer-chosen daily, weekly or
+  monthly refresh (weekly by default). Per job it fetches robots.txt first,
+  then the chosen pages with plain GETs, at most 20 on-site links per page's
+  files (HEAD first, GET only if the HEAD gives no usable answer), the
+  homepage, and a manifest, feed, about or sitemap page where those are
+  linked. Each request times out after 15 seconds, follows at most 5
+  redirects, stops reading after 5 MB, and never connects to a private network
+  address; Geordy never runs two jobs for the same site at once.
+docs:
+  - "https://geordy.ai/bot"
+# Generative-engine optimisation: the product makes a customer's own pages
+# easier for AI search to read and reports which AI crawlers read them. Filed
+# under seo for the same reason as the other AI-visibility tooling listed here
+# — the bot works for the site's own owner rather than collecting content for
+# a model.
+category: seo
+user_agents:
+  # Printed three times on the operator's bot page: in the summary table
+  # ("User agent GeordyBot/1.0 (+https://geordy.ai/bot)") and twice in section
+  # 01, "Its requests carry this user agent". Matches the accepted instance
+  # arcjet/well-known-bots records for id `geordy-crawler`.
+  patterns:
+    - 'GeordyBot/\d'
+  instances:
+    - 'GeordyBot/1.0 (+https://geordy.ai/bot)'
+# Section 04, "How it reads robots.txt": "GeordyBot obeys robots.txt… It
+# follows the group for User-agent: GeordyBot when your file has one (any
+# case, with or without a version), and otherwise the group for User-agent: *."
+# The operator also documents that a 5xx, 429 or timeout on robots.txt stops
+# the job entirely, and that two requests are exempt by design — confirming
+# site ownership at the owner's request, and a customer-initiated sitemap
+# import that reads only robots.txt and sitemap files.
+behavior: { respects_robots_txt: true, robots_token: GeordyBot }
+# Identity-only, on the operator's own instruction. Section 06 states: "Geordy
+# does not publish IP addresses for GeordyBot, so rules match its user agent:
+# requests whose user agent contains GeordyBot. Anyone can send that word, so
+# a rule that lets GeordyBot through lets through anyone who copies it." Its
+# JavaScript rendering runs in Cloudflare's Browser Rendering service, so
+# there is no stable egress to attach, and https://geordy.ai/.well-known/http-message-signatures-directory
+# answers 404 (checked this session), so there is no signing recipe either.
+verification: []

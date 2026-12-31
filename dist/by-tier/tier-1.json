@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2026-12-31T12:28:27.709Z",
-  "count": 161,
+  "generated_at": "2026-12-31T13:15:44.467Z",
+  "count": 162,
   "bots": [
     {
       "id": "9bot",
@@ -16687,6 +16687,41 @@
       "tier": 1,
       "tier_label": "Fully verifiable",
       "first_seen": "2026-12-27T13:26:44.297Z",
+      "resolved_cidrs": []
+    },
+    {
+      "id": "parsebot",
+      "name": "Parsebot",
+      "operator": {
+        "name": "ParseAPI",
+        "url": "https://parseapi.com"
+      },
+      "description": "The crawler of ParseAPI, a data-API service that resolves identity, business, network, place and reference lookups. Its own bot page says it \"visits public websites to keep ParseAPI's data up to date\" — sometimes on a published refresh schedule (rain radar every 2 minutes, weather every 10, US forecasts hourly, global forecasts and air quality four times daily, IP data and exchange rates daily, disposable-email lists weekly, city data monthly, population yearly), and sometimes because a customer requested a lookup. The same page tracks a second, separate activity that does not touch third-party sites: latency checks against ParseAPI's own endpoints from 21 cities in 6 regions, every 30 minutes. The operator tells site owners to opt out of website scans through robots.txt and publishes a contact address for questions about a specific visit.",
+      "docs": [
+        "https://parseapi.com/bot"
+      ],
+      "category": "seo",
+      "user_agents": {
+        "patterns": [
+          "Parsebot/\\d"
+        ],
+        "instances": [
+          "Parsebot/1.0 (+https://parseapi.com/bot; hello@parseapi.com)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": true,
+        "robots_token": "Parsebot"
+      },
+      "verification": [
+        {
+          "type": "web_bot_auth",
+          "signature_agent_url": "https://parseapi.com/.well-known/http-message-signatures-directory"
+        }
+      ],
+      "tier": 1,
+      "tier_label": "Fully verifiable",
+      "first_seen": "2026-12-31T13:15:44.467Z",
       "resolved_cidrs": []
     },
     {

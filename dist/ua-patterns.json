@@ -1149,6 +1149,13 @@
     ]
   },
   {
+    "id": "geordybot",
+    "category": "seo",
+    "patterns": [
+      "GeordyBot/\\d"
+    ]
+  },
+  {
     "id": "ghost-inspector",
     "category": "monitoring",
     "patterns": [
@@ -2176,6 +2183,13 @@
     "category": "search-engine",
     "patterns": [
       "Paqlebot/\\d"
+    ]
+  },
+  {
+    "id": "parsebot",
+    "category": "seo",
+    "patterns": [
+      "Parsebot/\\d"
     ]
   },
   {

@@ -1,0 +1,30 @@
+{
+  "id": "geordybot",
+  "name": "GeordyBot",
+  "operator": {
+    "name": "Geordy",
+    "url": "https://geordy.ai"
+  },
+  "description": "The crawler of Geordy, an AI-visibility (GEO/AEO) platform. It reads web pages so Geordy can build AI-readable copies of them — a Markdown copy, schema.org JSON-LD, Open Graph JSON and YAML per page, plus llms.txt, humans.txt, a web app manifest and an RSS feed per site. The operator states it fetches only sites a Geordy customer has added to their own account, and only the files that account asked for, on a customer-chosen daily, weekly or monthly refresh (weekly by default). Per job it fetches robots.txt first, then the chosen pages with plain GETs, at most 20 on-site links per page's files (HEAD first, GET only if the HEAD gives no usable answer), the homepage, and a manifest, feed, about or sitemap page where those are linked. Each request times out after 15 seconds, follows at most 5 redirects, stops reading after 5 MB, and never connects to a private network address; Geordy never runs two jobs for the same site at once.",
+  "docs": [
+    "https://geordy.ai/bot"
+  ],
+  "category": "seo",
+  "user_agents": {
+    "patterns": [
+      "GeordyBot/\\d"
+    ],
+    "instances": [
+      "GeordyBot/1.0 (+https://geordy.ai/bot)"
+    ]
+  },
+  "behavior": {
+    "respects_robots_txt": true,
+    "robots_token": "GeordyBot"
+  },
+  "verification": [],
+  "tier": 3,
+  "tier_label": "Listed only",
+  "first_seen": "2026-12-31T13:15:44.467Z",
+  "resolved_cidrs": []
+}
