@@ -12,10 +12,13 @@
   "category": "ai-crawler",
   "user_agents": {
     "patterns": [
-      "^LCC "
+      "^LCC ",
+      "UniLeipzigASV \\+https?://corpora\\.informatik\\.uni-leipzig\\.de"
     ],
     "instances": [
-      "LCC (+http://corpora.informatik.uni-leipzig.de/crawler_faq.html)"
+      "LCC (+http://corpora.informatik.uni-leipzig.de/crawler_faq.html)",
+      "Mozilla/5.0 (compatible; heritrix/3.1.1; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)",
+      "Mozilla/5.0 (compatible; heritrix/3.3.0-SNAPSHOT-20160309-0050; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)"
     ]
   },
   "behavior": {

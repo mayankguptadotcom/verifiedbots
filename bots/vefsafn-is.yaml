@@ -1,0 +1,52 @@
+id: vefsafn-is
+name: Vefsafn Harvester
+operator:
+  name: National and University Library of Iceland (Landsbókasafn Íslands – Háskólabókasafn)
+  url: "https://landsbokasafn.is"
+description: >-
+  The Heritrix-based harvester of Vefsafn, Iceland's national web archive,
+  which collects everything hosted under the .is country domain plus selected
+  sites on international domains under the country's legal deposit laws (Act
+  20/2002 and Regulation 982/2003). Its FAQ for site owners says all Icelandic
+  content is harvested three times a year — each full crawl running one to two
+  weeks, four months apart — with selected domains revisited weekly and extra
+  event collections around things like elections. The library states plainly
+  that it does not honour robots.txt, because sites use those rules to block
+  material it is legally required to collect, and asks owners troubled by a
+  crawl to write to it rather than block the harvester. The crawler requests a
+  single URL at a time and then waits 2 to 20 seconds, adapting its delay to
+  how fast the server answers, per fully qualified domain.
+docs:
+  - "https://vefsafn.is/is/lbs-info-page/faq"
+category: archiver
+user_agents:
+  # Printed on the FAQ above, under "Hvernig sé ég hvort vefsafnari
+  # Landsbókasafns safnar mínu efni?" ("How do I see whether the library's
+  # harvester is collecting my content?"): most servers log the requester's
+  # user-agent, and the library's harvester is "ætíð á forminu" ("always of
+  # the form") the string below, adding that "Eini breytilegi hlutinn er
+  # útgáfutalan 3.0.0" — the version number is the only part that varies.
+  #
+  # The pattern is therefore anchored on the operator's own URL inside the
+  # string rather than on the product token, which is "heritrix" — the same
+  # open-source harvester the Royal Danish Library, BnF, Arquivo.pt and the
+  # Internet Archive also run (arcjet/well-known-bots files all of them under
+  # one `internetarchive-crawler-oss` entry). The vefsafn.is URL is the part
+  # that identifies this operator, exactly as `netarkivet-harvester` is
+  # anchored on kb.dk/netarkivindsamling.
+  patterns:
+    - 'heritrix/[\d.]+ \+https?://(www\.)?vefsafn\.is/crawler'
+  instances:
+    - 'Mozilla/5.0 (compatible; heritrix/3.0.0 +http://vefsafn.is/crawler)'
+# Documented non-compliance in as many words: "Af hverju virðið þið ekki
+# robots.txt reglur?" ("Why do you not respect robots.txt rules?") — the answer
+# explains that sites repeatedly use those rules to restrict content the
+# library is required to collect, images in particular. No robots token is
+# recorded, because naming one would imply a rule the library says it does not
+# follow.
+behavior: { respects_robots_txt: false }
+# No harvester addresses are published anywhere on the site. The FAQ's only
+# discussion of IP addresses ("Af hverju notar vefsafnarinn ekki IP-tölur til
+# að jafna álag í stað léna?") explains why the crawler paces itself by domain
+# rather than by IP — it publishes none of its own.
+verification: []

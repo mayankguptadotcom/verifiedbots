@@ -1643,7 +1643,8 @@
     "id": "leipzig-lcc",
     "category": "ai-crawler",
     "patterns": [
-      "^LCC "
+      "^LCC ",
+      "UniLeipzigASV \\+https?://corpora\\.informatik\\.uni-leipzig\\.de"
     ]
   },
   {
@@ -2987,6 +2988,13 @@
     ]
   },
   {
+    "id": "vefsafn-is",
+    "category": "archiver",
+    "patterns": [
+      "heritrix/[\\d.]+ \\+https?://(www\\.)?vefsafn\\.is/crawler"
+    ]
+  },
+  {
     "id": "velen",
     "category": "seo",
     "patterns": [
@@ -3054,6 +3062,13 @@
     "category": "monitoring",
     "patterns": [
       "WatchForBot/\\d"
+    ]
+  },
+  {
+    "id": "webarchiv-cz",
+    "category": "archiver",
+    "patterns": [
+      "heritrix/[\\d.]+[a-z]? \\+https?://(www\\.)?webarchiv\\.cz"
     ]
   },
   {

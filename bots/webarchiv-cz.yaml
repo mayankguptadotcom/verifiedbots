@@ -1,0 +1,48 @@
+id: webarchiv-cz
+name: Webarchiv Harvester
+operator:
+  name: National Library of the Czech Republic (Národní knihovna ČR)
+  url: "https://www.nkp.cz"
+description: >-
+  The Heritrix-based harvester of Webarchiv, the Czech national web archive run
+  by the National Library of the Czech Republic, which has been archiving
+  "bohemical" online resources — pages published in the Czech Republic, written
+  in Czech or by Czech authors, or about the country — since September 2001. It
+  runs comprehensive crawls of the whole national web from a CZ.NIC domain list,
+  alongside selective harvests of resources chosen for their historical,
+  scientific or cultural value and thematic event-based collections. The
+  library's FAQ answers the robots.txt question directly and negatively: it does
+  not honour the file, because it wants to capture pages as a reader sees them
+  rather than as a search engine does. Site owners who want a site excluded are
+  asked to email the archive.
+docs:
+  - "https://www.webarchiv.cz/en/about"
+  - "https://www.webarchiv.cz/en/faq"
+category: archiver
+user_agents:
+  # The operator's own pages name Heritrix as the crawling software ("At
+  # present open-source software tool (Heritrix) is being used for web
+  # crawling") but do not print the assembled string, so the instances below
+  # are the ones arcjet/well-known-bots records under
+  # `internetarchive-crawler-oss`, whose `+URL` is this operator's.
+  #
+  # As for `netarkivet-harvester` and `vefsafn-is`, the pattern is anchored on
+  # the operator URL rather than on the "heritrix" product token, which dozens
+  # of unrelated archives also send. The version number is left open because
+  # the recorded instances already span three of them.
+  patterns:
+    - 'heritrix/[\d.]+[a-z]? \+https?://(www\.)?webarchiv\.cz'
+  instances:
+    - 'Mozilla/5.0 (compatible; heritrix/1.12.1 +http://www.webarchiv.cz)'
+    - 'Mozilla/5.0 (compatible; heritrix/1.14.2 +http://www.webarchiv.cz)'
+    - 'Mozilla/5.0 (compatible; heritrix/1.14.3 +http://www.webarchiv.cz)'
+# From the English FAQ: "Do you respect robots.txt standard? No, we do not
+# respect robots.txt, because we want to capture the web pages as they are
+# viewed by the user." The Czech FAQ says the same. No robots token is
+# recorded, because naming one would imply a rule the library says it does not
+# follow.
+behavior: { respects_robots_txt: false }
+# No crawler addresses are published on any operator page. The crawler01–18
+# hostnames and address ranges that circulate for this harvester appear only in
+# third-party bot directories, so they are deliberately not recorded here.
+verification: []

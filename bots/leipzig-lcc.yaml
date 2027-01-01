@@ -11,9 +11,20 @@ docs:
   - "https://corpora.wortschatz-leipzig.de/crawler_faq.html"
 category: ai-crawler
 user_agents:
+  # Two user-agent shapes, both pointing at the same operator crawler FAQ.
+  # The first is the group's own LCC crawler. The second is a Heritrix build
+  # the group labels `UniLeipzigASV` (Abteilung Automatische Sprachverarbeitung,
+  # the NLP department that runs the corpora); arcjet/well-known-bots records
+  # both instances below under `internetarchive-crawler-oss`, whose `+URL` for
+  # these two is this entry's own documentation page. The second pattern is
+  # anchored on that URL rather than on the shared "heritrix" token, as
+  # `netarkivet-harvester`, `vefsafn-is` and `webarchiv-cz` are.
   patterns:
     - '^LCC '
+    - 'UniLeipzigASV \+https?://corpora\.informatik\.uni-leipzig\.de'
   instances:
     - 'LCC (+http://corpora.informatik.uni-leipzig.de/crawler_faq.html)'
+    - 'Mozilla/5.0 (compatible; heritrix/3.1.1; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)'
+    - 'Mozilla/5.0 (compatible; heritrix/3.3.0-SNAPSHOT-20160309-0050; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)'
 behavior: { respects_robots_txt: false }
 verification: []

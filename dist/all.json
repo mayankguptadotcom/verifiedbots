@@ -1,7 +1,7 @@
 {
   "project": "Verified Bots Directory",
-  "generated_at": "2027-01-01T12:56:52.981Z",
-  "count": 479,
+  "generated_at": "2027-01-01T13:23:23.066Z",
+  "count": 481,
   "bots": [
     {
       "id": "9bot",
@@ -20734,10 +20734,13 @@
       "category": "ai-crawler",
       "user_agents": {
         "patterns": [
-          "^LCC "
+          "^LCC ",
+          "UniLeipzigASV \\+https?://corpora\\.informatik\\.uni-leipzig\\.de"
         ],
         "instances": [
-          "LCC (+http://corpora.informatik.uni-leipzig.de/crawler_faq.html)"
+          "LCC (+http://corpora.informatik.uni-leipzig.de/crawler_faq.html)",
+          "Mozilla/5.0 (compatible; heritrix/3.1.1; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)",
+          "Mozilla/5.0 (compatible; heritrix/3.3.0-SNAPSHOT-20160309-0050; UniLeipzigASV +http://corpora.informatik.uni-leipzig.de/crawler_faq.html)"
         ]
       },
       "behavior": {
@@ -31875,6 +31878,35 @@
       ]
     },
     {
+      "id": "vefsafn-is",
+      "name": "Vefsafn Harvester",
+      "operator": {
+        "name": "National and University Library of Iceland (Landsbókasafn Íslands – Háskólabókasafn)",
+        "url": "https://landsbokasafn.is"
+      },
+      "description": "The Heritrix-based harvester of Vefsafn, Iceland's national web archive, which collects everything hosted under the .is country domain plus selected sites on international domains under the country's legal deposit laws (Act 20/2002 and Regulation 982/2003). Its FAQ for site owners says all Icelandic content is harvested three times a year — each full crawl running one to two weeks, four months apart — with selected domains revisited weekly and extra event collections around things like elections. The library states plainly that it does not honour robots.txt, because sites use those rules to block material it is legally required to collect, and asks owners troubled by a crawl to write to it rather than block the harvester. The crawler requests a single URL at a time and then waits 2 to 20 seconds, adapting its delay to how fast the server answers, per fully qualified domain.",
+      "docs": [
+        "https://vefsafn.is/is/lbs-info-page/faq"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "heritrix/[\\d.]+ \\+https?://(www\\.)?vefsafn\\.is/crawler"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; heritrix/3.0.0 +http://vefsafn.is/crawler)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2027-01-01T13:23:23.066Z",
+      "resolved_cidrs": []
+    },
+    {
       "id": "velen",
       "name": "VelenPublicWebCrawler",
       "operator": {
@@ -32299,6 +32331,38 @@
         "80.209.238.252/32",
         "85.206.149.28/32"
       ]
+    },
+    {
+      "id": "webarchiv-cz",
+      "name": "Webarchiv Harvester",
+      "operator": {
+        "name": "National Library of the Czech Republic (Národní knihovna ČR)",
+        "url": "https://www.nkp.cz"
+      },
+      "description": "The Heritrix-based harvester of Webarchiv, the Czech national web archive run by the National Library of the Czech Republic, which has been archiving \"bohemical\" online resources — pages published in the Czech Republic, written in Czech or by Czech authors, or about the country — since September 2001. It runs comprehensive crawls of the whole national web from a CZ.NIC domain list, alongside selective harvests of resources chosen for their historical, scientific or cultural value and thematic event-based collections. The library's FAQ answers the robots.txt question directly and negatively: it does not honour the file, because it wants to capture pages as a reader sees them rather than as a search engine does. Site owners who want a site excluded are asked to email the archive.",
+      "docs": [
+        "https://www.webarchiv.cz/en/about",
+        "https://www.webarchiv.cz/en/faq"
+      ],
+      "category": "archiver",
+      "user_agents": {
+        "patterns": [
+          "heritrix/[\\d.]+[a-z]? \\+https?://(www\\.)?webarchiv\\.cz"
+        ],
+        "instances": [
+          "Mozilla/5.0 (compatible; heritrix/1.12.1 +http://www.webarchiv.cz)",
+          "Mozilla/5.0 (compatible; heritrix/1.14.2 +http://www.webarchiv.cz)",
+          "Mozilla/5.0 (compatible; heritrix/1.14.3 +http://www.webarchiv.cz)"
+        ]
+      },
+      "behavior": {
+        "respects_robots_txt": false
+      },
+      "verification": [],
+      "tier": 3,
+      "tier_label": "Listed only",
+      "first_seen": "2027-01-01T13:23:23.066Z",
+      "resolved_cidrs": []
     },
     {
       "id": "webzio",
