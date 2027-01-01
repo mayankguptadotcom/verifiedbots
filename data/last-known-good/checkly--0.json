@@ -1,6 +1,6 @@
 {
   "url": "https://api.checklyhq.com/v1/static-ips",
-  "fetched_at": "2027-01-01T12:56:04.279Z",
+  "fetched_at": "2027-01-01T13:24:19.834Z",
   "ranges": [
     "122.248.238.187/32",
     "13.113.60.181/32",
